@@ -59,21 +59,42 @@ def test_one_short_visible_line_says_snapshot_not_live_not_official_and_links_to
     assert re.search(rf'<a href="{re.escape(SITE)}">Latest warnings on meteoalarm\.org', line)
 
 
-def test_the_disclaimer_stays_visible_and_verbatim(weather_dial):
-    assert METEOALARM_DISCLAIMER in text_of(visible(weather_dial))
+# MeteoAlarm's reply of 29 Nov 2026 (docs/permissions/2026-11-29-meteoalarm.md): the disclaimer may sit
+# under a clearly labelled "Details" toggle, while the credit, the issue time and the link to
+# meteoalarm.org stay permanently visible.
 
 
-def test_the_details_toggle_holds_the_rest_and_needs_no_javascript(weather_dial):
+def test_the_credit_issue_time_and_link_are_always_visible(weather_dial):
+    shown = visible(weather_dial)
+    assert re.search(rf'<a href="{re.escape(SITE)}">KNMI via MeteoAlarm', shown)  # the credit
+    assert re.search(rf'<a href="{re.escape(SITE)}">Latest warnings on meteoalarm\.org', shown)  # the link
+
+
+def test_the_time_of_issue_is_visible_whenever_knmi_gives_one(tmp_path):
+    html = dial(render_day(tmp_path, make_brief(status=[weather()])), "weather")
+    assert "Issued 05:12" in text_of(visible(html))
+
+
+def test_the_verbatim_disclaimer_is_inside_a_clearly_labelled_details_toggle(weather_dial):
     inside = folded(weather_dial)
-    assert re.search(r"<summary>Details</summary>", inside)
-    assert "Haven Daily is not a MeteoAlarm or KNMI service." in text_of(inside)
-    assert "Morning snapshot, not a live warning service." in text_of(inside)
+    assert re.search(r"<summary>Details</summary>", inside)  # a native toggle: works without JavaScript
+    assert METEOALARM_DISCLAIMER in text_of(inside)
+    assert METEOALARM_DISCLAIMER not in text_of(visible(weather_dial))
 
 
-def test_the_long_sentences_are_no_longer_in_the_visible_part(weather_dial):
-    shown = text_of(visible(weather_dial))
+def test_nothing_else_is_folded_and_the_long_sentences_are_gone(weather_dial):
+    assert text_of(folded(weather_dial)) == "Details " + METEOALARM_DISCLAIMER
+    shown = text_of(weather_dial)
     assert "Haven Daily is not a MeteoAlarm or KNMI service." not in shown
     assert "Morning snapshot, not a live warning service." not in shown
+
+
+def test_the_29_nov_reply_is_saved_without_an_email_address():
+    text = (ROOT / "docs" / "permissions" / "2026-11-29-meteoalarm.md").read_text(encoding="utf-8")
+    assert "29 November 2026" in text and "MeteoAlarm Team" in text
+    assert ('Having the disclaimer accessible through a clearly labelled "Details" toggle, while keeping the '
+            "credit, issue time and link to Meteoalarm.org permanently visible, is a reasonable approach.") in text
+    assert not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text)
 
 
 def test_the_spec_describes_the_compact_dial():
