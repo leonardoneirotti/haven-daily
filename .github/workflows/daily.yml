@@ -37,6 +37,13 @@ on:
         description: "Dry run: commit to a throwaway branch dry-run/<run id> instead of main, and don't deploy"
         type: boolean
         default: false
+      # Ships on for one dry run only (#156, owner 29 Nov 2026): reads about 10 minutes of aisstream.io
+      # into the dry run's brief, although the ships switch (config/site.toml) is off. Ignored without
+      # dry_run, so it can never put ships into a published brief.
+      ships_preview:
+        description: "Dry runs only: read the morning ship snapshot (aisstream.io) although the ships switch is off"
+        type: boolean
+        default: false
 
 # Nothing by default; each job asks for what it needs.
 permissions: {}
@@ -92,17 +99,19 @@ jobs:
 
       # Writes today's three files in data/ (or nothing, exit 1, if the AI is unavailable).
       # The key comes from the repository's Actions secrets and only this step gets it.
+      # The aisstream key (#156) is read only when ships are on: the switch, or a dry run's preview.
       - name: Build the brief
         if: steps.guard.outputs.build == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
           LAST_TRIGGER: ${{ steps.guard.outputs.last_trigger }}
+          SHIPS_PREVIEW: ${{ inputs.dry_run && inputs.ships_preview }}
         run: |
-          if [ "$LAST_TRIGGER" = "true" ]; then
-            python -m haven.run --last-trigger
-          else
-            python -m haven.run
-          fi
+          ARGS=""
+          if [ "$LAST_TRIGGER" = "true" ]; then ARGS="--last-trigger"; fi
+          if [ "$SHIPS_PREVIEW" = "true" ]; then ARGS="$ARGS --ships-preview"; fi
+          python -m haven.run $ARGS
 
       # Only today's files (data/briefs, data/items, data/status), kept for a day.
       - name: Pass today's files to the publish job
