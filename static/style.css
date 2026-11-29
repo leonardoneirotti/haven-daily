@@ -2093,7 +2093,8 @@ html.chart-expanded {
   line-height: 1.45;
 }
 
-/* The rest of MeteoAlarm's conditions, folded (#173): a native toggle, no JavaScript */
+/* MeteoAlarm's disclaimer, folded under "Details" (#173; allowed by MeteoAlarm, 29 Nov 2026): a native
+   toggle, no JavaScript */
 .dial-details {
   color: var(--ink-2);
   font-size: 0.75rem;

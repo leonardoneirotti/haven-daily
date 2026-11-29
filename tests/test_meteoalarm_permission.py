@@ -68,11 +68,12 @@ def test_the_dial_shows_the_disclaimer(weather_dial):
 
 
 def test_the_dial_says_it_is_a_morning_snapshot_not_a_live_warning_service(weather_dial):
-    assert "Morning snapshot, not a live warning service." in text_of(weather_dial)
+    # In the short visible line since #173/#174 ("Warnings at 06:45 · not live" too).
+    assert "Morning snapshot, not live" in text_of(weather_dial)
 
 
 def test_the_dial_says_haven_daily_is_not_a_meteoalarm_or_knmi_service(weather_dial):
-    assert "Haven Daily is not a MeteoAlarm or KNMI service." in text_of(weather_dial)
+    assert "Not a MeteoAlarm or KNMI service" in text_of(weather_dial)
 
 
 def test_the_dial_links_to_meteoalarm_for_the_latest_warnings(weather_dial):
