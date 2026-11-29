@@ -4,13 +4,24 @@
 
 - **From:** The AISstream Team (no individual name given)
 - **Date:** 29 November 2026
-- **Where:** a reply on the owner's issue in the public repository [aisstream/Projects-Using-aisstream.io](https://github.com/aisstream/Projects-Using-aisstream.io). **Exact link to the reply: to be added by the owner** (the issue could not be found by search on 29 Nov 2026).
+- **How:** a message through the contact form on the aisstream.io website, answered the same day (not a GitHub issue)
+- **In reply to:** the owner's message about Haven Daily
+- Email address left out on purpose: this repo is public.
 
 ## Their reply
 
-> Your proposed use sounds perfectly reasonable. A short daily connection focused on the Rotterdam area for a non-commercial project is absolutely in the spirit of what we hope people will use AISstream for.
-
-They also said they appreciate the credit and the link back to aisstream.io.
+> Hi Leonardo,
+>
+> Thank you so much for reaching out and for taking the time to explain your project! It's wonderful to hear about Haven Daily, and congratulations on the launch!
+>
+> We're always happy to see our AIS data being used in interesting projects, especially independent student initiatives like yours. Your proposed use sounds perfectly reasonable. A short daily connection focused on the Rotterdam area for a non-commercial project is absolutely in the spirit of what we hope people will use AISstream for.
+>
+> We also really appreciate your thoughtfulness in asking us beforehand, as well as your intention to credit AISstream.io and link back to our service.
+>
+> Thank you for making good use of our free API, and best of luck with Haven Daily! We hope the launch goes wonderfully.
+>
+> Kind regards,
+> The AISstream Team
 
 ## Our conditions (owner, 29 Nov 2026)
 
@@ -27,4 +38,4 @@ Only seagoing cargo ships and tankers are kept (AIS types 70–89, at least 100 
 
 ## Follow-up
 
-- The owner adds the exact link to the reply above.
+*(none)*
