@@ -127,7 +127,7 @@ def test_no_ship_id_is_kept():
 def test_counts_are_numbers_only():
     seen, snap = snapshot_of()
     counts = ais.counts(seen, snap)
-    assert counts == {"messages": 13, "ships": 7, "ships_kept": 3, "ships_matched_to_places": 2}
+    assert counts == {"messages": 12, "ships": 7, "ships_kept": 3, "ships_matched_to_places": 2}
 
 
 def test_a_place_needs_to_be_near_and_of_a_kind_ships_use():
@@ -199,7 +199,7 @@ def test_the_check_prints_counts_only(capsys):
 
     assert ais.main(["--check", "--seconds", "120"], listen=fake_listen, key="invented-key") == 0
     out = capsys.readouterr().out
-    assert out.strip().splitlines()[-1] == "messages 13 · ships 7 · ships kept 3 · ships matched to places 2"
+    assert out.strip().splitlines()[-1] == "messages 12 · ships 7 · ships kept 3 · ships matched to places 2"
     assert "INVENTED" not in out and "244000001" not in out and "invented-key" not in out
 
 
@@ -289,3 +289,24 @@ def test_a_failed_snapshot_is_a_failure_line_and_the_brief_still_builds(tmp_path
     outcome = run_job(tmp_path, True, lambda read_at: failed)
     assert outcome.brief["ships"] is None
     assert {"source": "Ship positions (aisstream.io)", "error": "timed out"} in outcome.brief["build"]["failures"]
+
+
+def test_the_ships_dial_credits_and_links_aisstream(tmp_path):
+    # The owner's condition "credit and a link" (29 Nov 2026): rendered with the ship layer on.
+    from dataclasses import replace as dc_replace
+
+    from haven import config, render
+    from test_render_real import make_brief
+
+    _, snap = snapshot_of()
+    briefs = tmp_path / "briefs"
+    briefs.mkdir()
+    (briefs / "2026-11-30.json").write_text(json.dumps(make_brief("2026-11-30", ships=snap)), encoding="utf-8")
+    original = render.load_site
+    render.load_site = lambda: dc_replace(config.load_site(), ships=True)
+    try:
+        render.render_site(briefs, tmp_path / "site")
+    finally:
+        render.load_site = original
+    page = (tmp_path / "site" / "days" / "2026-11-30.html").read_text(encoding="utf-8")
+    assert '<a href="https://aisstream.io">aisstream.io' in page
