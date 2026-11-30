@@ -28,6 +28,11 @@
         <h1 id="brief-title"><span>{{ brief.day.strftime("%A") }}</span> {{ brief.day | date_only }}</h1>
         <p class="publication">{{ brief.publication }}{% if brief.correction_link %} <a href="{{ brief.correction_link[0] }}">{{ brief.correction_link[1] }}</a>{% endif %}</p>
         {{ m.reduced_note(brief) }}
+        {# A phone's News | Map switch (#179): jump links without JavaScript, hidden on a laptop (style.css). #}
+        <nav class="view-switch" aria-label="View">
+          <a class="view-tab" href="#main" data-view="news" aria-current="true">News <span>{{ items | length }}</span></a>
+          <a class="view-tab" href="#chart" data-view="map">Map{% if ships %} <span>· {{ ships.count }} ships</span>{% endif %}</a>
+        </nav>
       </header>
       {% if items %}
       <ol class="panel-items" aria-label="Today's items">
