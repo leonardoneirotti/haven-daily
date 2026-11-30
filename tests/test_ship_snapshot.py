@@ -299,3 +299,14 @@ def test_the_speed_run_measures_the_ship_layer_and_a_busy_day():
     assert "make_busy_ships.py" in SPEED_YML
     busy = (ROOT / "tools" / "make_busy_ships.py").read_text(encoding="utf-8")
     assert "COUNT = 250" in busy
+
+
+# --- the zoom step with ships on (owner, 30 Nov 2026) ---------------------------------------------
+# With the 29 Nov dry run's 91 real ships a laptop zoom step took 0.11-0.14 s (target 0.10 s). A trace
+# showed the extra time in the browser finishing and committing the ships' canvas, which was 1.2 x the
+# chart in each direction (padding 0.1) at the screen's pixel ratio. (Hiding it during the zoom
+# animation was tried and reverted: it split the phone's zoom into two long tasks.)
+
+
+def test_the_ships_canvas_is_no_larger_than_the_chart():
+    assert re.search(r'L\.canvas\(\{ pane: "ships", padding: 0 \}\)', MAP_JS)
