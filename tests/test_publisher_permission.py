@@ -173,8 +173,7 @@ def test_withdrawal_is_deleting_one_line(tmp_path):
 def test_the_saved_replies_name_the_role_and_date_but_no_person_or_email_address(name):
     # A role, not a person's name, since the repo is public (#181).
     text = (ROOT / "docs" / "permissions" / name).read_text(encoding="utf-8")
-    assert "- **From:** Sales, Marketing and Communications Manager, RTV Rijnmond
-" in text
+    assert "- **From:** Sales, Marketing and Communications Manager, RTV Rijnmond\n" in text
     assert not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text)
 
 
