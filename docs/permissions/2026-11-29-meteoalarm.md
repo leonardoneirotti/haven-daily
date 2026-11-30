@@ -2,14 +2,24 @@
 
 **Status: allowed.** This answers the owner's question about a more compact weather dial (#173, #174): may MeteoAlarm's disclaimer sit under a clearly labelled "Details" toggle, while the credit, the time of issue and the link to meteoalarm.org stay visible? It adds to the permission of 23 November 2026 (`docs/permissions/2026-11-23-meteoalarm.md`); every condition there still holds.
 
-- **From:** the MeteoAlarm Team (no individual name given)
+- **From:** the MeteoAlarm Team
 - **Date:** 29 November 2026
 - **In reply to:** the owner's email about the dial's layout
-- Email address left out on purpose: this repo is public.
+- Only a summary, the key sentence and the conditions are kept here, with no names or contact details: this repo is public (#181). The owner keeps the full email.
 
-## Their reply
+## Their reply, in short
 
-> Your proposed layout sounds perfectly fine. Having the disclaimer accessible through a clearly labelled "Details" toggle, while keeping the credit, issue time and link to Meteoalarm.org permanently visible, is a reasonable approach.
+MeteoAlarm agrees that the disclaimer may sit under a clearly labelled "Details" toggle, as long as the credit, the issue time and the link stay visible.
+
+**Key sentence:**
+
+> Having the disclaimer accessible through a clearly labelled "Details" toggle, while keeping the credit, issue time and link to Meteoalarm.org permanently visible, is a reasonable approach.
+
+## Their conditions
+
+- The credit, the issue time and the link to meteoalarm.org stay **permanently visible**.
+- The disclaimer is reachable through a **clearly labelled "Details" toggle**.
+- Every condition of 23 November 2026 still holds (`docs/permissions/2026-11-23-meteoalarm.md`).
 
 ## How the layout meets it
 

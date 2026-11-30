@@ -2,19 +2,29 @@
 
 **Status: allowed, on four conditions plus "a morning snapshot, not a live warning service" (all met, spec §11; #115).** This answers the owner's question (spec §11, checklist #43): is a daily, dated 06:45 snapshot, labelled "not live" and linking to meteoalarm.org, allowed, given the Terms' ≤ 10 min real-time requirement for operational use?
 
-- **From:** the MeteoAlarm Team (no individual name given)
+- **From:** the MeteoAlarm Team
 - **Date:** 23 November 2026
 - **In reply to:** the owner's email about the daily snapshot
-- Email address left out on purpose: this repo is public.
+- Only a summary, the key sentence and the conditions are kept here, with no names or contact details: this repo is public (#181). The owner keeps the full email.
 
-## Their reply
+## Their reply, in short
 
-> In principle, we are supportive of your proposed use of the warning information, particularly given the non-commercial nature of your project. Displaying the KNMI warning level for Zuid-Holland once daily, provided that it is clearly identified as a morning snapshot and not a live warning service, seems like a reasonable approach. We would ask that you ensure the following:
->
-> - Appropriate attribution to MeteoAlarm and KNMI.
-> - Inclusion of the relevant disclaimer accompanying the displayed information.
-> - A clear link to the official MeteoAlarm website for the latest warnings.
-> - No suggestion that Haven Daily is an official MeteoAlarm or KNMI service.
+MeteoAlarm supports the proposed use, particularly because the project is non-commercial: KNMI's warning level for Zuid-Holland, shown once a day as a morning snapshot, on four conditions.
+
+**Key sentence:**
+
+> Displaying the KNMI warning level for Zuid-Holland once daily, provided that it is clearly identified as a morning snapshot and not a live warning service, seems like a reasonable approach.
+
+## Their conditions
+
+In their words:
+
+- Appropriate attribution to MeteoAlarm and KNMI.
+- Inclusion of the relevant disclaimer accompanying the displayed information.
+- A clear link to the official MeteoAlarm website for the latest warnings.
+- No suggestion that Haven Daily is an official MeteoAlarm or KNMI service.
+
+Plus the key sentence's own condition: clearly a morning snapshot, not a live warning service.
 
 ## How each condition is met
 

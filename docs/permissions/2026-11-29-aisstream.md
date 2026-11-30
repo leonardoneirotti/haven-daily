@@ -2,26 +2,23 @@
 
 **Status: allowed, on the owner's conditions below (#156).** This answers the owner's question to aisstream.io: may Haven Daily, a non-commercial portfolio project, open one short connection each morning for the Rotterdam area and show the result as a morning ship snapshot on its public pages, with credit and a link back?
 
-- **From:** The AISstream Team (no individual name given)
+- **From:** the AISstream Team
 - **Date:** 29 November 2026
 - **How:** a message through the contact form on the aisstream.io website, answered the same day (not a GitHub issue)
 - **In reply to:** the owner's message about Haven Daily
-- Email address left out on purpose: this repo is public.
+- Only a summary, the key sentence and the conditions are kept here, with no names or contact details: this repo is public (#181). The owner keeps the full email.
 
-## Their reply
+## Their reply, in short
 
-> Hi Leonardo,
->
-> Thank you so much for reaching out and for taking the time to explain your project! It's wonderful to hear about Haven Daily, and congratulations on the launch!
->
-> We're always happy to see our AIS data being used in interesting projects, especially independent student initiatives like yours. Your proposed use sounds perfectly reasonable. A short daily connection focused on the Rotterdam area for a non-commercial project is absolutely in the spirit of what we hope people will use AISstream for.
->
-> We also really appreciate your thoughtfulness in asking us beforehand, as well as your intention to credit AISstream.io and link back to our service.
->
-> Thank you for making good use of our free API, and best of luck with Haven Daily! We hope the launch goes wonderfully.
->
-> Kind regards,
-> The AISstream Team
+The AISstream Team welcomed the project and said the proposed use is reasonable: one short daily connection for the Rotterdam area, non-commercial, with credit and a link back to aisstream.io. They thanked the owner for asking first.
+
+**Key sentence:**
+
+> A short daily connection focused on the Rotterdam area for a non-commercial project is absolutely in the spirit of what we hope people will use AISstream for.
+
+## Their conditions
+
+None beyond what the owner proposed: one short daily connection, the Rotterdam area, non-commercial, with credit and a link back. The owner's own conditions are below.
 
 ## Our conditions (owner, 29 Nov 2026)
 

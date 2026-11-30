@@ -2,14 +2,24 @@
 
 **Status: allowed, on three conditions (all met, spec §11; #115).** Rijnmond items get the "impact for planners" line from 23 Nov 2026. Follows the written permission for AI summaries of 19 Nov 2026 (`2026-11-19-rtv-rijnmond.md`), whose six conditions still apply.
 
-- **From:** Daan Verberne, Sales, Marketing and Communications Manager, RTV Rijnmond
+- **From:** Sales, Marketing and Communications Manager, RTV Rijnmond
 - **Date:** 23 November 2026
 - **In reply to:** the owner's question of 19 Nov 2026 whether the impact line for planners is also okay for Rijnmond items
-- Email address left out on purpose: this repo is public.
+- Only a summary, the key sentence and the conditions are kept here, with no names or contact details: this repo is public (#181). The owner keeps the full email.
 
-## His reply
+## Their reply, in short
 
-> That's absolutely fine with us, as long as the additional line is clearly presented as Haven Daily's own interpretation and not as a statement or conclusion from Rijnmond. It's also important that any potential impact on logistics is based on the facts in the article and that possible consequences are not presented as confirmed facts.
+RTV Rijnmond agrees that Rijnmond items get the "impact for planners" line, on three conditions.
+
+**Key sentence:**
+
+> That's absolutely fine with us, as long as the additional line is clearly presented as Haven Daily's own interpretation and not as a statement or conclusion from Rijnmond.
+
+## Their conditions
+
+1. The line is clearly presented as Haven Daily's own interpretation, not as a statement or conclusion from Rijnmond.
+2. Any potential impact on logistics is based on the facts in the article.
+3. Possible consequences are not presented as confirmed facts.
 
 ## How each condition is met
 

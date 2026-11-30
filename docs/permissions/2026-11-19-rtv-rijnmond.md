@@ -2,23 +2,31 @@
 
 **Status: permission given, on six conditions (all agreed by the owner).** RTV Rijnmond is summarised from 19 Nov 2026, with **no impact line** until RTV Rijnmond confirms that one is okay too (spec §3 rule 12, §4, §11; #107). **Confirmed 23 Nov 2026, on conditions** (`2026-11-23-rtv-rijnmond.md`, #115). Follows the first reply of 18 Nov 2026 (`2026-11-18-rtv-rijnmond.md`).
 
-- **From:** Daan Verberne, Sales, Marketing and Communications Manager, RTV Rijnmond
+- **From:** Sales, Marketing and Communications Manager, RTV Rijnmond
 - **Date:** 19 November 2026
 - **In reply to:** the owner's question of 18 Nov 2026 whether AI-written summaries are okay
-- Email address left out on purpose: this repo is public.
+- Only a summary, the key sentence and the conditions are kept here, with no names or contact details: this repo is public (#181). The owner keeps the full email.
 
-## His reply
+## Their reply, in short
 
-> We're happy to support your initiative and are fine with AI-generated summaries, provided that:
->
-> - Summaries are limited to one or two sentences, written in your own words.
-> - Rijnmond is always clearly credited, with a direct link to the original article.
-> - The summaries accurately reflect our reporting, without changing the context or meaning.
-> - The project remains strictly non-commercial.
-> - Any expansion or changes to the use of our content are discussed with us in advance.
-> - Rijnmond reserves the right to withdraw its permission at any time.
->
-> Please also make sure it's clear that Haven Daily is an independent project and that Rijnmond is not responsible for the AI-generated summaries.
+RTV Rijnmond supports the project and agrees to AI-generated summaries, on six conditions. They also asked that it is clear that Haven Daily is an independent project and that Rijnmond is not responsible for the AI-generated summaries.
+
+**Key sentence:**
+
+> We're happy to support your initiative and are fine with AI-generated summaries, provided that [the six conditions below are met].
+
+## Their conditions
+
+In their words:
+
+1. Summaries are limited to one or two sentences, written in your own words.
+2. Rijnmond is always clearly credited, with a direct link to the original article.
+3. The summaries accurately reflect our reporting, without changing the context or meaning.
+4. The project remains strictly non-commercial.
+5. Any expansion or changes to the use of our content are discussed with us in advance.
+6. Rijnmond reserves the right to withdraw its permission at any time.
+
+Plus: make it clear that Haven Daily is an independent project and that Rijnmond is not responsible for the AI-generated summaries.
 
 ## The owner's answer (summary, 19 Nov 2026)
 
