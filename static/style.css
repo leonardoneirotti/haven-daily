@@ -3099,3 +3099,103 @@ td.ais-text {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Phone: the News | Map switch (#179, option A, PR 1) ----------
+   Hidden on a laptop and without JavaScript (the two links then just jump down the page). On a phone
+   with JavaScript (site.js): News is the default view; Map shows the chart at full height under the
+   date and the switch, and hides the news sections. The footer always shows (hard rule 5). In the News
+   view the chart stays laid out off-screen at its full size, so Leaflet sizes it right. */
+.view-switch {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .js .view-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-top: 0.75rem;
+    padding: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
+
+  .view-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3em;
+    min-height: 44px;
+    border-radius: 9px;
+    color: var(--ink-2);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .view-tab span {
+    font-weight: 400;
+  }
+
+  .view-tab[aria-current="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 3px var(--shadow);
+  }
+
+  /* The size it is laid out at off-screen in the News view: about what the Map view leaves it. */
+  .js .chart-map {
+    height: calc(100svh - 18rem);
+    min-height: 360px;
+    max-height: none;
+  }
+
+  /* Map view: the stage is one screen tall (less the header bar) and the map takes what the date and
+     the switch leave, so its buttons stay on screen. A quiet day keeps its small map. */
+  .view-map .stage:not(.stage-empty) {
+    display: flex;
+    flex-direction: column;
+    height: calc(100svh - var(--topbar-h));
+    min-height: 32rem;
+  }
+
+  .view-map .stage:not(.stage-empty) .panel {
+    flex: none;
+  }
+
+  .view-map .stage:not(.stage-empty) .chart {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .view-map .stage:not(.stage-empty) .chart-frame {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .view-map .stage:not(.stage-empty) .chart-map {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .js .stage-empty .chart-map {
+    height: 30vh;
+    min-height: 15rem;
+    max-height: 20rem;
+  }
+
+  .view-news .stage .chart {
+    position: absolute;
+    left: -200vw;
+    top: 0;
+    width: 100%;
+    visibility: hidden;
+  }
+
+  .view-map main > :not(.stage),
+  .view-map .panel > :not(.panel-head) {
+    display: none;
+  }
+}

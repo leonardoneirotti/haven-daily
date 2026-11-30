@@ -447,6 +447,10 @@ function flightSummary(raw) {
 async function interact(tab, profileName, diag) {
   const { s } = tab;
   const profile = PROFILES[profileName];
+  // A phone shows the chart in its Map view (#179): open it first, as a visitor would.
+  await evaluate(s, `(() => { const t = document.querySelector('.view-tab[data-view="map"]');
+    if (t && t.offsetParent) t.click(); return 1; })()`);
+  await sleep(600);
   await evaluate(s, `(() => { const f = __perf.frames; f.length = 0;
     (function loop(t) { f.push(t); requestAnimationFrame(loop); })(performance.now()); return 1; })()`);
   const rect = await evaluate(s, `(() => { const r = document.getElementById("chart").getBoundingClientRect();

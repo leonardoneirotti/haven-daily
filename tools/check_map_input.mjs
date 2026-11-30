@@ -110,6 +110,11 @@ async function open(which, device, options = {}) {
     await sleep(100);
   }
   await sleep(1500);
+  // A phone shows the chart in its Map view (#179): open it first, as a visitor would.
+  if (d.mobile) {
+    await ev(`(() => { const t = document.querySelector('.view-tab[data-view="map"]'); if (t && t.offsetParent) t.click(); return 1; })()`);
+    await sleep(600);
+  }
   const tab = { s, ev, device, close: () => send("Target.closeTarget", { targetId }) };
   // Zoom (from the scale the chart gives its ships), the chart's offset, the page's scroll.
   tab.state = () => ev(`(() => { const c = document.getElementById("port-map"), r = c.getBoundingClientRect();
