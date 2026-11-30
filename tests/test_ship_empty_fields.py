@@ -138,9 +138,16 @@ def test_the_ship_layer_sends_the_place_name_for_the_popup():
     ("NLRTM", "Rotterdam"), ("NL RTM", "Rotterdam"), ("NL_RTM", "Rotterdam"), ("nlrtm", "Rotterdam"),
     ("BEANR", "Antwerp"), ("BEANR>NLRTM", "Rotterdam"), ("ANTWERP>HAMBURG", "Hamburg"),
     ("NLEUR<>GBIMM", "Europoort – Immingham"),
-    ("ROTTERDAM", "Rotterdam"), ("ROTTERDAM 3E PETROHAVEN", "Rotterdam 3e Petrohaven"),
+    ("ROTTERDAM", "Rotterdam"),
     ("  ESSO   BELGIUM ANTWERP ", "Esso Belgium Antwerp"), ("rotterdam waalhaven", "Rotterdam Waalhaven"),
     ("XXQZQ", None), ("NL ZZZ", None), ("ZZ_QQQ>QQ QQQ", None),       # codes we can't read: never a guess
+    # From the 30 Nov dry run (#185 review of the stored data):
+    ("BASEL", "Basel"),                                  # a five-letter name, not a code (BA is no port country here)
+    ("GBEAM", None), ("NLRTM>GBEAM", None),              # a code not in the table, also as the next port
+    ("DDE", None), ("VLA-IMM-VLA", None),                # three-letter codes, not names
+    ("NLTLB00124BTTVS00195", None),                      # letters and digits mixed: a reference, not a place
+    ("ROTTERDAM 3E PETROHA", "Rotterdam 3e Petroha…"),   # AIS cuts at 20 characters: say it was cut
+    ("ROTTERDAM 3E PETROHAVEN", "Rotterdam 3e Petrohaven"),
 ])
 def test_the_destination_is_cleaned(raw, clean):
     assert ais.clean_destination(raw) == clean
