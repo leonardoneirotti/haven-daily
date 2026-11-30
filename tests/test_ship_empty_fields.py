@@ -139,7 +139,8 @@ def test_the_ship_layer_sends_the_place_name_for_the_popup():
     ("BEANR", "Antwerp"), ("BEANR>NLRTM", "Rotterdam"), ("ANTWERP>HAMBURG", "Hamburg"),
     ("NLEUR<>GBIMM", "Europoort – Immingham"),
     ("ROTTERDAM", "Rotterdam"),
-    ("  ESSO   BELGIUM ANTWERP ", "Esso Belgium Antwerp"), ("rotterdam waalhaven", "Rotterdam Waalhaven"),
+    ("  ESSO   BELGIUM ANTWERP ", "Esso Belgium Antwerp…"),   # exactly 20: the field was full, may be cut
+    ("rotterdam waalhaven", "Rotterdam Waalhaven"),
     ("XXQZQ", None), ("NL ZZZ", None), ("ZZ_QQQ>QQ QQQ", None),       # codes we can't read: never a guess
     # From the 30 Nov dry run (#185 review of the stored data):
     ("BASEL", "Basel"),                                  # a five-letter name, not a code (BA is no port country here)
