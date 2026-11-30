@@ -368,8 +368,9 @@
   var waterEl = L.DomUtil.create("canvas", "chart-water leaflet-zoom-animated", map.getPane("water"));
   var waterShow = null; // hands a picture to waterEl: "bitmaprenderer", or 2D where there is none
   var waterWorker = null;
+  var waterVersion = window.HAVEN_VERSIONS && window.HAVEN_VERSIONS["water.js"]; // its content version (#178)
   try {
-    waterWorker = new Worker(folder + "water.js");
+    waterWorker = new Worker(folder + "water.js" + (waterVersion ? "?v=" + waterVersion : ""));
     waterWorker.onmessage = takeWater;
     waterWorker.onerror = function () { waterWorker = null; waterJob = null; };
     waterWorker.postMessage({ land: landRings });

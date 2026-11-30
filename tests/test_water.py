@@ -183,7 +183,8 @@ def test_water_js_is_plain_javascript_that_loads_nothing():
 # ---------- map.js: the page's own thread only draws pictures ----------
 
 def test_map_js_starts_the_worker_from_water_js_next_to_it():
-    assert re.search(r"new Worker\(\s*folder\s*\+\s*\"water\.js\"\s*\)", MAP_JS)
+    # Versioned by its content since #178 (tests/test_cache_busting.py): folder + "water.js" + "?v=...".
+    assert re.search(r"new Worker\(\s*folder\s*\+\s*\"water\.js\"\s*[+)]", MAP_JS)
     assert re.search(r"var folder = .*document\.currentScript", MAP_JS)
 
 

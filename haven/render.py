@@ -12,7 +12,9 @@ Usage, from the project folder:
 from __future__ import annotations
 
 import argparse
+import functools
 import json
+import hashlib
 import tomllib
 import re
 import shutil
@@ -28,6 +30,7 @@ from haven import strike as haven_strike
 from haven import summarise
 from haven import ships as ship_snapshot
 from haven.clock import AMSTERDAM
+from haven.ais import FAILURE_SOURCE as SHIPS_FAILURE_SOURCE
 from haven.config import (CONFIG_DIR, RhineMeanings, RhineThresholds, SiteConfig, Source, load_places, load_rhine,
                           load_rhine_meanings, load_site, load_sources, preview_image_size)
 from haven.feeds import LEAD_PARAGRAPH_FEEDS
@@ -861,6 +864,10 @@ def prepare_briefs(briefs: list[dict], rhine_path: Path = CONFIG_DIR / "rhine.to
         brief["counts"] = {
             key: sum(1 for item in brief["items"] if item["severity_key"] == key) for key in SEVERITY_KEYS
         }
+        # Did this day try to read ships (#177)? Only then may its page say "No ship data": a brief written
+        # before ships existed has neither ships nor a failure line from the ship step.
+        brief["ships_tried"] = bool(brief.get("ships")) or any(
+            fix.get("source") == SHIPS_FAILURE_SOURCE for fix in (brief.get("build") or {}).get("failures") or [])
         keep_ships(brief, ship_view)
         prepare_ships(brief, ship_view)
         brief["map"] = map_payload(brief, ship_view)
@@ -1017,6 +1024,24 @@ def site_preview(path: str, page: str | None) -> dict:
             "path": path}
 
 
+@functools.lru_cache(maxsize=None)
+def static_version(name: str) -> str:
+    """The first 10 hex of the file's SHA-256 (#178): a changed file gets a new address, so a browser
+    can't combine a new page with an old script or stylesheet after a deploy (GitHub Pages caches every
+    file for 10 minutes)."""
+    return hashlib.sha256((STATIC_DIR / name).read_bytes()).hexdigest()[:10]
+
+
+def asset(name: str) -> str:
+    """ "static/<name>?v=<content version>", for the templates (prefixed with the page's root)."""
+    return f"static/{name}?v={static_version(name)}"
+
+
+# The files map-loader.js adds after the first paint, and the worker map.js starts: their versions go
+# to the loader as data-versions (#178).
+LOADED_LATER = ("basemap.js", "map.js", "water.js")
+
+
 def make_environment() -> Environment:
     env = Environment(
         loader=FileSystemLoader(TEMPLATES_DIR),
@@ -1038,6 +1063,8 @@ def make_environment() -> Environment:
         language_names=LANGUAGE_NAMES,
         ship_type_plurals=SHIP_TYPE_PLURALS,
         ship_layer_types=SHIP_LAYER_TYPES,
+        asset=asset,
+        loader_versions=json.dumps({name: static_version(name) for name in LOADED_LATER}),
         ship_hull=SHIP_HULL,
         ship_decks=SHIP_DECKS,
         max_items=MAX_ITEMS,

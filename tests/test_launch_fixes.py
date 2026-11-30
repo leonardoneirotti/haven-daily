@@ -71,7 +71,8 @@ def test_v1_day_has_no_ship_filter(tmp_path):
 def test_from_v2_a_failed_snapshot_still_shows_the_ships_dial(tmp_path, monkeypatch):
     """Hard rule 9: once ships are collected, a missing snapshot is a failure and is shown."""
     switch_ships_on(monkeypatch)
-    html = render_day(tmp_path, make_brief(items=[news()]))
+    # A day that tried to read ships and failed (#177: only such a day says so).
+    html = render_day(tmp_path, make_brief(items=[news()], build={"failures": [{"source": "Ship positions (aisstream.io)", "error": "timed out"}], "sources_checked": 8, "items_collected": 10, "items_kept": 1}))
     assert 'data-key="ships"' in html
     assert "Ships in the port area" in panel_status(html)
     assert "The AIS snapshot failed" in text_of(html)
@@ -343,7 +344,7 @@ def test_v1_says_nothing_about_ships_on_the_day_page_or_how_it_works(tmp_path):
 
 def test_from_v2_a_failed_snapshot_is_still_said_under_the_chart(tmp_path, monkeypatch):
     switch_ships_on(monkeypatch)
-    html = render_day(tmp_path, make_brief(items=[news()]))
+    html = render_day(tmp_path, make_brief(items=[news()], build={"failures": [{"source": "Ship positions (aisstream.io)", "error": "timed out"}], "sources_checked": 8, "items_collected": 10, "items_kept": 1}))  # tried and failed (#177)
     assert "The AIS snapshot failed." in text_of(html)
 
 

@@ -156,7 +156,10 @@ def test_v1_day_with_ships_has_no_ships_line(tmp_path):
 
 def test_v2_failed_snapshot_shows_a_note_on_the_chart(tmp_path, monkeypatch):
     switch_ships_on(monkeypatch)
-    html = render_day(tmp_path, make_brief(items=[news("medium", map=dict(PLACE))]))
+    # A day that tried to read ships and failed (#177: a failure line from the ship step).
+    failed = {"failures": [{"source": "Ship positions (aisstream.io)", "error": "timed out"}],
+              "sources_checked": 8, "items_collected": 10, "items_kept": 1}
+    html = render_day(tmp_path, make_brief(items=[news("medium", map=dict(PLACE))], build=failed))
     note = re.search(r'<p class="chart-note">(.*?)</p>', html)
     assert note and "The AIS snapshot failed" in note.group(1)
     assert SHIPS_LATER_LINE not in text_of(html)

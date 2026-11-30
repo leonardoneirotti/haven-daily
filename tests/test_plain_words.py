@@ -230,7 +230,7 @@ def test_v1_archive_rows_say_nothing_about_ships(tmp_path):
 
 def test_v2_archive_row_without_ships_says_no_ship_data(tmp_path, monkeypatch):
     switch_ships_on(monkeypatch)
-    page = archive(tmp_path, make_brief(status=status_three()))
+    page = archive(tmp_path, make_brief(status=status_three(), build={"failures": [{"source": "Ship positions (aisstream.io)", "error": "timed out"}], "sources_checked": 8, "items_collected": 10, "items_kept": 1}))  # tried and failed (#177)
     assert "No ship data" in visible_text(page)
     assert "No AIS" not in visible_text(page)
 

@@ -52,6 +52,14 @@ def switch_ships_on(monkeypatch):
         site, ships=True, ships_permission="docs/permissions/invented-for-a-test.md"))
 
 
+def switch_ships_off(monkeypatch):
+    """The ships switch off, for a test only (#177: config/site.toml has it on since 30 Nov 2026)."""
+    import dataclasses
+    site = render.load_site()
+    monkeypatch.setattr(render, "load_site", lambda *args, **kwargs: dataclasses.replace(
+        site, ships=False, ships_permission=None))
+
+
 def render_days(tmp_path, *briefs):
     briefs_dir = tmp_path / "briefs"
     briefs_dir.mkdir(parents=True)

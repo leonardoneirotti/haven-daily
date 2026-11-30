@@ -26,7 +26,7 @@ import pytest
 from haven import render, ships
 from haven.config import ConfigError, load_places, load_site
 from test_pins_geometry import NODE, js
-from test_render_real import make_brief, render_days
+from test_render_real import make_brief, render_days, switch_ships_off
 
 ROOT = Path(__file__).resolve().parent.parent
 MAP_JS = (ROOT / "static" / "map.js").read_text(encoding="utf-8")
@@ -122,10 +122,10 @@ def test_the_sample_snapshots_follow_the_format(day):
 # --- the switch ------------------------------------------------------------------------------------
 
 
-def test_the_switch_is_off_on_the_live_site():
+def test_the_switch_names_a_permission_whenever_it_is_on():
+    # Off until 30 Nov 2026; on since #177 with aisstream.io's written reply (tests/test_ships_on.py).
     site = load_site()
-    assert site.ships is False and site.ships_permission is None
-    assert re.search(r"^ships = false$", (ROOT / "config" / "site.toml").read_text(encoding="utf-8"), re.M)
+    assert site.ships is False or (ROOT / site.ships_permission).is_file()
 
 
 SITE = (ROOT / "config" / "site.toml").read_text(encoding="utf-8")
@@ -133,7 +133,8 @@ SITE = (ROOT / "config" / "site.toml").read_text(encoding="utf-8")
 
 def site_with(tmp_path, lines):
     path = tmp_path / "site.toml"
-    path.write_text(re.sub(r"^ships = false$", lines, SITE, flags=re.M), encoding="utf-8")
+    path.write_text(re.sub(r"^ships = (true|false)$(\nships_permission = .*$)?", lines, SITE, flags=re.M),
+                    encoding="utf-8")
     return path
 
 
@@ -172,14 +173,16 @@ def map_data(html):
     return json.loads(re.search(r'<script type="application/json" id="map-data">(.*?)</script>', html, re.S).group(1))
 
 
-def test_off_a_real_briefs_ships_are_ignored(tmp_path):
+def test_off_a_real_briefs_ships_are_ignored(tmp_path, monkeypatch):
+    switch_ships_off(monkeypatch)
     html = day_html(tmp_path, make_brief(ships=snapshot(vessel(name="Invented Real Ship"))))
     assert "Invented Real Ship" not in html
     assert map_data(html)["ships"] is None
     assert "Ships in the port area" not in html
 
 
-def test_off_the_map_data_has_nothing_new(tmp_path):
+def test_off_the_map_data_has_nothing_new(tmp_path, monkeypatch):
+    switch_ships_off(monkeypatch)
     html = day_html(tmp_path, make_brief(sample=True, ships=snapshot()))
     data = map_data(html)
     assert "ship_view" not in data and "ship_places" not in data

@@ -2,10 +2,10 @@
 {% import "_macros.html" as m %}
 {% block title %}{% if is_index %}{{ site.name }}{% else %}{{ brief.day | long_date }} · {{ site.name }}{% endif %}{% endblock %}
 {% block head %}
-<link rel="stylesheet" href="{{ root }}static/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="{{ root }}{{ asset("vendor/leaflet/leaflet.css") }}">
 {# The basemap is fetched at once, ahead of the fonts (found only once the stylesheet is in), but
    runs only after the first paint: map-loader.js adds the script, which takes this download (#104). #}
-<link rel="preload" href="{{ root }}static/basemap.js" as="script" fetchpriority="high">
+<link rel="preload" href="{{ root }}{{ asset("basemap.js") }}" as="script" fetchpriority="high">
 {% endblock %}
 {% block topbar_note %}<p class="topbar-note">{{ brief.day | short_date }} · No. {{ "%03d" % brief.edition }}</p>{% endblock %}
 {% block main %}
@@ -13,7 +13,7 @@
 {% set ships = brief.ships %}
 {# The Ships dial waits for v2 (#138): shown once ship positions are collected (a missing
    snapshot is then a failure, hard rule 9), or on a day that has ships (the samples). #}
-{% set show_ships = ships or ais_snapshot_built %}
+{% set show_ships = ships or (ais_snapshot_built and brief.ships_tried) %}
 <main id="main">
   {# The stage. The brief comes first: the panel (date, items, port status), then the chart as its
      index. On wide screens the panel floats over the chart's western side (open sea). On a day with
@@ -96,7 +96,7 @@
           {% endfor %}
           {% endif %}
         </div>
-        {% elif ais_snapshot_built %}
+        {% elif ais_snapshot_built and brief.ships_tried %}
         {# A real failure (hard rule 9), so it stays on the chart, but in its corner, off the port. #}
         <p class="chart-note">No ship positions for this day. The AIS snapshot failed.</p>
         {% endif %}
@@ -323,7 +323,7 @@
 {% block scripts %}
 {# The text, news and status show first (#104): these wait until the page is read (defer, in
    this order), and map-loader.js adds the basemap and map.js once the page has painted. #}
-<script defer src="{{ root }}static/vendor/leaflet/leaflet.js"></script>
-<script defer src="{{ root }}static/pins.js"></script>
-<script defer src="{{ root }}static/map-loader.js"></script>
+<script defer src="{{ root }}{{ asset("vendor/leaflet/leaflet.js") }}"></script>
+<script defer src="{{ root }}{{ asset("pins.js") }}"></script>
+<script defer src="{{ root }}{{ asset("map-loader.js") }}" data-versions="{{ loader_versions }}"></script>
 {% endblock %}

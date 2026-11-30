@@ -64,7 +64,7 @@ def test_the_chart_scripts_wait_until_the_page_is_read_and_keep_their_order(site
     # Deferred scripts run in the order they appear: Leaflet, pins.js, then the loader.
     for page in day_pages(site):
         sources = [s["src"] for s in soup_of(page).find_all("script", src=True) if s.has_attr("defer")]
-        names = [src.rsplit("/", 1)[-1] for src in sources]
+        names = [src.split("?v=")[0].rsplit("/", 1)[-1] for src in sources]  # versioned since #178
         assert names == ["leaflet.js", "pins.js", "map-loader.js"], page.name
 
 
@@ -144,10 +144,11 @@ def test_day_pages_fetch_the_basemap_ahead_of_the_fonts(site):
         links = [link for link in soup_of(page).find_all("link") if "preload" in link.get("rel", [])]
         assert len(links) == 1, page.name
         link = links[0]
-        assert link["href"].endswith("static/basemap.js") and link["as"] == "script"
+        href = link["href"].split("?v=")[0]  # versioned by content since #178 (test_cache_busting.py)
+        assert href.endswith("static/basemap.js") and link["as"] == "script"
         assert link.get("fetchpriority") == "high"
         assert not link.has_attr("crossorigin"), "must match the script tag map-loader.js adds, or it is fetched twice"
-        assert (page.parent / link["href"]).resolve().is_file()
+        assert (page.parent / href).resolve().is_file()
 
 
 def test_other_pages_do_not_fetch_the_basemap(site):
