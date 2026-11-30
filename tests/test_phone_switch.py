@@ -71,6 +71,16 @@ def test_the_map_view_fills_the_screen_and_hides_the_news_but_not_the_footer():
     assert "site-footer" not in re.sub(r"/\*.*?\*/", "", phone, flags=re.S)  # the footer always shows
 
 
+def test_the_map_view_fits_the_screen_under_the_date_and_switch():
+    # The stage is one screen tall (less the header bar); the map takes what the date and switch leave,
+    # so its buttons never run past the bottom of the screen. A quiet day keeps its small map.
+    phone = block("(max-width: 40rem)")
+    stage = re.search(r"\.view-map \.stage:not\(\.stage-empty\) \{([^}]*)\}", phone)
+    assert stage and "height: calc(100svh - var(--topbar-h))" in stage.group(1) and "flex-direction: column" in stage.group(1)
+    assert re.search(r"\.view-map \.stage:not\(\.stage-empty\) \.chart-frame \{[^}]*flex: 1", phone)
+    assert re.search(r"\.view-map \.stage:not\(\.stage-empty\) \.chart-map \{[^}]*height: 100%", phone)
+
+
 def test_in_the_news_view_the_chart_stays_laid_out_off_screen():
     phone = block("(max-width: 40rem)")
     rule = re.search(r"\.view-news \.stage \.chart \{([^}]*)\}", phone)
@@ -82,7 +92,8 @@ def test_in_the_news_view_the_chart_stays_laid_out_off_screen():
 def test_the_view_lives_in_the_address_only():
     assert 'location.hash === "#map"' in SITE_JS
     assert "history.replaceState" in SITE_JS
-    assert "localStorage" not in SITE_JS and "sessionStorage" not in SITE_JS and "cookie" not in SITE_JS
+    code = re.sub(r"/\*.*?\*/|//[^\n]*", "", SITE_JS, flags=re.S)  # comments may say "no cookies"
+    assert "localStorage" not in code and "sessionStorage" not in code and "cookie" not in code
     assert re.search(r'matchMedia\("\(max-width: 40rem\)"\)', SITE_JS)   # phones only
     assert 'dispatchEvent(new Event("resize"))' in SITE_JS                  # Leaflet measures the chart again
 
