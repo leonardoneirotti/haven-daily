@@ -3159,10 +3159,6 @@ td.ais-text {
     min-height: 32rem;
   }
 
-  .view-map .stage:not(.stage-empty) .panel {
-    flex: none;
-  }
-
   .view-map .stage:not(.stage-empty) .chart {
     display: flex;
     flex: 1;
