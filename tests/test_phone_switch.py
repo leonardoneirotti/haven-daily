@@ -82,10 +82,13 @@ def test_the_map_view_hides_the_two_small_lines_but_keeps_the_date():
 def test_the_map_fills_the_screen_down_to_the_bottom_in_the_map_view():
     # Header bar + date and switch + map = one screen; the legend and footer come after, by scrolling.
     phone = block("(max-width: 40rem)")
-    rule = re.search(r"\.view-map \.stage:not\(\.stage-empty\) \.chart-map \{([^}]*)\}", phone)
+    # Not while the chart is full screen or expanded: then it fills the whole screen (#134; the input
+    # check caught "expanded: chart 390 × 549" in the #180 review run).
+    rule = re.search(r"\.view-map \.stage:not\(\.stage-empty\) \.chart-frame:not\(\.is-full\) \.chart-map \{([^}]*)\}", phone)
     assert rule and "height: calc(100svh - var(--topbar-h) - var(--view-head-h, 11rem))" in rule.group(1)
     assert "max-height: none" in rule.group(1)
     assert not re.search(r"\.view-map \.stage:not\(\.stage-empty\) \{[^}]*height: calc\(100svh", phone)  # no screen-tall stage
+    assert not re.search(r"\.view-map [^{,]*(?<!\.is-full\) )\.chart-map \{[^}]*height", phone)  # every Map-view height spares the full chart
     # site.js measures the date and switch after every view change and on resize, before Leaflet does.
     assert 'setProperty("--view-head-h"' in SITE_JS
     assert re.search(r'addEventListener\("resize", measureHead\)', SITE_JS)
