@@ -299,3 +299,22 @@ def test_the_speed_run_measures_the_ship_layer_and_a_busy_day():
     assert "make_busy_ships.py" in SPEED_YML
     busy = (ROOT / "tools" / "make_busy_ships.py").read_text(encoding="utf-8")
     assert "COUNT = 250" in busy
+
+
+# --- the zoom step with ships on (owner, 30 Nov 2026) ---------------------------------------------
+# The 29 Nov dry run's 91 real ships made a laptop zoom step 0.14 s (target 0.10 s). The profile
+# showed native compositing, not map.js: the ships' canvas was scaled and composited on every frame of
+# the zoom animation. It now sits out each animated zoom and comes back drawn once at the new zoom.
+
+
+def test_the_ships_canvas_sits_out_each_animated_zoom():
+    hide = re.search(r'map\.on\("zoomanim", function \(\) \{ shipsPane\.style\.display = "none"; \}\)', MAP_JS)
+    assert hide, "the ships' pane is not hidden during an animated zoom"
+    assert 'map.on("zoomstart"' not in MAP_JS  # a glide (fly-to) starts a zoom too: its ships stay shown
+
+
+def test_the_ships_come_back_after_the_redraw_at_the_new_zoom():
+    back = MAP_JS[MAP_JS.index('map.on("zoomanim"'):]
+    back = back[:back.index("\n  }\n")]
+    assert 'map.on("moveend"' in back and "requestAnimationFrame" in back
+    assert 'shipsPane.style.display = ""' in back
