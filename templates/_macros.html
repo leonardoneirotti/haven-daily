@@ -60,7 +60,7 @@
 {%- endmacro %}
 
 {% macro dial(ind, root) -%}
-<li class="dial" data-key="{{ ind.key }}">
+<li class="dial" id="dial-{{ ind.key }}" data-key="{{ ind.key }}">
   <p class="dial-label">{{ icon(ind.icon) }}{{ ind.label }}</p>
   <div class="dial-reading">
     <div>

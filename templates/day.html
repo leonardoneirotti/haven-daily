@@ -34,6 +34,22 @@
           <a class="view-tab" href="#chart" data-view="map">Map{% if ships %} <span>· {{ ships.count }} ships</span>{% endif %}</a>
         </nav>
       </header>
+      {# A phone's status chips (#179 PR 2): shown only on a phone with JavaScript (style.css), where
+         they replace the status list below; each one opens its full dial. #}
+      <ul class="status-chips" aria-label="Port status">
+        {% for ind in brief.status %}
+        <li><a class="status-chip" href="#dial-{{ ind.key }}">
+          <span class="chip-label">{{ m.icon(ind.icon) }}{{ ind.label }}</span>
+          <span class="chip-value lvl-{{ ind.level_key }}">{{ m.icon(level_icons[ind.level_key]) }}{% if ind.value is none %}No data{% else %}{{ ind.display_value }}{% if ind.unit %} {{ ind.unit }}{% endif %}{% endif %}<span class="visually-hidden">, {{ ind.level_label }}</span></span>
+        </a></li>
+        {% endfor %}
+        {% if show_ships %}
+        <li><a class="status-chip" href="#dial-ships">
+          <span class="chip-label">{{ m.icon("ship") }}Ships in the port area</span>
+          <span class="chip-value">{% if ships %}{{ ships.count }}{% else %}No data{% endif %}</span>
+        </a></li>
+        {% endif %}
+      </ul>
       {% if items %}
       <ol class="panel-items" aria-label="Today's items">
         {# Every entry behaves the same (M3, #82): with JavaScript a click opens it here (its
@@ -166,7 +182,7 @@
         {{ m.dial(ind, root) }}
         {% endfor %}
         {% if show_ships %}
-        <li class="dial" data-key="ships">
+        <li class="dial" id="dial-ships" data-key="ships">
           <p class="dial-label">{{ m.icon("ship") }}Ships in the port area</p>
           <div class="dial-reading">
             <div>
@@ -188,7 +204,11 @@
             {% endfor %}
           </p>
           {% if ships.expected_list is not none %}<p class="dial-note">{{ ships.expected_list | length }} expected in the next 24 h</p>{% endif %}
-          <div class="dial-places">
+          {# Folded on a phone with JavaScript (site.js, #179 PR 2): the button shows only there; the
+             list stays open everywhere else. #}
+          {% set place_count = namespace(n=0) %}{% for group in ships.places %}{% set place_count.n = place_count.n + group.places | length %}{% endfor %}
+          <button type="button" class="dial-places-toggle" aria-expanded="true" aria-controls="dial-places-list"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg>Ships by place · {{ place_count.n }} {{ "place" if place_count.n == 1 else "places" }}</button>
+          <div class="dial-places" id="dial-places-list">
             {% for group in ships.places %}
             <p class="dial-places-head">{{ group.heading }}</p>
             <ul>
