@@ -39,11 +39,11 @@ def position(mmsi, lat, lon, nav=0, sog=0.0, cog=90.0, heading=90, name="INVENTE
                                            "Sog": sog, "Cog": cog, "TrueHeading": heading, "Valid": True}}}
 
 
-def static(mmsi, ship_type, name="INVENTED CARRIER", length=(150, 30), draught=9.5, destination="NLRTM"):
+def static(mmsi, ship_type, name="INVENTED CARRIER", length=(150, 30), draught=9.5, destination="NLRTM", width=(10, 12)):
     return {"MessageType": "ShipStaticData",
             "MetaData": {"MMSI": mmsi, "ShipName": name, "time_utc": "2026-11-30 05:51:00.000000 +0000 UTC"},
             "Message": {"ShipStaticData": {"UserID": mmsi, "Name": name + "@@@@", "Type": ship_type,
-                                           "Dimension": {"A": length[0], "B": length[1], "C": 10, "D": 12},
+                                           "Dimension": {"A": length[0], "B": length[1], "C": width[0], "D": width[1]},
                                            "MaximumStaticDraught": draught, "Destination": destination,
                                            "CallSign": "INV123", "ImoNumber": 9000001, "Valid": True}}}
 
@@ -60,7 +60,8 @@ MESSAGES = [
     # 4. A passenger ship: not cargo or tanker, left out.
     position(244000004, ECT.lat, ECT.lon, nav=5), static(244000004, 60, name="INVENTED FERRY"),
     # 5. An inland barge (short and shallow): not seagoing, left out.
-    position(244000005, ECT.lat, ECT.lon, nav=5), static(244000005, 79, name="INVENTED BARGE", length=(60, 25), draught=3.2),
+    position(244000005, ECT.lat, ECT.lon, nav=5), static(244000005, 79, name="INVENTED BARGE", length=(60, 25), draught=3.2,
+                                                         width=(5, 6)),
     # 6. A position with no static data in the window: type unknown, left out.
     position(244000006, ECT.lat, ECT.lon, nav=5, name="INVENTED SIX"),
     # 7. Static data with no position: nowhere to put it, left out.
@@ -107,6 +108,26 @@ def test_type_status_and_place():
     assert (ships["INVENTED THREE"]["status"], ships["INVENTED THREE"]["place"]) == ("underway", None)
     assert ships["INVENTED THREE"]["speed_kn"] == 12.5 and ships["INVENTED THREE"]["heading"] == 90
     assert ships["INVENTED ONE"]["length_m"] == 180  # A + B
+    assert ships["INVENTED ONE"]["width_m"] == 22  # C + D (#156: inland vessels are narrow)
+
+
+# Inland tankers and barges (owner, 30 Nov 2026): the 29 Nov dry run kept 51 tankers, many at
+# Waalhaven, Vondelingenplaat and Botlek; inland tankers are often 110-135 m long but at most about
+# 11.45 m wide (the Rhine's limit), so a length test alone let them in.
+@pytest.mark.parametrize("size, draught, kept", [
+    (((80, 30), (5, 6)), 3.8, False),     # 110 x 11 m inland tanker, even loaded: left out
+    (((100, 35), (5, 6)), 4.2, False),    # 135 x 11 m, the largest Rhine size: left out
+    (((90, 30), (8, 9)), 6.5, True),      # 120 x 17 m seagoing tanker: kept
+    (((150, 50), (5, 6)), 4.0, True),     # 200 m long: seagoing whatever its width
+    (((0, 0), (0, 0)), 7.0, True),        # no sizes sent, but 7 m deep: seagoing
+    (((0, 0), (0, 0)), 3.0, False),       # no sizes and shallow: not shown
+])
+def test_inland_vessels_are_left_out_by_their_width(size, draught, kept):
+    length, width = size
+    messages = [position(244000010, ECT.lat, ECT.lon, nav=5),
+                static(244000010, 80, name="INVENTED SIZE", length=length, width=width, draught=draught)]
+    _, snap = snapshot_of(messages)
+    assert bool(snap["vessels"]) is kept
 
 
 def test_the_snapshot_has_the_shared_format():
