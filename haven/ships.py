@@ -90,7 +90,7 @@ def _check_vessel(ship, place_ids: set[str]) -> list[str]:
     for name in ("lat", "lon"):
         if not _number(ship[name]):
             problems.append(f"{name} must be a number")
-    for name in ("heading", "speed_kn", "length_m"):
+    for name in ("heading", "speed_kn", "length_m", "width_m"):  # width_m: AIS since #156
         if ship.get(name) is not None and not _number(ship[name]):
             problems.append(f"{name} must be a number or null")
     return problems + _check_place(ship, place_ids)

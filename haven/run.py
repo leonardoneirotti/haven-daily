@@ -44,6 +44,7 @@ or AI call and exits 2, changing nothing.
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import traceback
 from dataclasses import dataclass, field, replace
@@ -51,7 +52,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Callable
 
-from haven import clock, storage
+from haven import ais, clock, storage
 from haven.collect import ArticleResult, CollectResult, add_article_text, run_collect
 from haven.config import load_filter, load_sources
 from haven.env import load_env
@@ -77,10 +78,16 @@ COLLECT_STEP = "Collect step"
 FILTER_STEP = "Relevance filter"
 ARTICLE_STEP = "Article text"
 RHINE_STEP = "Rhine level"
+SHIPS_STEP = ais.FAILURE_SOURCE  # "Ship positions (aisstream.io)" (#156)
 KNOWN_STRIKE_DAYS = 14  # the summariser's known-strike list (§5.5, §5.7)
 _AI_DOWN = "AI unavailable: "  # how the filter and summariser start their outage line
 
 FROM_ENV = object()  # `client` default: make one from ANTHROPIC_API_KEY (None = no key = AI unavailable)
+
+
+def _read_ships(read_at):
+    """About 10 minutes of aisstream.io (#156, permission of 29 Nov 2026), in the summary batch's wait."""
+    return ais.read_ais(os.environ.get("AISSTREAM_API_KEY"), read_at)
 
 
 @dataclass(frozen=True)
@@ -93,6 +100,7 @@ class Steps:
     finish_summary: Callable = finish_batch  # (pending) -> SummaryResult
     weather: Callable = read_weather  # (fetcher, read_at) -> WeatherResult
     rhine: Callable = read_rhine  # (fetcher, read_at) -> RhineResult
+    ships: Callable = _read_ships  # (read_at) -> ais.AisResult, only when ships are asked for (#156)
 
 
 @dataclass(frozen=True)
@@ -154,8 +162,11 @@ def _guarded(source: str, failures: list[dict], call: Callable):
 
 
 def run(*, last_trigger: bool = False, data_dir: Path = storage.DATA_DIR, utc_now=clock.system_clock,
-        client=FROM_ENV, fetcher=None, sources=None, filter_config=None, steps: Steps | None = None) -> Outcome:
-    """The morning pipeline, once. Writes today's three files or nothing; never half of them."""
+        client=FROM_ENV, fetcher=None, sources=None, filter_config=None, steps: Steps | None = None,
+        ships: bool = False) -> Outcome:
+    """The morning pipeline, once. Writes today's three files or nothing; never half of them.
+    `ships`: read the morning ship snapshot too (the `ships` switch, or a dry run's preview, #156);
+    otherwise no ship source is contacted."""
     steps = steps or Steps()
     data_dir = Path(data_dir)
     today = clock.today(utc_now)
@@ -222,6 +233,13 @@ def run(*, last_trigger: bool = False, data_dir: Path = storage.DATA_DIR, utc_no
     weather = weather or WeatherResult(no_data_reading(now()))
     rhine = _guarded(RHINE_STEP, status_failures, lambda: steps.rhine(fetcher, now()))
     rhine = rhine or RhineResult(kaub=kaub_no_data(), lobith=lobith_no_data())
+    # The ship snapshot (#156), also in the batch's wait; never without `ships`.
+    ship_snapshot = None
+    if ships:
+        found = _guarded(SHIPS_STEP, status_failures, lambda: steps.ships(now()))
+        if found is not None:
+            ship_snapshot = found.snapshot
+            status_failures.extend(found.failures)
 
     # 6. Collect the summaries.
     summary = None
@@ -276,7 +294,7 @@ def run(*, last_trigger: bool = False, data_dir: Path = storage.DATA_DIR, utc_no
             "failures": failures + status_failures + hidden_items(shown),  # printed in the run log too
             "ai_usage": _usage(filtered, summary),
         },
-        "ships": None,  # the AIS snapshot is v2 (#31)
+        "ships": ship_snapshot,  # None unless asked for (#156)
     }
     stored_status = [weather.reading, *rhine.stored, strike.reading]
     try:
@@ -335,11 +353,16 @@ def main(argv=None) -> int:
                         help="the day's last scheduled run: if the AI is unavailable, write a reduced brief")
     parser.add_argument("--data-dir", type=Path, default=storage.DATA_DIR,
                         help="where data/items, data/status and data/briefs live (default: the repo's data/)")
+    parser.add_argument("--ships-preview", action="store_true",
+                        help="dry runs only (#156): read the morning ship snapshot although the ships switch is off")
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # headlines and "·" on a Windows console
     load_env()
-    outcome = run(last_trigger=args.last_trigger, data_dir=args.data_dir)
+    from haven.config import load_site
+
+    ships = load_site().ships or args.ships_preview  # the switch (config/site.toml), or a dry run's preview
+    outcome = run(last_trigger=args.last_trigger, data_dir=args.data_dir, ships=ships)
     print(outcome.message)
     if outcome.brief is not None:
         build = outcome.brief["build"]
@@ -350,6 +373,10 @@ def main(argv=None) -> int:
               f"{usage['summariser']['batch_input_tokens']:,} in / {usage['summariser']['batch_output_tokens']:,} out, "
               f"standard {usage['summariser']['standard_input_tokens']:,} in / "
               f"{usage['summariser']['standard_output_tokens']:,} out.")
+        snap = outcome.brief.get("ships")
+        if snap:  # counts only: names and positions stay in the brief (#156)
+            vessels = snap["vessels"]
+            print(f"Ships: {len(vessels)} kept, {sum(1 for v in vessels if v['place'])} matched to places.")
         for line in log_lines(outcome.brief):
             print(line)
         for path in outcome.paths:

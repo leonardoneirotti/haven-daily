@@ -59,5 +59,5 @@ Tested from a desktop, not from GitHub Actions IPs. Some sites may still block t
 
 | Source | Notes |
 |---|---|
-| aisstream.io | Free AIS WebSocket, bounding box, API key via GitHub sign-in. Beta, 1–3 min lag. **Check terms for public display.** |
+| aisstream.io | Free AIS WebSocket, bounding box, API key via GitHub sign-in. Beta, 1–3 min lag. **Allowed 29 Nov 2026** (written reply, `docs/permissions/2026-11-29-aisstream.md`): one ~10-minute connection each morning, Rotterdam area, non-commercial, credit + link, no ship ids. Adapter: `haven/ais.py` (#156). |
 | searoute (Python package) | Estimated sea routes for visualisation, not navigation. |

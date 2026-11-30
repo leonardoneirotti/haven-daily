@@ -1,0 +1,36 @@
+# The aisstream.io connection check (#156, owner 29 Nov 2026): by hand only. One connection of a
+# couple of minutes to the chart sheet, then the counts are printed: messages, ships, ships kept
+# (seagoing cargo and tankers), ships matched to places. No names, positions or ship ids are printed,
+# and nothing is written or published. Standard library only: no package is installed.
+name: AIS connection check
+
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: "How long to listen, in seconds (the morning job listens 600)"
+        default: "120"
+
+# Read the code, nothing else.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      # Values from GitHub go in through env, never pasted into the command line.
+      - name: Listen and print counts only
+        env:
+          AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
+          LISTEN_SECONDS: ${{ inputs.seconds }}
+        run: python -m haven.ais --check --seconds "$LISTEN_SECONDS"

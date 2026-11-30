@@ -51,10 +51,11 @@ def test_daily_runs_only_on_main_and_checks_out_main():
     assert "ref: ${{ inputs.dry_run && github.sha || 'main' }}" in code
 
 
-def test_the_only_secret_anywhere_is_the_claude_key_in_the_daily_runner_step():
+def test_the_only_secrets_are_the_claude_and_aisstream_keys_in_the_daily_runner_step():
+    # The aisstream key since #156 (owner, 29 Nov 2026): read only when ships are on.
     for text in (PAGES, TESTS):
         assert "secrets." not in code_lines(text)
-    assert re.findall(r"secrets\.\w+", code_lines(DAILY)) == ["secrets.ANTHROPIC_API_KEY"]
+    assert re.findall(r"secrets\.\w+", code_lines(DAILY)) == ["secrets.ANTHROPIC_API_KEY", "secrets.AISSTREAM_API_KEY"]
     assert not re.search(r"echo[^\n]*secrets", DAILY)
 
 

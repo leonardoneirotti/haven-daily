@@ -57,6 +57,13 @@
     return Math.round(Math.max(450, Math.min(900, 450 + 0.25 * pixels + 120 * Math.abs(zoomLevels))));
   }
 
+  // How big a ship is drawn, against its full size (owner, review of PR #176): 0.75 at the opening view
+  // (and if zoomed out past it), growing in a straight line to 1 two zoom levels in, then 1. The
+  // numbers stay clearly the most visible thing on the opening view, on a laptop and on a phone.
+  function shipScale(zoom, openingZoom) {
+    return Math.min(1, 0.75 + 0.125 * Math.max(0, zoom - openingZoom));
+  }
+
   // A place on the chart's free area (edges included; left = right edge of the panel). Its marker
   // is shown with its whole number: nudgeInside moves it inward when it sticks out. The home view
   // uses this to decide which of the day's pins are on screen (owner, PR #91).
@@ -133,7 +140,7 @@
 
   root.HavenPins = { boxAt: boxAt, overlaps: overlaps, separateSides: separateSides, glideEase: glideEase,
     coveredBoxes: coveredBoxes,
-    glideDuration: glideDuration, onChart: onChart,
+    glideDuration: glideDuration, onChart: onChart, shipScale: shipScale,
     nudgeInside: nudgeInside, swipeTaker: swipeTaker,
     cardHtml: cardHtml };
 })(typeof window !== "undefined" ? window : globalThis);

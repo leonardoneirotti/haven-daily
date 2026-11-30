@@ -193,7 +193,7 @@
             </ul>
             {% endfor %}
           </div>
-          <p class="dial-meta"><span>Snapshot <time datetime="{{ ships.snapshot_start }}">{{ ships.snapshot_start | clock }}</time>–<time datetime="{{ ships.snapshot_end }}">{{ ships.snapshot_end | clock }}</time></span><span>{{ ships.source_name }}</span></p>
+          <p class="dial-meta"><span>Snapshot <time datetime="{{ ships.snapshot_start }}">{{ ships.snapshot_start | clock }}</time>–<time datetime="{{ ships.snapshot_end }}">{{ ships.snapshot_end | clock }}</time></span>{% if ships.source_id == "aisstream" %}<a href="https://aisstream.io">{{ ships.source_name }}{{ m.icon("external") }}</a>{% else %}<span>{{ ships.source_name }}</span>{% endif %}</p>
           {% elif ships %}
           <p class="dial-status">
             <button type="button" class="link-button needs-map" data-action="show-ships" data-status="anchored">{{ m.icon("anchor") }}{{ ships.at_anchor }} at anchor</button>
@@ -201,7 +201,7 @@
             <button type="button" class="link-button needs-map" data-action="show-ships" data-status="underway">{{ ships.underway }} under way</button>
             <span class="no-map">{{ ships.underway }} under way</span>
           </p>
-          <p class="dial-meta"><span>Snapshot <time datetime="{{ ships.snapshot_start }}">{{ ships.snapshot_start | clock }}</time>–<time datetime="{{ ships.snapshot_end }}">{{ ships.snapshot_end | clock }}</time></span><span>{{ ships.source_name }}</span></p>
+          <p class="dial-meta"><span>Snapshot <time datetime="{{ ships.snapshot_start }}">{{ ships.snapshot_start | clock }}</time>–<time datetime="{{ ships.snapshot_end }}">{{ ships.snapshot_end | clock }}</time></span>{% if ships.source_id == "aisstream" %}<a href="https://aisstream.io">{{ ships.source_name }}{{ m.icon("external") }}</a>{% else %}<span>{{ ships.source_name }}</span>{% endif %}</p>
           {% endif %}
         </li>
         {% endif %}
