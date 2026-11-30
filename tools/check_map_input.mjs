@@ -449,6 +449,36 @@ const CHECKS = [
     const r = await swipe(t, await t.openPoint(0.5, 0.6), 0, -240);
     return `page scrolls ${r.page} px, chart moves ${r.chart} px`;
   }],
+  // #180 review: in a phone's Map view a swipe on the map moves the map; outside it, the page scrolls.
+  ["Phone, Map view: vertical swipe on the map (finger up 240 px)", "phone", async (t) => {
+    await t.ev("window.scrollTo(0, 0); 1");
+    await sleep(500);
+    const r = await swipe(t, await t.openPoint(0.5, 0.6), 0, -240);
+    return `chart moves ${r.chart} px, page scrolls ${r.page} px`;
+  }],
+  ["Phone, Map view: swipe on the date above the map until the footer shows", "phone", async (t) => {
+    await t.ev("window.scrollTo(0, 0); 1");
+    await sleep(500);
+    const start = await t.ev("scrollY");
+    const outside = `(() => { const m = document.querySelector(".stage .chart-map").getBoundingClientRect();
+      for (const sel of [".site-footer", ".chart-legend", "#brief-title"]) {
+        const e = document.querySelector(sel); if (!e) continue; const r = e.getBoundingClientRect();
+        const top = Math.max(r.top, 0), bottom = Math.min(r.bottom, innerHeight);
+        if (bottom - top < 30) continue; const y = Math.round((top + bottom) / 2);
+        if (y > m.top && y < m.bottom) continue; return { x: Math.round(innerWidth / 2), y }; }
+      return null; })()`;
+    const footerShown = `document.querySelector(".site-footer").getBoundingClientRect().bottom <= innerHeight + 1`;
+    let swipes = 0, chartMoved = 0;
+    while (swipes < 8 && !(await t.ev(footerShown))) {
+      const p = await t.ev(outside);
+      if (!p) break;
+      const r = await swipe(t, p, 0, -Math.min(200, p.y - 10));
+      chartMoved += r.chart;
+      swipes++;
+    }
+    const page = Math.round((await t.ev("scrollY")) - start);
+    return `page scrolls ${page} px in ${swipes} swipe(s), chart moves ${chartMoved} px; footer fully shown: ${(await t.ev(footerShown)) ? "yes" : "no"}`;
+  }],
   ["Phone: sideways drag, opening view (150 px)", "phone", async (t) => {
     await scrollChartToTop(t, -150);
     const r = await swipe(t, await t.openPoint(0.7, 0.5), -150, 0);

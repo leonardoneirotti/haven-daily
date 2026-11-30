@@ -60,6 +60,18 @@ document.addEventListener("DOMContentLoaded", function () {
   var root = document.documentElement;
   var view = location.hash === "#map" ? "map" : "news";
 
+  // In the Map view the map fills the screen down to the bottom (#180 review): CSS takes the header
+  // bar and this measure (everything between the bar and the map: the date and the switch) off 100svh.
+  function measureHead() {
+    if (!root.classList.contains("view-map")) return;
+    var map = document.querySelector(".stage .chart-map"), chart = document.querySelector(".stage .chart");
+    if (!map || !chart) return;
+    // --topbar-h in pixels, as CSS uses it: the chart's scroll-margin-top is set to it (style.css).
+    var barHeight = parseFloat(getComputedStyle(chart).scrollMarginTop) || 0;
+    var above = map.getBoundingClientRect().top + window.scrollY - barHeight;
+    root.style.setProperty("--view-head-h", Math.max(0, Math.round(above)) + "px");
+  }
+
   function show(next, remember) {
     view = next;
     var onPhone = !!(phone && phone.matches);
@@ -77,6 +89,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // Some embedded viewers don't allow it; the switch still works.
       }
     }
+    measureHead();
     window.dispatchEvent(new Event("resize")); // Leaflet measures the chart again
   }
 
@@ -101,4 +114,11 @@ document.addEventListener("DOMContentLoaded", function () {
     if (item && view !== "map" && !item.closest("#port-map")) show("map", true);
   });
   if (phone && phone.addEventListener) phone.addEventListener("change", function () { show(view, false); });
+  // Added before map.js's own: the measure is fresh when Leaflet sizes the chart on a resize.
+  window.addEventListener("resize", measureHead);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { // the date's own font can change its height
+      if (root.classList.contains("view-map")) show(view, false);
+    });
+  }
 })();

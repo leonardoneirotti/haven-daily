@@ -3143,43 +3143,26 @@ td.ais-text {
     box-shadow: 0 1px 3px var(--shadow);
   }
 
-  /* The size it is laid out at off-screen in the News view: about what the Map view leaves it. */
+  /* The size it is laid out at off-screen in the News view: what the Map view gives it (below). */
   .js .chart-map {
-    height: calc(100svh - 18rem);
+    height: calc(100svh - var(--topbar-h) - var(--view-head-h, 11rem));
     min-height: 360px;
     max-height: none;
   }
 
-  /* Map view: the stage is one screen tall (less the header bar) and the map takes what the date and
-     the switch leave, so its buttons stay on screen. A quiet day keeps its small map. */
-  .view-map .stage:not(.stage-empty) {
-    display: flex;
-    flex-direction: column;
-    height: calc(100svh - var(--topbar-h));
-    min-height: 32rem;
+  /* Map view (#180 review): the edition line and the publication line go, the date stays. */
+  .view-map .panel-head .kicker,
+  .view-map .panel-head .publication {
+    display: none;
   }
 
-  .view-map .stage:not(.stage-empty) .chart {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  .view-map .stage:not(.stage-empty) .chart-frame {
-    flex: 1;
-    min-height: 0;
-  }
-
+  /* Map view: the map fills the screen down to the bottom. --view-head-h is what sits between the
+     header bar and the map (the date and the switch), measured by site.js; the legend and the
+     footer come after, by scrolling. A quiet day keeps its small map. */
   .view-map .stage:not(.stage-empty) .chart-map {
-    height: 100%;
-    min-height: 0;
-  }
-
-  .js .stage-empty .chart-map {
-    height: 30vh;
-    min-height: 15rem;
-    max-height: 20rem;
+    height: calc(100svh - var(--topbar-h) - var(--view-head-h, 11rem));
+    min-height: 18rem;
+    max-height: none;
   }
 
   .view-news .stage .chart {

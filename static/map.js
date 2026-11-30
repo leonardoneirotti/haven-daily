@@ -1378,6 +1378,9 @@
   el.addEventListener("touchstart", function (event) {
     cancelAnimationFrame(glide);
     swipe = null;
+    // A phone's Map view (#180 review): every swipe on the map moves the map. The page still scrolls
+    // from outside it (the date, the legend, the footer).
+    if (document.documentElement.classList.contains("view-map")) return;
     if (event.touches.length !== 1 || event.target.closest(".leaflet-control, .leaflet-popup")) return;
     var touch = event.touches[0];
     swipe = { x: touch.clientX, y: touch.clientY, lastY: touch.clientY, lastT: event.timeStamp, speed: 0, taker: null, room: chartRoom() };
