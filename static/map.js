@@ -738,17 +738,6 @@
     if (!layerView) return;
     ships.forEach(function (s) { s.marker.setRadius(shipLength(s.ship) / 2); });
   });
-  // The ships' canvas sits out each animated zoom (button, wheel, double-click) and comes back once it
-  // is drawn at the new zoom (owner, 30 Nov 2026): scaled and composited on every frame of the zoom, it
-  // made a laptop zoom step take 0.14 s with the 29 Nov dry run's 91 real ships (target 0.10 s). A glide
-  // (fly-to) sends no "zoomanim", so its ships stay shown.
-  var shipsPane = layerView ? map.getPane("ships") : null;
-  if (shipsPane) {
-    map.on("zoomanim", function () { shipsPane.style.display = "none"; });
-    map.on("moveend", function () {
-      if (shipsPane.style.display) requestAnimationFrame(function () { shipsPane.style.display = ""; });
-    });
-  }
 
   // ---------- Numbered items ----------
   // Each item with a place shows its number on the chart, with the place's name beside it.
