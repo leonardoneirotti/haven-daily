@@ -3158,8 +3158,9 @@ td.ais-text {
 
   /* Map view: the map fills the screen down to the bottom. --view-head-h is what sits between the
      header bar and the map (the date and the switch), measured by site.js; the legend and the
-     footer come after, by scrolling. A quiet day keeps its small map. */
-  .view-map .stage:not(.stage-empty) .chart-map {
+     footer come after, by scrolling. A quiet day keeps its small map; a full-screen or expanded
+     chart fills the whole screen as before (#134). */
+  .view-map .stage:not(.stage-empty) .chart-frame:not(.is-full) .chart-map {
     height: calc(100svh - var(--topbar-h) - var(--view-head-h, 11rem));
     min-height: 18rem;
     max-height: none;
