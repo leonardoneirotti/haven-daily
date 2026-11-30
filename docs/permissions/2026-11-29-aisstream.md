@@ -34,7 +34,7 @@
 | **No ship ids shown or stored** | the MMSI is used only in memory, to join a ship's position and its static data; no MMSI, IMO number or call sign is in the brief, the data files, the page or the run log (tested) |
 | **Stop if they object** | if aisstream.io objects, the `ships` switch goes off and the adapter is no longer called; past briefs keep their snapshot only if aisstream agrees |
 
-Only seagoing cargo ships and tankers are kept (AIS types 70–89, at least 100 m long or 5 m deep), so no small private craft. Tests: `tests/test_ais.py`.
+Only seagoing cargo ships and tankers are kept (AIS types 70–89, at least 12 m wide or 140 m long, which leaves out inland tankers and barges; with no width sent, 140 m long or 5 m deep), so no small private craft. Tests: `tests/test_ais.py`.
 
 ## Follow-up
 

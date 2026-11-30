@@ -7,8 +7,10 @@ used only in memory, to join a ship's position and its static data); stop if ais
 
 What it returns is the shared morning snapshot (haven/ships.py), `kind = "positions"`:
 - only seagoing cargo ships and tankers (AIS type 70-79 "cargo", 80-89 "tanker"; AIS can't tell container
-  from bulk, owner #156). "Seagoing" = at least SEAGOING_LENGTH_M long or SEAGOING_DRAUGHT_M deep, which
-  leaves out the inland barges that also send AIS;
+  from bulk, owner #156). "Seagoing" = at least SEAGOING_WIDTH_M wide or SEAGOING_LENGTH_M long; with no
+  width sent, SEAGOING_LENGTH_M long or SEAGOING_DRAUGHT_M deep. Inland tankers and barges are often
+  110-135 m long but at most about 11.45 m wide (the Rhine's limit), so the width is what leaves them
+  out (owner, 30 Nov 2026: the 29 Nov dry run kept 51 tankers, many of them inland ones);
 - status from the ship's own navigational status (5 moored, 1 at anchor), else from its speed and place;
 - `place`: the nearest listed terminal, area or anchorage within its radius (PLACE_RADIUS_KM), or None.
   Roads, tunnels, bridges, locks and fairways are never a ship's place.
@@ -50,8 +52,9 @@ SOURCE_ID, SOURCE_NAME = "aisstream", "aisstream.io"
 FAILURE_SOURCE = "Ship positions (aisstream.io)"
 
 CARGO, TANKER = range(70, 80), range(80, 90)
-SEAGOING_LENGTH_M = 100
-SEAGOING_DRAUGHT_M = 5.0
+SEAGOING_WIDTH_M = 12.0  # inland vessels: at most ~11.45 m (Rhine); seagoing feeders and tankers are wider
+SEAGOING_LENGTH_M = 140  # longer than any inland vessel (135 m), whatever its width
+SEAGOING_DRAUGHT_M = 5.0  # only when no width is sent
 MOORED, AT_ANCHOR = 5, 1  # AIS navigational status
 STOPPED_KN = 0.5
 PLACE_RADIUS_KM = {"terminal": 1.5, "area": 3.0, "anchorage": 4.0}
@@ -103,7 +106,8 @@ class Ships:
         elif kind == "ShipStaticData":
             size = body.get("Dimension") or {}
             length = (size.get("A") or 0) + (size.get("B") or 0)
-            ship.update(type=body.get("Type"), length=length or None,
+            width = (size.get("C") or 0) + (size.get("D") or 0)
+            ship.update(type=body.get("Type"), length=length or None, width=width or None,
                         draught=_float(body.get("MaximumStaticDraught")), destination=_clean(body.get("Destination")))
 
 
@@ -153,7 +157,11 @@ def _kept(ship: dict) -> str | None:
         return None
     if kind not in CARGO and kind not in TANKER:
         return None
-    seagoing = (ship.get("length") or 0) >= SEAGOING_LENGTH_M or (ship.get("draught") or 0) >= SEAGOING_DRAUGHT_M
+    length, width = ship.get("length") or 0, ship.get("width")
+    if width:
+        seagoing = width >= SEAGOING_WIDTH_M or length >= SEAGOING_LENGTH_M
+    else:
+        seagoing = length >= SEAGOING_LENGTH_M or (ship.get("draught") or 0) >= SEAGOING_DRAUGHT_M
     if not seagoing:
         return None
     return "tanker" if kind in TANKER else "cargo"
@@ -176,7 +184,7 @@ def snapshot(seen: Ships, start: datetime, end: datetime, places) -> dict:
             "lat": round(ship["lat"], 5), "lon": round(ship["lon"], 5),
             "heading": ship.get("heading"),
             "speed_kn": round(ship["sog"], 1) if ship.get("sog") is not None else None,
-            "length_m": ship.get("length"),
+            "length_m": ship.get("length"), "width_m": ship.get("width"),
             "flag": None, "area": None,
             "destination_raw": ship.get("destination"), "destination": None,
             "news_item": None,
