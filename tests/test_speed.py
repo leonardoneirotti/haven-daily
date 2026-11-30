@@ -144,10 +144,11 @@ def test_day_pages_fetch_the_basemap_ahead_of_the_fonts(site):
         links = [link for link in soup_of(page).find_all("link") if "preload" in link.get("rel", [])]
         assert len(links) == 1, page.name
         link = links[0]
-        assert link["href"].endswith("static/basemap.js") and link["as"] == "script"
+        href = link["href"].split("?v=")[0]  # versioned by content since #178 (test_cache_busting.py)
+        assert href.endswith("static/basemap.js") and link["as"] == "script"
         assert link.get("fetchpriority") == "high"
         assert not link.has_attr("crossorigin"), "must match the script tag map-loader.js adds, or it is fetched twice"
-        assert (page.parent / link["href"]).resolve().is_file()
+        assert (page.parent / href).resolve().is_file()
 
 
 def test_other_pages_do_not_fetch_the_basemap(site):
