@@ -5,8 +5,8 @@
   icon and reading. A chip is a link to its full dial ("#dial-weather"), so a tap opens it; without
   JavaScript the jump still works. The panel's status list hides there, since the chips replace it.
 - The dials stand one per row on a phone, so a dial opened from a chip is readable in full.
-- The Ships dial's list of places (about 1,300 px on a phone) is folded behind "Ships by place" on a
-  phone with JavaScript; open everywhere else.
+- The Ships dial's list of places (about 1,300 px on a phone) is folded behind a "Ships by place"
+  button on a phone with JavaScript; open everywhere else.
 - The laptop layout does not change: chips, the fold's toggle and the one-column dials are phone-only.
 """
 
@@ -67,24 +67,32 @@ def test_chips_and_the_one_column_dials_are_phone_only_with_javascript():
     assert re.search(r"\.js \.dials \{\s*grid-template-columns: minmax\(0, 1fr\);", phone)
     assert re.search(r"\.dial \{[^}]*scroll-margin-top", phone)
     laptop = block("(min-width: 40rem)")
-    assert "status-chip" not in laptop and "dial-places-fold" not in laptop
+    assert "status-chip" not in laptop
 
 
-def test_the_ships_place_list_is_in_a_fold_that_is_open_by_default(tmp_path):
+def test_the_ships_place_list_has_a_toggle_and_is_open_by_default(tmp_path):
+    # A button, not a <details> wrapper: the list stays a plain block in the dial's grid, so the laptop
+    # is pixel-identical (a <details> moved it by 6 px, found by the laptop screenshots).
     html = BeautifulSoup(preview_html(tmp_path, make_brief(sample=True, ships=fleet())), "html.parser")
-    fold = html.select_one('li.dial#dial-ships details.dial-places-fold')
-    assert fold is not None and fold.has_attr("open")          # open without JavaScript and on a laptop
-    summary = fold.find("summary")
-    assert re.fullmatch(r"Ships by place · \d+ places", summary.get_text(" ", strip=True))
-    assert fold.select_one(".dial-places")
+    dial = html.select_one("li.dial#dial-ships")
+    toggle = dial.select_one("button.dial-places-toggle")
+    places = dial.select_one("div.dial-places")
+    assert toggle is not None and places is not None
+    assert toggle["type"] == "button" and toggle["aria-expanded"] == "true"     # open without JavaScript
+    assert toggle["aria-controls"] == places["id"] == "dial-places-list"
+    assert "is-folded" not in places.get("class", [])
+    assert re.fullmatch(r"Ships by place · \d+ places", toggle.get_text(" ", strip=True))
+    assert toggle.find_next_sibling() is places
 
 
-def test_the_folds_toggle_shows_only_on_a_phone_and_site_js_folds_it_there():
-    assert re.search(r"\.dial-places-fold > summary \{\s*display: none;", CSS)
+def test_the_toggle_shows_only_on_a_phone_and_site_js_folds_the_list_there():
+    assert re.search(r"\.dial-places-toggle \{\s*display: none;", CSS)
     phone = block("(max-width: 40rem)")
-    assert re.search(r"\.js \.dial-places-fold > summary \{[^}]*display: flex;[^}]*min-height: 44px", phone)
-    assert 'querySelectorAll(".dial-places-fold")' in SITE_JS
-    assert 'removeAttribute("open")' in SITE_JS and 'setAttribute("open", "")' in SITE_JS
+    assert re.search(r"\.js \.dial-places-toggle \{[^}]*display: flex;[^}]*min-height: 44px", phone)
+    assert re.search(r"\.js \.dial-places\.is-folded \{\s*display: none;", phone)
+    assert "dial-places-toggle" not in block("(min-width: 40rem)")
+    assert 'querySelectorAll(".dial-places-toggle")' in SITE_JS
+    assert 'classList.toggle("is-folded"' in SITE_JS and 'setAttribute("aria-expanded"' in SITE_JS
 
 
 def test_the_spec_records_the_chips():
