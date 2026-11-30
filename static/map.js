@@ -637,7 +637,9 @@
   // A ship under a number fades. Without the layer view, ships are drawn one by one as before.
   var layerView = data.ship_view === "layer";
   if (layerView) map.createPane("ships").style.zIndex = 550;
-  var shipCanvas = layerView ? L.canvas({ pane: "ships", padding: 0.1 }) : null;
+  // No margin (#156, owner 30 Nov 2026): 1.2 x the chart in each direction made each zoom step finish and
+  // commit about 44 % more canvas, and a laptop zoom step went over 0.10 s with 91 real ships.
+  var shipCanvas = layerView ? L.canvas({ pane: "ships", padding: 0 }) : null;
   // Pixel length at least: the old view's 26 px (19 px zoomed out, below z10.5) x 1.5; a phone a little less.
   var SHIP_LAPTOP_NEAR = 39, SHIP_LAPTOP_FAR = 28, SHIP_PHONE_NEAR = 32, SHIP_PHONE_FAR = 24;
   var SHIP_FILL_OPACITY = 0.6; // the numbers are solid: a ship never competes with them
