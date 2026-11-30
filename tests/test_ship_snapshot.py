@@ -299,3 +299,27 @@ def test_the_speed_run_measures_the_ship_layer_and_a_busy_day():
     assert "make_busy_ships.py" in SPEED_YML
     busy = (ROOT / "tools" / "make_busy_ships.py").read_text(encoding="utf-8")
     assert "COUNT = 250" in busy
+
+
+# --- smaller ships at the opening view (owner, 30 Nov 2026, review of PR #176) ---------------------
+# About 25 % smaller at the opening view, growing back to today's size as the chart zooms in, on a
+# laptop and on a phone: the numbers stay clearly the most visible thing on the chart.
+
+from test_pins_geometry import js  # noqa: E402  (Node; skipped without it, as the geometry tests)
+
+
+def test_ships_are_a_quarter_smaller_at_the_opening_view():
+    assert js("P.shipScale(10.7, 10.7)") == 0.75
+    assert js("P.shipScale(9.5, 10.7)") == 0.75  # zoomed out past the opening view: no smaller
+
+
+def test_ships_grow_back_to_full_size_over_two_zoom_levels():
+    scales = js("[0, 0.5, 1, 1.5, 2, 3, 5].map((dz) => P.shipScale(10.7 + dz, 10.7))")
+    assert scales[0] == 0.75 and scales[2] == 0.875 and scales[4] == 1 and scales[-1] == 1
+    assert scales == sorted(scales)  # never shrinks while zooming in
+
+
+def test_map_js_sizes_each_ship_by_the_scale_from_the_opening_zoom():
+    assert "pinGeometry.shipScale(map.getZoom(), shipOpeningZoom)" in MAP_JS
+    assert re.search(r"var shipOpeningZoom = map\.getZoom\(\);", MAP_JS)  # read once, after goHome(false)
+    assert MAP_JS.index("goHome(false);") < MAP_JS.index("var shipOpeningZoom")
