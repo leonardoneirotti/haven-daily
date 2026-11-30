@@ -640,7 +640,9 @@
   var shipCanvas = layerView ? L.canvas({ pane: "ships", padding: 0.1 }) : null;
   // Pixel length at least: the old view's 26 px (19 px zoomed out, below z10.5) x 1.5; a phone a little less.
   var SHIP_LAPTOP_NEAR = 39, SHIP_LAPTOP_FAR = 28, SHIP_PHONE_NEAR = 32, SHIP_PHONE_FAR = 24;
-  var SHIP_FILL_OPACITY = 0.6; // the numbers are solid: a ship never competes with them
+  // 0.8 since the review of PR #178 (owner, 30 Nov 2026: easier to see); the numbers are solid and on top,
+  // and a ship under one fades (fadeCoveredShips), so a ship never competes with them.
+  var SHIP_FILL_OPACITY = 0.8;
   var phoneShips = window.matchMedia && window.matchMedia("(max-width: 40rem)").matches;
   var hullPath = layerView && window.Path2D ? new Path2D(shapes.hull) : null;
   var shipColours = null;

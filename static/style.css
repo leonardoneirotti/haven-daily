@@ -120,10 +120,10 @@
   --label-halo: rgba(255, 255, 255, 0.92);
   --ship: #0f8a7c;          /* deep teal */
   /* The ship layer's colour per type (#156): container, tanker, bulk, cargo (AIS). */
-  --ship-container: #0f8a7c;
-  --ship-tanker: #1d5f8a;
-  --ship-bulk: #7a8a3c;
-  --ship-cargo: #5a7f86;
+  --ship-container: #0c6e63;  /* deeper since #178 review (was #0f8a7c) */
+  --ship-tanker: #174c6e;     /* was #1d5f8a */
+  --ship-bulk: #626e30;       /* was #7a8a3c */
+  --ship-cargo: #48666b;      /* was #5a7f86 */
 
   /* Controls: one button set (.btn). The accent marks what is pressed or selected, nothing else. */
   --accent: #0f6e8c;        /* harbour blue */
