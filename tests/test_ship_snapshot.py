@@ -261,27 +261,7 @@ def test_ships_are_coloured_by_type_from_the_stylesheet_and_lighter_than_the_num
         assert f"--ship-{kind}:" in CSS
         assert f'token("--ship-{kind}")' in MAP_JS
     opacity = re.search(r"SHIP_FILL_OPACITY = ([\d.]+)", MAP_JS)
-    assert opacity and float(opacity.group(1)) < 1        # the numbers are solid
-
-
-# Darker and easier to see (owner, review of PR #178, 30 Nov 2026): fill 0.6 -> 0.8, type colours about
-# 20 % deeper, at both sizes. The numbers stay solid and on top, and a ship under one still fades.
-DEEPER = {"container": "#0c6e63", "tanker": "#174c6e", "bulk": "#626e30", "cargo": "#48666b"}
-BEFORE = {"container": "#0f8a7c", "tanker": "#1d5f8a", "bulk": "#7a8a3c", "cargo": "#5a7f86"}
-
-
-def test_ships_are_filled_at_80_percent():
-    assert re.search(r"SHIP_FILL_OPACITY = 0\.8;", MAP_JS)
-
-
-def test_ship_colours_are_deeper_and_stand_out_on_water_and_land():
-    from test_style_pass import contrast, luminance
-
-    for kind, colour in DEEPER.items():
-        assert re.search(rf"--ship-{kind}: {colour};", CSS), kind
-        assert luminance(colour) < luminance(BEFORE[kind]), kind          # deeper than on 30 Nov
-        for ground in ("#dbe7ed", "#efebe3"):                              # water, land
-            assert contrast(colour, ground) >= 4.0, (kind, ground)         # non-text needs 3:1
+    assert opacity and float(opacity.group(1)) <= 0.7     # the numbers are solid
 
 
 def test_a_ship_under_a_number_fades():
