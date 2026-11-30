@@ -49,6 +49,7 @@ def test_the_repo_file_has_the_sites_addresses():
                           'the signal flags H over D on a halyard; under it '
                           'the line "What affects the Port of Rotterdam today, and what it means for logistics '
                           'planners. Updated every morning." and, small at the bottom, "Independent portfolio project".'),
+        ships=True, ships_permission="docs/permissions/2026-11-29-aisstream.md",  # on since #177
     )
 
 

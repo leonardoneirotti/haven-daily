@@ -292,7 +292,7 @@ def test_once_the_ais_snapshot_is_built_the_chart_explains_it(monkeypatch):
     switch_ships_on(monkeypatch)
     text = text_of(section(render_method(), "chart"))
     assert "Ship positions are not collected yet" not in text
-    assert "AIS snapshot" in text
+    assert "AIS each morning from aisstream.io" in text  # the wording since #177
 
 
 CREDITS = ("KNMI", "MeteoAlarm", "WSV", "PEGELONLINE", "DL-DE→Zero-2.0", "Rijkswaterstaat", "CC0",

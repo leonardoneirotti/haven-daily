@@ -138,7 +138,10 @@ def test_the_ship_list_names_each_ships_place(tmp_path):
 # --- switch off: exactly as before ---------------------------------------------------------------------------
 
 
-def test_off_the_sample_dial_and_filter_are_as_before(tmp_path):
+def test_off_the_sample_dial_and_filter_are_as_before(tmp_path, monkeypatch):
+    from test_render_real import switch_ships_off
+
+    switch_ships_off(monkeypatch)
     html = render_days(tmp_path, make_brief(sample=True, ships=fleet()))[make_brief()["date"]]
     assert "dial-places" not in html and "at a berth" not in html and 'data-action="show-place"' not in html
     filters = re.findall(r'data-ship-filter="(\w+)"', chart_filter(html))
