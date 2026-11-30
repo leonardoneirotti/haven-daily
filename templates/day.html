@@ -13,7 +13,7 @@
 {% set ships = brief.ships %}
 {# The Ships dial waits for v2 (#138): shown once ship positions are collected (a missing
    snapshot is then a failure, hard rule 9), or on a day that has ships (the samples). #}
-{% set show_ships = ships or ais_snapshot_built %}
+{% set show_ships = ships or (ais_snapshot_built and brief.ships_tried) %}
 <main id="main">
   {# The stage. The brief comes first: the panel (date, items, port status), then the chart as its
      index. On wide screens the panel floats over the chart's western side (open sea). On a day with
@@ -96,7 +96,7 @@
           {% endfor %}
           {% endif %}
         </div>
-        {% elif ais_snapshot_built %}
+        {% elif ais_snapshot_built and brief.ships_tried %}
         {# A real failure (hard rule 9), so it stays on the chart, but in its corner, off the port. #}
         <p class="chart-note">No ship positions for this day. The AIS snapshot failed.</p>
         {% endif %}

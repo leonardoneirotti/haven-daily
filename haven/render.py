@@ -28,6 +28,7 @@ from haven import strike as haven_strike
 from haven import summarise
 from haven import ships as ship_snapshot
 from haven.clock import AMSTERDAM
+from haven.ais import FAILURE_SOURCE as SHIPS_FAILURE_SOURCE
 from haven.config import (CONFIG_DIR, RhineMeanings, RhineThresholds, SiteConfig, Source, load_places, load_rhine,
                           load_rhine_meanings, load_site, load_sources, preview_image_size)
 from haven.feeds import LEAD_PARAGRAPH_FEEDS
@@ -861,6 +862,10 @@ def prepare_briefs(briefs: list[dict], rhine_path: Path = CONFIG_DIR / "rhine.to
         brief["counts"] = {
             key: sum(1 for item in brief["items"] if item["severity_key"] == key) for key in SEVERITY_KEYS
         }
+        # Did this day try to read ships (#177)? Only then may its page say "No ship data": a brief written
+        # before ships existed has neither ships nor a failure line from the ship step.
+        brief["ships_tried"] = bool(brief.get("ships")) or any(
+            fix.get("source") == SHIPS_FAILURE_SOURCE for fix in (brief.get("build") or {}).get("failures") or [])
         keep_ships(brief, ship_view)
         prepare_ships(brief, ship_view)
         brief["map"] = map_payload(brief, ship_view)
