@@ -1,58 +1,72 @@
 # Haven Daily
 
-A public web page, updated every morning, that tells a logistics planner what is affecting the Port of Rotterdam today and what it means for them. Personal, unofficial portfolio project. See `CLAUDE.md` for all decisions.
+**What is affecting the Port of Rotterdam today, and what it means for a logistics planner. A new page every morning.**
 
 Live site: https://havendaily.nl/
 Sample site (invented data): https://havendaily.nl/sample/
 
-(Both addresses follow `base_url` in `config/site.toml`; `tests/test_beta_site.py` fails if they differ.)
+Haven Daily is a personal, unofficial portfolio project. It is not affiliated with the Port of Rotterdam Authority and uses none of its branding.
 
-By Leonardo Neirotti · Second-year International Business student (Supply Chain Management) at Rotterdam University of Applied Sciences.
+## What you see
 
-## What exists so far
+Every morning at about 06:45 (Amsterdam time) the site publishes one page:
 
-The **site renderer**: Python turns one JSON "brief" per day into static HTML pages. Each page opens on a chart of the port with that morning's ships and the day's numbered items. The collector, filter, AI summaries and AIS snapshot (build plan steps 1–7 and 11) come later and only need to produce brief files in the same format.
+- **The news that matters:** up to five items from port, shipping and logistics sources, each with a short summary, an "impact for planners" line, a severity, and a link to the original.
+- **A chart of the port:** each item pinned to its place (a terminal, lock, bridge or tunnel), plus a morning snapshot of the seagoing cargo ships and tankers in the area.
+- **Port status:** weather warnings (KNMI via MeteoAlarm), the Rhine water level at Kaub, a strike flag, and the number of ships in the area.
 
-```
-haven/render.py           builds the site from brief files
-haven/config.py           reads and checks the config files; a mistake stops the run with a clear message
-haven/clock.py            "today" and "now" in Amsterdam time (a brief belongs to an Amsterdam date)
-haven/env.py              loads API keys from a local .env file (names only in .env.example; never printed)
-haven/storage.py          daily files in data/ (items, status, briefs): written once, never rewritten; no article text
-haven/fetch.py            polite HTTP for every collector: own user agent, robots.txt, AI opt-outs, delays, one retry (GET; POST with a JSON body for Rijkswaterstaat)
-haven/feeds.py            reads the RSS sources into one item shape; headline-only feed text is never read; PIN gap check
-haven/pages.py            reads the HTML news lists into the same item shape; K+N: only the Rotterdam paragraph of the weekly update
-haven/collect.py          the collect step: every source, 14-day duplicate check, feed read time, article text in memory only
-haven/filter.py           relevance filter: rules (older than 48 h, auto-keep, off-topic words), then Claude Haiku 5.5 for the rest; report
-haven/places.py           checks the AI's place and tags against the fixed lists; adds coordinates; logs anything not listed
-haven/summarise.py        summariser: Claude writes summary, impact, severity, place, tags, strike details; the code checks every answer (Sonnet 5.5 in one batch, 20-min limit, Haiku fallback)
-haven/weather.py          weather status: KNMI warnings for Zuid-Holland via MeteoAlarm, highest level for the rest of today; No data on any doubt
-haven/rhine.py            Rhine status: Kaub (PEGELONLINE) shown with Normal/Watch/Alert, Lobith (Rijkswaterstaat) stored only; No data on any doubt
-haven/guard.py            first step of the daily job: build today's brief or stop (before 06:30 Amsterdam, or brief already there)
-haven/publish.py          commits only today's new data/ files to main as github-actions[bot], rebase + one retry
-.github/workflows/        daily.yml (the morning job), pages.yml (render + deploy), tests.yml (tests on every PR)
-haven/compare.py          Haiku 5.5 vs Sonnet 5.5 on the same kept items, side by side; one model through the batch for the re-run (run by hand; docs/model-comparison.md)
-config/sources.toml       every source from SOURCES.md: verdict, URLs, RSS/HTML, language, auto-keep, public `home` page and `why` (Method page)
-config/filter.toml        off-topic word lists for the relevance filter (small starter lists, tuned after the first runs)
-config/places.toml        the 43 places an item can be pinned to, coordinates taken once from OpenStreetMap (each with its OSM id)
-config/tags.toml          the 16 "affects" tags, each with a one-line meaning sent to the AI (place labels count as tags too)
-config/rhine.toml         the Kaub thresholds in cm (Alert ≤ 80 or > 640, Watch ≤ 150 or > 460), each with its public source
-config/site.toml          the site's own addresses (base URL, LinkedIn, repository) and its social preview image (og:image)
-tests/                    pytest tests; tests/test_repo_config.py keeps sources.toml and SOURCES.md in step
-templates/                Jinja2 page templates (base, day, archive, method page, shared macros)
-static/style.css          the whole design: colour and type tokens, light + dark mode
-static/map.js             draws the chart with Leaflet: land, ships, numbered items
-static/basemap.js         port land shapes + place names (generated, see below)
-static/fonts/             IBM Plex font files + their licence (OFL.txt), self-hosted: no request to Google Fonts
-static/vendor/leaflet/    Leaflet 1.9.4, self-hosted
-tools/build_basemap.py    builds the basemap from OpenStreetMap (run once)
-tools/make_social_preview.py  draws static/social-preview.png, the link preview card
-data/basemap/             basemap output as GeoJSON
-data/sample/briefs/       four SAMPLE briefs (fake content, clearly marked on every page)
-site/                     output, not committed (GitHub Actions will build it)
+Every past day stays in the archive. A published page is never changed silently: a fix afterwards adds a visible correction note.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["Collect<br/>RSS feeds and news pages"] --> B["Filter<br/>rules, then Claude Haiku 5.5"]
+  B --> C["Summarise<br/>Claude Sonnet 5.5, batch"]
+  C --> D["Status<br/>weather · Rhine · strikes · ships"]
+  D --> E["Brief<br/>one JSON file per day"]
+  E --> F["Render<br/>static HTML"]
+  F --> G["GitHub Pages"]
 ```
 
-## Run it
+One GitHub Actions job runs each morning. It collects, builds the day's brief, commits it to `main` and publishes the site. There is no server and no database: each day is a plain JSON file in `data/briefs/`, written once.
+
+If one source or step fails, the rest of the page still builds and the page shows what failed. The page never skips a day.
+
+## Key decisions
+
+- **The AI never invents.**
+  - It picks places and tags from fixed lists, and the code checks every answer: summaries are one or two sentences, and impacts are written as possible, never as certain.
+  - A severity can be "unrated".
+  - Strike dates appear only when the source states them.
+- **Sources and permissions.**
+  - Every item links to its original source.
+  - Paywalled sources, and sources that block AI crawlers, are shown as headline and link only.
+  - RTV Rijnmond gave written permission for AI summaries, on conditions.
+  - MeteoAlarm agreed to the daily weather snapshot.
+  - aisstream.io agreed to one short ship snapshot each morning.
+  - What each one allowed, and how its conditions are met: [`docs/permissions/`](docs/permissions/).
+- **Cost.** The budget for all AI calls is under €5 a month. A cheaper model filters first, and summaries go through the Batch API. Real costs are checked after the first week.
+- **Speed.** On a phone, the news shows within 1.5 s and the chart within 2.5 s. These targets and a map-pin layout check run in GitHub Actions on every pull request.
+- **Privacy.**
+  - No cookies, no browser storage, no analytics or tracking.
+  - Nothing is loaded from other sites: fonts, map data and scripts are all served by this site.
+  - Enforced by a test (`tests/test_privacy.py`).
+- **No article text is stored.** Text from other publishers is read in memory only. The repository holds headlines, links and our own summaries.
+
+Every decision, with the reason for it: [`docs/SPEC.md`](docs/SPEC.md). Sources and their verdicts: [`SOURCES.md`](SOURCES.md). Vocabulary: [`GLOSSARY.md`](GLOSSARY.md). The roadmap is the [issue list](https://github.com/leonardoneirotti/haven-daily/issues).
+
+## How it was built
+
+I designed and directed Haven Daily, and built it with [Claude Code](https://claude.com/claude-code), Anthropic's AI coding tool. I set the goals and the rules, made the decisions recorded in the spec, and reviewed and approved every change. Claude Code wrote most of the code and the tests under that direction.
+
+Every change went through a GitHub issue and a pull request, with the tests written first. About 2,500 automated tests run on every pull request.
+
+## About me
+
+Leonardo Neirotti · Second-year International Business student (Supply Chain Management) at Rotterdam University of Applied Sciences. Looking for a 20-week internship from February 2027. [LinkedIn](https://www.linkedin.com/in/leonardo-neirotti)
+
+## Run it yourself
 
 ```powershell
 python -m venv .venv
@@ -112,7 +126,54 @@ The morning job ("Daily brief") commits the day's brief to `main` first and depl
 
 **Never re-run the whole "Daily brief" for a deploy problem.** Today's brief is already on `main`, so its guard stops the run; and if it didn't, it would be a second paid AI run.
 
-## Brief format (one file per day)
+## Reference
+
+<details>
+<summary><b>Code map</b>: what each file does</summary>
+
+```
+haven/render.py           builds the site from brief files
+haven/config.py           reads and checks the config files; a mistake stops the run with a clear message
+haven/clock.py            "today" and "now" in Amsterdam time (a brief belongs to an Amsterdam date)
+haven/env.py              loads API keys from a local .env file (names only in .env.example; never printed)
+haven/storage.py          daily files in data/ (items, status, briefs): written once, never rewritten; no article text
+haven/fetch.py            polite HTTP for every collector: own user agent, robots.txt, AI opt-outs, delays, one retry (GET; POST with a JSON body for Rijkswaterstaat)
+haven/feeds.py            reads the RSS sources into one item shape; headline-only feed text is never read; PIN gap check
+haven/pages.py            reads the HTML news lists into the same item shape; K+N: only the Rotterdam paragraph of the weekly update
+haven/collect.py          the collect step: every source, 14-day duplicate check, feed read time, article text in memory only
+haven/filter.py           relevance filter: rules (older than 48 h, auto-keep, off-topic words), then Claude Haiku 5.5 for the rest; report
+haven/places.py           checks the AI's place and tags against the fixed lists; adds coordinates; logs anything not listed
+haven/summarise.py        summariser: Claude writes summary, impact, severity, place, tags, strike details; the code checks every answer (Sonnet 5.5 in one batch, 20-min limit, Haiku fallback)
+haven/weather.py          weather status: KNMI warnings for Zuid-Holland via MeteoAlarm, highest level for the rest of today; No data on any doubt
+haven/rhine.py            Rhine status: Kaub (PEGELONLINE) shown with Normal/Watch/Alert, Lobith (Rijkswaterstaat) stored only; No data on any doubt
+haven/guard.py            first step of the daily job: build today's brief or stop (before 06:30 Amsterdam, or brief already there)
+haven/publish.py          commits only today's new data/ files to main as github-actions[bot], rebase + one retry
+.github/workflows/        daily.yml (the morning job), pages.yml (render + deploy), tests.yml (tests on every PR)
+haven/compare.py          Haiku 5.5 vs Sonnet 5.5 on the same kept items, side by side; one model through the batch for the re-run (run by hand; docs/model-comparison.md)
+config/sources.toml       every source from SOURCES.md: verdict, URLs, RSS/HTML, language, auto-keep, public `home` page and `why` (Method page)
+config/filter.toml        off-topic word lists for the relevance filter (small starter lists, tuned after the first runs)
+config/places.toml        the 43 places an item can be pinned to, coordinates taken once from OpenStreetMap (each with its OSM id)
+config/tags.toml          the 16 "affects" tags, each with a one-line meaning sent to the AI (place labels count as tags too)
+config/rhine.toml         the Kaub thresholds in cm (Alert ≤ 80 or > 640, Watch ≤ 150 or > 460), each with its public source
+config/site.toml          the site's own addresses (base URL, LinkedIn, repository) and its social preview image (og:image)
+tests/                    pytest tests; tests/test_repo_config.py keeps sources.toml and SOURCES.md in step
+templates/                Jinja2 page templates (base, day, archive, method page, shared macros)
+static/style.css          the whole design: colour and type tokens, light + dark mode
+static/map.js             draws the chart with Leaflet: land, ships, numbered items
+static/basemap.js         port land shapes + place names (generated, see below)
+static/fonts/             IBM Plex font files + their licence (OFL.txt), self-hosted: no request to Google Fonts
+static/vendor/leaflet/    Leaflet 1.9.4, self-hosted
+tools/build_basemap.py    builds the basemap from OpenStreetMap (run once)
+tools/make_social_preview.py  draws static/social-preview.png, the link preview card
+data/basemap/             basemap output as GeoJSON
+data/sample/briefs/       four SAMPLE briefs (fake content, clearly marked on every page)
+site/                     output, not committed (GitHub Actions will build it)
+```
+
+</details>
+
+<details>
+<summary><b>Brief format</b>: one JSON file per day</summary>
 
 | Field | Meaning |
 |---|---|
@@ -127,7 +188,10 @@ The morning job ("Daily brief") commits the day's brief to `main` first and depl
 
 The renderer sorts items by severity (unrated last), keeps at most 5, works out "change since yesterday" from the previous brief, builds the "Read in English" link for non-English items and prepares the chart data.
 
-## Design decisions (short version)
+</details>
+
+<details>
+<summary><b>Design decisions</b> (short version)</summary>
 
 - **Harbour Light: calm and maritime, like a pilot's chart in daylight** (#102). Fog-white page, deep navy type, white cards with soft corners, a pale-blue sea with fine lines that follow the coast, sand-coloured land drawn flat with roads, railways and storage tanks, deep teal ships, and one set of white buttons that turn harbour blue when pressed. All colours are tokens at the top of `style.css`; `map.js` reads the chart colours from the same tokens, so map and page can never drift apart.
 - **The basemap is painted by the browser.** `map.js` draws water, coast lines, land and detail on one canvas each time the map stops moving. The lines in the water cost no data: the browser strokes the coastline very wide in the line colour, then slightly narrower in the water colour, leaving a thin line at exactly that distance from the shore, and repeats this outwards. They are spaced 25, 50, 100… metres apart, whichever stays at least 5 pixels apart at the current zoom. They are decoration, not depths (said on the Method page).
@@ -143,9 +207,10 @@ The renderer sorts items by severity (unrated last), keeps at most 5, works out 
 - **Fonts served from the site itself.** The font files (Manrope, IBM Plex Mono and Serif) are in `static/fonts/`, so no visitor's IP address goes to Google Fonts. Four small files (80 KB) for the whole site, so they don't hold up the chart on a slow phone.
 - **Relative links** so the site works under GitHub Pages' `/<repo>/` address.
 
-## Before launch
+</details>
 
-- Check aisstream.io's terms for showing their data publicly (see `CLAUDE.md`).
-- Fill in `SITE["linkedin_url"]` and `SITE["repo_url"]` in `haven/render.py`.
+---
 
-Credits: map data © OpenStreetMap contributors (ODbL). [Leaflet](https://leafletjs.com) (BSD-2). Icons: [Lucide](https://lucide.dev) (ISC). Fonts: Manrope, IBM Plex Mono and IBM Plex Serif (SIL Open Font License).
+*AI-generated summaries: always check the original source.*
+
+Credits: map data © OpenStreetMap contributors (ODbL). [Leaflet](https://leafletjs.com) (BSD-2). Icons: [Lucide](https://lucide.dev) (ISC). Fonts: Manrope, IBM Plex Mono and IBM Plex Serif (SIL Open Font License). Weather warnings by KNMI via MeteoAlarm. Ships: [aisstream.io](https://aisstream.io).
