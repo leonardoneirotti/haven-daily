@@ -314,7 +314,7 @@ def test_the_ships_canvas_sits_out_each_animated_zoom():
 
 
 def test_the_ships_come_back_after_the_redraw_at_the_new_zoom():
-    back = MAP_JS[MAP_JS.index('shipsPane.style.display = "none"'):]  # the water has its own zoomanim
+    back = MAP_JS[MAP_JS.index('map.on("zoomanim"'):]
     back = back[:back.index("\n  }\n")]
     assert 'map.on("moveend"' in back and "requestAnimationFrame" in back
     assert 'shipsPane.style.display = ""' in back
