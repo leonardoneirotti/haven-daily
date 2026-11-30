@@ -673,10 +673,14 @@
       ctx.restore();
     },
   });
+  // A quarter smaller at the opening view, back to full size two zoom levels in (pins.js shipScale;
+  // owner, review of PR #176). The opening zoom is read once, after goHome(false).
+  var shipOpeningZoom = map.getZoom();
   function shipLength(ship) {
     var near = map.getZoom() >= 10.5;
     var least = phoneShips ? (near ? SHIP_PHONE_NEAR : SHIP_PHONE_FAR) : (near ? SHIP_LAPTOP_NEAR : SHIP_LAPTOP_FAR);
-    return Math.max(least, (ship.length_m || 200) * worldPerMetre * map.getZoomScale(map.getZoom(), 0));
+    var full = Math.max(least, (ship.length_m || 200) * worldPerMetre * map.getZoomScale(map.getZoom(), 0));
+    return full * pinGeometry.shipScale(map.getZoom(), shipOpeningZoom);
   }
   var shipLayer = L.layerGroup().addTo(map), shipKind = "all";
   var ships = (data.ships || []).map(function (ship) {
