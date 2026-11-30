@@ -64,7 +64,7 @@ def test_the_chart_scripts_wait_until_the_page_is_read_and_keep_their_order(site
     # Deferred scripts run in the order they appear: Leaflet, pins.js, then the loader.
     for page in day_pages(site):
         sources = [s["src"] for s in soup_of(page).find_all("script", src=True) if s.has_attr("defer")]
-        names = [src.rsplit("/", 1)[-1] for src in sources]
+        names = [src.split("?v=")[0].rsplit("/", 1)[-1] for src in sources]  # versioned since #178
         assert names == ["leaflet.js", "pins.js", "map-loader.js"], page.name
 
 

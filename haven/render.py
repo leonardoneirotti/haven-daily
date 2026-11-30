@@ -12,7 +12,9 @@ Usage, from the project folder:
 from __future__ import annotations
 
 import argparse
+import functools
 import json
+import hashlib
 import tomllib
 import re
 import shutil
@@ -1022,6 +1024,24 @@ def site_preview(path: str, page: str | None) -> dict:
             "path": path}
 
 
+@functools.lru_cache(maxsize=None)
+def static_version(name: str) -> str:
+    """The first 10 hex of the file's SHA-256 (#178): a changed file gets a new address, so a browser
+    can't combine a new page with an old script or stylesheet after a deploy (GitHub Pages caches every
+    file for 10 minutes)."""
+    return hashlib.sha256((STATIC_DIR / name).read_bytes()).hexdigest()[:10]
+
+
+def asset(name: str) -> str:
+    """ "static/<name>?v=<content version>", for the templates (prefixed with the page's root)."""
+    return f"static/{name}?v={static_version(name)}"
+
+
+# The files map-loader.js adds after the first paint, and the worker map.js starts: their versions go
+# to the loader as data-versions (#178).
+LOADED_LATER = ("basemap.js", "map.js", "water.js")
+
+
 def make_environment() -> Environment:
     env = Environment(
         loader=FileSystemLoader(TEMPLATES_DIR),
@@ -1043,6 +1063,8 @@ def make_environment() -> Environment:
         language_names=LANGUAGE_NAMES,
         ship_type_plurals=SHIP_TYPE_PLURALS,
         ship_layer_types=SHIP_LAYER_TYPES,
+        asset=asset,
+        loader_versions=json.dumps({name: static_version(name) for name in LOADED_LATER}),
         ship_hull=SHIP_HULL,
         ship_decks=SHIP_DECKS,
         max_items=MAX_ITEMS,

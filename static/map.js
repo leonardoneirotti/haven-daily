@@ -369,7 +369,8 @@
   var waterShow = null; // hands a picture to waterEl: "bitmaprenderer", or 2D where there is none
   var waterWorker = null;
   try {
-    waterWorker = new Worker(folder + "water.js");
+    var waterVersion = window.HAVEN_VERSIONS && window.HAVEN_VERSIONS["water.js"]; // #178
+    waterWorker = new Worker(folder + "water.js" + (waterVersion ? "?v=" + waterVersion : ""));
     waterWorker.onmessage = takeWater;
     waterWorker.onerror = function () { waterWorker = null; waterJob = null; };
     waterWorker.postMessage({ land: landRings });

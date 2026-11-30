@@ -40,9 +40,9 @@
 <link rel="icon" href="{{ root }}static/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="{{ root }}static/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="{{ root }}static/apple-touch-icon.png" sizes="180x180">
-<script src="{{ root }}static/site.js"></script>
+<script src="{{ root }}{{ asset("site.js") }}"></script>
 {% block head %}{% endblock %}
-<link rel="stylesheet" href="{{ root }}static/style.css">
+<link rel="stylesheet" href="{{ root }}{{ asset("style.css") }}">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
