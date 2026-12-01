@@ -213,21 +213,27 @@ async function goFull(t, press) {
 async function followNumber(t, rank, press) {
   const p = await centre(t, numberOf(rank));
   if (!p) return `no number ${rank} on the chart`;
-  // The number's place is read when the chart starts to move: a label that changes side for the
-  // landing does it then (owner, 27 Nov 2026), and that shift is reported on its own ("at the start").
+  // The number is followed against the item's own place (map-data), in pixels: when the chart starts to
+  // move, how far the number sits beside its place is noted (f.offset), and any change of that is "off its
+  // place". A label that changes side for the landing does it then (owner, 27 Nov 2026), and that shift
+  // is reported on its own ("at the start"). Until #191 the place was the map point under the number,
+  // which read a flight that zooms as the number drifting away (#179 PR 4).
   await t.ev(`(() => { const m = window.__map, sel = ${JSON.stringify(numberOf(rank))};
+    const item = JSON.parse(document.getElementById("map-data").textContent).callouts.find((c) => c.rank === ${rank});
     const at = (b) => { const r = b.getBoundingClientRect(), c = m.getContainer().getBoundingClientRect();
       return [r.x + r.width / 2 - c.left, r.y + r.height / 2 - c.top]; };
     const side = (b) => b.closest(".leaflet-marker-icon").classList.contains("callout-left") ? "left" : "right";
     const before = at(document.querySelector(sel));
-    const f = window.__follow = { start: 0, during: 0, after: 0, place: null, ended: false, t0: performance.now(),
+    const f = window.__follow = { start: 0, during: 0, after: 0, place: null, offset: null, ended: false, t0: performance.now(),
       sideAtStart: null, sideAtEnd: null };
-    m.once("movestart", () => { const b = document.querySelector(sel); if (!b) return; const n = at(b);
-      f.place = m.containerPointToLatLng(n); f.start = Math.hypot(n[0] - before[0], n[1] - before[1]); f.sideAtStart = side(b); });
+    m.once("movestart", () => { const b = document.querySelector(sel); if (!b || !item) return; const n = at(b);
+      f.place = [item.lat, item.lon]; const q = m.latLngToContainerPoint(f.place);
+      f.offset = [n[0] - q.x, n[1] - q.y]; f.start = Math.hypot(n[0] - before[0], n[1] - before[1]); f.sideAtStart = side(b); });
     m.once("moveend", () => { f.ended = true; });
     (function frame() {
       const b = document.querySelector(sel);
-      if (b && f.place) { const n = at(b), q = m.latLngToContainerPoint(f.place), off = Math.hypot(n[0] - q.x, n[1] - q.y);
+      if (b && f.place) { const n = at(b), q = m.latLngToContainerPoint(f.place);
+        const off = Math.hypot(n[0] - q.x - f.offset[0], n[1] - q.y - f.offset[1]);
         if (f.ended) f.after = Math.max(f.after, off); else f.during = Math.max(f.during, off);
         f.sideAtEnd = side(b); }
       if (performance.now() - f.t0 < 2600) requestAnimationFrame(frame);
