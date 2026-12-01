@@ -79,6 +79,7 @@ def test_the_ships_place_list_has_a_toggle_and_is_open_by_default(tmp_path):
     places = dial.select_one("div.dial-places")
     assert toggle is not None and places is not None
     assert toggle["type"] == "button" and toggle["aria-expanded"] == "true"     # open without JavaScript
+    assert "link-button" in toggle["class"]          # in the button set: text styled as a link (test_style_pass)
     assert toggle["aria-controls"] == places["id"] == "dial-places-list"
     assert "is-folded" not in places.get("class", [])
     assert re.fullmatch(r"Ships by place · \d+ places", toggle.get_text(" ", strip=True))
