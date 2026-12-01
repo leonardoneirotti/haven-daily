@@ -11,6 +11,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # After every morning job (#195): it pushes the day's brief with the workflow's own token, which starts
+  # no other workflow, so a test broken by a real brief went unnoticed (#194). Runs on main's latest commit.
+  workflow_run:
+    workflows: ["Daily brief"]
+    types: [completed]
 
 # Read the code, nothing else.
 permissions:

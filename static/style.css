@@ -3466,3 +3466,23 @@ td.ais-text {
   font-size: 0.875rem;
 }
 
+/* ---------- Phone: a card's top row stays one row (#195) ----------
+   With the toggle at its end, a long source line wrapped the toggle onto a row of its own (a gap under
+   the number). The row doesn't wrap; the source line wraps inside it. */
+@media (max-width: 40rem) {
+  .js .item-top {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+
+  .js .item-top .item-meta {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-top: 0.15rem;
+  }
+
+  .js .item-toggle {
+    flex: none;
+  }
+}
+

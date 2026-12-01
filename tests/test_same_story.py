@@ -37,26 +37,17 @@ def item(summary, place="A15", severity="medium", published="2026-12-01T07:00:00
 
 
 # --- the stored 1 Dec brief ------------------------------------------------------------------------------
+# Since #195 the published 1 Dec brief has the rule applied (tests/test_dec1_and_fixes.py); here, that
+# what is left of it has nothing more to merge, and the different events on and near the A20 stayed.
 
 
-def test_on_1_december_the_two_blankenburg_closures_become_one_item():
+def test_on_1_december_nothing_more_merges_and_the_different_events_stayed():
     merged, count = stories.merge_same_stories(copy.deepcopy(DEC1))
-    assert count == 1 and len(merged) == len(DEC1) - 1
-    blankenburg = [i for i in merged if i.get("map") and i["map"]["label"] == "A20"]
-    assert len(blankenburg) == 1
-    kept = blankenburg[0]
-    urls = {DEC1[7]["url"], DEC1[8]["url"]}
-    assert kept["url"] in urls and kept["severity"] == "high"
-    assert [a["url"] for a in kept["also"]] == list(urls - {kept["url"]})
-    assert kept["also"][0]["source"] == "RTV Rijnmond"
-
-
-def test_on_1_december_nothing_else_merges():
-    merged, _ = stories.merge_same_stories(copy.deepcopy(DEC1))
-    urls = {i["url"] for i in merged}
-    for n in (5, 10):        # the tunnel reopening (no place) and the A15 roadworks naming the same tunnel
-        assert DEC1[n]["url"] in urls, DEC1[n]["headline"]
-    assert sum(1 for i in merged if i.get("also")) == 1
+    assert count == 0 and len(merged) == len(DEC1)
+    headlines = " ".join(i["headline"] for i in DEC1)
+    assert "weer vrij" in headlines                  # the tunnel's reopening (no place)
+    assert "Aan deze tunnels en wegen wordt deze week gewerkt" in headlines    # the A15 roadworks
+    assert sum(1 for i in DEC1 if i.get("also")) == 1
 
 
 # --- different events stay apart --------------------------------------------------------------------------
