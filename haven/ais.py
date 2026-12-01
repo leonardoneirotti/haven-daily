@@ -1,6 +1,6 @@
 """The aisstream.io adapter (#156): about 10 minutes of AIS each morning, the Rotterdam area only.
 
-Permission: the AISstream Team, 29 Nov 2026 (docs/permissions/2026-11-29-aisstream.md), with the owner's
+Permission: aisstream.io, 29 Nov 2026 (docs/permissions/2026-11-29-aisstream.md), with the owner's
 conditions: one connection of about 10 minutes each morning; the chart sheet only (SHEET_BBOX); a
 non-commercial project; credit and a link to aisstream.io; **no ship ids shown or stored** (an MMSI is
 used only in memory, to join a ship's position and its static data); stop if aisstream objects.
