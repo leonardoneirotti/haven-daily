@@ -1260,7 +1260,7 @@
     var number = el.querySelector('.leaflet-marker-pane [data-action="show-item"][data-rank="' + rank + '"]');
     if (number) number.focus({ preventScroll: true });
   }
-  // ---------- Bottom item card (a phone, #179 PR 4) ----------
+  // The bottom item card (a phone, #179 PR 4), part of the pin card.
   // On a phone the selected item shows in a card along the chart's bottom edge instead of a popup
   // over the chart. The chart flies first, leaving room for the card under the number, and the card
   // shows once it stands: it never pans the chart (#154) and is always inside it (#163). ‹ Prev and
