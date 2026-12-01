@@ -23,6 +23,8 @@ on:
       - tools/speed_compare.mjs
       - tools/check_map_input.mjs
       - tools/check_map_pins.py
+      - tools/compare_screenshots.mjs
+      - tools/compare_screenshots.py
       - tools/build_basemap.py
       - .github/workflows/speed.yml
 
@@ -160,3 +162,49 @@ jobs:
           python tools/check_map_pins.py --compare "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after.json" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "#### Ships on (#156): main without ships vs this branch with the ship layer" | tee -a "$GITHUB_STEP_SUMMARY"
           python tools/check_map_pins.py --compare "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after-ships.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # The laptop proof for the phone redesign (#179, owner 1 Dec 2026: in Actions, not on the 8 GB
+  # laptop): full-page screenshots of main and this branch at 1440, 1280 and 1024 px, main shot twice
+  # for the rendering noise; the branch's phone pictures (390 px) go up with them for the PR.
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HAVEN_BROWSER: google-chrome
+      HAVEN_BROWSER_ARGS: --no-sandbox
+      BEFORE: origin/main
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # main too, for the "before" site
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies (Pillow compares the pictures)
+        run: python -m pip install --require-hashes -r requirements-dev.txt
+
+      - name: Build main and this branch, with and without the ship layer
+        run: |
+          S="$RUNNER_TEMP/sites"
+          python -m haven.render --briefs data/sample/briefs --out "$S/after"
+          python -m haven.render --briefs data/sample/briefs --out "$S/after-ships" --preview-ships
+          git worktree add "$RUNNER_TEMP/main" "$BEFORE"
+          (cd "$RUNNER_TEMP/main" && python -m haven.render --briefs data/sample/briefs --out "$S/before"             && python -m haven.render --briefs data/sample/briefs --out "$S/before-ships" --preview-ships)
+          node -e "process.exit(globalThis.WebSocket ? 0 : 1)" || npm install --no-save ws@8.18.0
+          google-chrome --version
+
+      - name: Shoot
+        run: node tools/compare_screenshots.mjs "$RUNNER_TEMP/sites" "$RUNNER_TEMP/shots" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Compare
+        run: python tools/compare_screenshots.py "$RUNNER_TEMP/shots" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the pictures
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/shots
+          retention-days: 14

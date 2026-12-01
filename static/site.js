@@ -94,7 +94,21 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   show(view, false); // in <head>: the right view from the first paint
+  // The Ships dial's list of places (#179 PR 2): folded on a phone, open everywhere else. Without
+  // JavaScript it stays open and its button hidden (the template's default, style.css).
+  function setPlaces(toggle, open) {
+    var list = document.getElementById(toggle.getAttribute("aria-controls"));
+    if (!list) return;
+    list.classList.toggle("is-folded", !open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function foldPlaces() {
+    var toggles = document.querySelectorAll(".dial-places-toggle");
+    for (var i = 0; i < toggles.length; i++) setPlaces(toggles[i], !(phone && phone.matches));
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    foldPlaces();
     if (!document.querySelector(".view-switch")) {
       root.classList.remove("view-map", "view-news"); // not a day page
       return;
@@ -103,6 +117,11 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   document.addEventListener("click", function (event) {
     if (!(phone && phone.matches) || !event.target.closest) return;
+    var placesToggle = event.target.closest(".dial-places-toggle");
+    if (placesToggle) {
+      setPlaces(placesToggle, placesToggle.getAttribute("aria-expanded") !== "true");
+      return;
+    }
     var tab = event.target.closest(".view-tab");
     if (tab) {
       event.preventDefault();
@@ -113,7 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var item = event.target.closest('[data-action="show-item"]');
     if (item && view !== "map" && !item.closest("#port-map")) show("map", true);
   });
-  if (phone && phone.addEventListener) phone.addEventListener("change", function () { show(view, false); });
+  if (phone && phone.addEventListener) phone.addEventListener("change", function () { show(view, false); foldPlaces(); });
   // Added before map.js's own: the measure is fresh when Leaflet sizes the chart on a resize.
   window.addEventListener("resize", measureHead);
   if (document.fonts && document.fonts.ready) {

@@ -70,7 +70,9 @@ for (const page of Object.keys(after.pages)) {
   for (const [name, get, fmt, target] of ROWS) {
     const bv = b ? get(b) : null, av = get(a);
     if (bv == null && av == null) continue;
-    const verdict = target == null ? "" : av == null ? `${ms(target)}` : `${ms(target)} ${av <= target ? "✅" : "❌"}`;
+    // Measured on main but not after a change: the measure broke, so it fails (found in the #189 run).
+    const verdict = target == null ? "" : av == null ? (bv == null ? `${ms(target)}` : `${ms(target)} not measured ❌`)
+      : `${ms(target)} ${av <= target ? "✅" : "❌"}`;
     out.push(`| ${name} | ${b ? fmt(bv, b) : "–"} | ${fmt(av, a)} | ${verdict} |`);
   }
   if (a.errors?.length) out.push(`JavaScript errors after: ${a.errors.join(" | ")}`, "");

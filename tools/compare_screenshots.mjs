@@ -1,0 +1,200 @@
+// Laptop screenshots of main ("before") and this branch ("after"), with main shot twice
+// ("before-again": the rendering noise, so a stray anti-aliased pixel is not read as a layout change),
+// plus phone pictures of the branch for the pull request (#179, owner 1 Dec 2026: in GitHub Actions,
+// not on the 8 GB laptop). tools/compare_screenshots.py compares the pictures.
+//
+//   node tools/compare_screenshots.mjs <sites dir> <out dir>
+//
+// <sites dir> holds before/, after/, before-ships/, after-ships/ (python -m haven.render output; the
+// -ships ones with --preview-ships). The pages are served from 127.0.0.1 by this script; the browser
+// is HAVEN_BROWSER (google-chrome in Actions), with HAVEN_BROWSER_ARGS such as --no-sandbox.
+import fs from "node:fs";
+import http from "node:http";
+import os from "node:os";
+import path from "node:path";
+import { spawn } from "node:child_process";
+
+const [sitesArg, outArg] = process.argv.slice(2);
+if (!sitesArg || !outArg) {
+  console.error("usage: node tools/compare_screenshots.mjs <sites dir> <out dir>");
+  process.exit(2);
+}
+const SITES = path.resolve(sitesArg);
+const OUT = path.resolve(outArg);
+const BROWSER = process.env.HAVEN_BROWSER || "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
+const BROWSER_ARGS = (process.env.HAVEN_BROWSER_ARGS || "").split(" ").filter(Boolean);
+const WebSocketImpl = globalThis.WebSocket ?? (await import("ws")).default;
+const LAPTOP_SIZES = [[1440, 900], [1280, 800], [1024, 768]];
+const SETTLE_MS = 5000; // the chart, the water worker and the ships have drawn by then
+const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+// --- a static server for the four sites ------------------------------------------------------------
+const TYPES = {
+  ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
+  ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".xml": "application/xml",
+  ".txt": "text/plain", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json",
+};
+const server = http.createServer((req, res) => {
+  let file = path.join(SITES, decodeURIComponent(new URL(req.url, "http://localhost").pathname));
+  if (!file.startsWith(SITES)) {
+    res.writeHead(403).end();
+    return;
+  }
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
+  fs.readFile(file, (err, data) => {
+    if (err) {
+      res.writeHead(404).end();
+      return;
+    }
+    res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" }).end(data);
+  });
+});
+await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
+const BASE = `http://127.0.0.1:${server.address().port}`;
+
+// --- the browser, over the DevTools protocol ---------------------------------------------------------
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), "shots-"));
+const browser = spawn(BROWSER, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
+  "--no-first-run", "--hide-scrollbars", ...BROWSER_ARGS, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+const wsUrl = await new Promise((ok, fail) => {
+  let text = "";
+  browser.stderr.on("data", (d) => {
+    text += d;
+    const m = text.match(/DevTools listening on (ws:\/\/\S+)/);
+    if (m) ok(m[1]);
+  });
+  setTimeout(() => fail(new Error("the browser did not start")), 30000);
+});
+const ws = new WebSocketImpl(wsUrl);
+await new Promise((ok) => ws.addEventListener("open", ok));
+let nextId = 1;
+const pending = new Map();
+const listeners = new Set();
+ws.addEventListener("message", (event) => {
+  const m = JSON.parse(event.data);
+  if (m.id && pending.has(m.id)) {
+    pending.get(m.id)(m.result || m.error);
+    pending.delete(m.id);
+  } else {
+    for (const listen of listeners) listen(m);
+  }
+});
+const send = (method, params = {}, sessionId) => new Promise((ok) => {
+  const id = nextId++;
+  pending.set(id, ok);
+  ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
+});
+
+async function openTab(width, height, mobile) {
+  const { targetId } = await send("Target.createTarget", { url: "about:blank" });
+  const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
+  const s = (method, params) => send(method, params, sessionId);
+  const errors = [];
+  const listen = (m) => {
+    if (m.sessionId === sessionId && m.method === "Runtime.exceptionThrown") {
+      errors.push((m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text || "").slice(0, 160));
+    }
+  };
+  listeners.add(listen);
+  await s("Page.enable");
+  await s("Runtime.enable");
+  await s("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: mobile ? 2 : 1, mobile });
+  if (mobile) await s("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+  const ev = async (expression) =>
+    (await s("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true })).result?.value;
+  const go = async (url, wait = SETTLE_MS) => {
+    await s("Page.navigate", { url });
+    await sleep(wait);
+  };
+  const shot = async (file, full) => {
+    let clip;
+    if (full) {
+      const size = await ev("({ w: document.documentElement.clientWidth, h: document.documentElement.scrollHeight })");
+      clip = { x: 0, y: 0, width: size.w, height: size.h, scale: 1 };
+    }
+    const r = await s("Page.captureScreenshot", { format: "png", captureBeyondViewport: !!full, ...(clip ? { clip } : {}) });
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, Buffer.from(r.data, "base64"));
+  };
+  const close = async () => {
+    listeners.delete(listen);
+    await send("Target.closeTarget", { targetId });
+  };
+  return { s, ev, go, shot, close, errors };
+}
+
+const report = [];
+const slug = (page) => page.replace(/\.html$/, "").replace(/\W+/g, "-");
+
+// --- 1. laptop: before, before-again, after; every page at every width -------------------------------
+const days = fs.readdirSync(path.join(SITES, "before", "days")).filter((f) => f.endsWith(".html")).sort();
+const SETS = [
+  { name: "sample", suffix: "", pages: ["index.html", `days/${days[0]}`, "archive.html", "about.html"] },
+  { name: "ships", suffix: "-ships", pages: ["index.html"] },
+];
+for (const set of SETS) {
+  for (const [width, height] of LAPTOP_SIZES) {
+    for (const page of set.pages) {
+      for (const run of ["before", "before-again", "after"]) {
+        const site = (run === "after" ? "after" : "before") + set.suffix;
+        const tab = await openTab(width, height, false);
+        await tab.go(`${BASE}/${site}/${page}`);
+        await tab.shot(path.join(OUT, "laptop", set.name, String(width), slug(page), `${run}.png`), true);
+        if (tab.errors.length) report.push(`- ${run} ${set.name} ${width} ${page}: script error: ${tab.errors.join(" | ")}`);
+        await tab.close();
+      }
+    }
+  }
+}
+console.log(`Laptop: ${SETS.reduce((n, s) => n + s.pages.length, 0) * LAPTOP_SIZES.length} pages, each shot three times ` +
+  "(main, main again, this branch).\n");
+
+// --- 2. phone pictures of the branch, 390 × 844 -------------------------------------------------------
+const phone = await openTab(390, 844, true);
+const P = (name) => path.join(OUT, "phone", name + ".png");
+await phone.go(`${BASE}/after-ships/index.html`);
+await phone.shot(P("1-news-first-screen"));
+report.push("- chips: " + await phone.ev(`(() => { const u = document.querySelector(".status-chips");
+  if (!u || !u.offsetParent) return "not shown";
+  return [...u.querySelectorAll(".status-chip")].map((a) => { const b = a.getBoundingClientRect();
+    return a.textContent.replace(/\\s+/g, " ").trim() + " (" + Math.round(b.width) + "×" + Math.round(b.height) + ")"; }).join(" · ") +
+    "; the panel's status list shown: " + !!document.querySelector(".panel-status").offsetParent; })()`));
+await phone.ev(`document.querySelector('.status-chip[href="#dial-weather"]').click(), 1`);
+await sleep(1200);
+await phone.shot(P("2-weather-dial"));
+report.push("- weather chip: " + await phone.ev(`(() => { const d = document.getElementById("dial-weather").getBoundingClientRect();
+  const link = [...document.querySelectorAll("#dial-weather a")].find((a) => /meteoalarm/i.test(a.href));
+  return "address " + location.hash + ", dial " + Math.round(d.width) + " px wide at " + Math.round(d.top) + " px, MeteoAlarm link visible " + !!(link && link.offsetParent); })()`));
+await phone.ev(`document.querySelector('.status-chip[href="#dial-ships"]').click(), 1`);
+await sleep(1200);
+await phone.shot(P("3-ships-dial-folded"));
+const folded = await phone.ev(`(() => { const t = document.querySelector(".dial-places-toggle"); if (!t) return null;
+  return { expanded: t.getAttribute("aria-expanded"), text: t.textContent.trim(), height: Math.round(document.getElementById("dial-ships").getBoundingClientRect().height) }; })()`);
+await phone.ev(`(() => { const t = document.querySelector(".dial-places-toggle"); t && t.click(); return 1; })()`);
+await sleep(600);
+await phone.shot(P("4-ships-dial-open"));
+const opened = await phone.ev(`(() => { const t = document.querySelector(".dial-places-toggle"); if (!t) return null;
+  return { expanded: t.getAttribute("aria-expanded"), height: Math.round(document.getElementById("dial-ships").getBoundingClientRect().height) }; })()`);
+report.push(folded ? `- ships dial: "${folded.text}", folded ${folded.expanded === "false"} (${folded.height} px), after a tap open ${opened.expanded === "true"} (${opened.height} px)` : "- ships dial: no place list");
+await phone.go(`${BASE}/after-ships/index.html#map`);
+await phone.shot(P("5-map-view"));
+report.push("- page height on a phone: " + await phone.go(`${BASE}/after-ships/index.html`).then(() => phone.ev("document.documentElement.scrollHeight")) + " px");
+if (phone.errors.length) report.push(`- phone: script errors: ${phone.errors.join(" | ")}`);
+await phone.close();
+
+// A phone without JavaScript: no chips, the place list open (the template's defaults).
+const plain = await openTab(390, 844, true);
+await plain.s("Emulation.setScriptExecutionDisabled", { value: true });
+await plain.go(`${BASE}/after-ships/index.html`, 2500);
+await plain.s("Emulation.setScriptExecutionDisabled", { value: false });
+report.push("- phone without JavaScript: chips shown " + await plain.ev(`!!document.querySelector(".status-chips").offsetParent`) +
+  ", the panel's status list shown " + await plain.ev(`!!document.querySelector(".panel-status").offsetParent`) +
+  ", place list shown " + await plain.ev(`(() => { const l = document.querySelector(".dial-places"); return !!l && !!l.offsetParent; })()`));
+await plain.close();
+
+console.log("Phone, 390 × 844 (this branch, the sample day with the ship layer):\n");
+console.log(report.join("\n"));
+ws.close();
+browser.kill();
+server.close();
+process.exit(0);

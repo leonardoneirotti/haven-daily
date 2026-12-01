@@ -3179,3 +3179,102 @@ td.ais-text {
     display: none;
   }
 }
+
+/* ---------- Phone: status chips, full dials, the place list folded (#179, option A, PR 2) ----------
+   Shown only on a phone with JavaScript; the laptop and a phone without JavaScript are unchanged. The
+   chips replace the panel's status list there, and each one jumps to its full dial. */
+.status-chips {
+  display: none;
+}
+
+.dial-places-toggle {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .js .status-chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0.25rem max(var(--gutter), env(safe-area-inset-right, 0px)) 0.85rem max(var(--gutter), env(safe-area-inset-left, 0px));
+    list-style: none;
+  }
+
+  .js .status-chips li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .status-chip {
+    display: grid;
+    align-content: start;
+    gap: 0.2rem;
+    min-height: 56px;
+    padding: 0.5rem 0.7rem;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .chip-label {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--ink-2);
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .chip-value {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .js .panel-status {
+    display: none;
+  }
+
+  /* One dial per row: a dial opened from a chip reads in full. */
+  .js .dials {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dial {
+    scroll-margin-top: calc(var(--topbar-h) + 1rem);
+  }
+
+  .js .dial-places-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 44px;
+    margin: 0.35rem 0 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--rule);
+    color: var(--accent);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .js .dial-places.is-folded {
+    display: none;
+  }
+
+  /* The same turning marker as the ship list's (#156). */
+  .js .dial-places-toggle[aria-expanded="true"] .summary-marker {
+    transform: rotate(90deg);
+  }
+}
+
