@@ -97,3 +97,27 @@ def test_the_toggle_shows_only_on_a_phone_and_site_js_folds_the_list_there():
 
 def test_the_spec_records_the_chips():
     assert "**Status chips on a phone** *(#179" in SPEC
+
+
+# --- the laptop proof, in GitHub Actions (owner, 1 Dec 2026: not on the 8 GB laptop) -----------------
+
+SPEED_YML = (ROOT / ".github" / "workflows" / "speed.yml").read_text(encoding="utf-8")
+
+
+def test_the_speed_run_compares_laptop_screenshots_of_main_and_the_branch():
+    assert (ROOT / "tools" / "compare_screenshots.mjs").exists()
+    assert (ROOT / "tools" / "compare_screenshots.py").exists()
+    job = SPEED_YML[SPEED_YML.index("  screenshots:"):]
+    assert "node tools/compare_screenshots.mjs" in job and "python tools/compare_screenshots.py" in job
+    assert "--preview-ships" in job                                   # the ships dial's place list too
+    assert "upload-artifact@" in job                                  # the pictures, for the PR
+    paths = SPEED_YML.split("paths:")[1].split("permissions")[0]
+    assert "tools/compare_screenshots.mjs" in paths and "tools/compare_screenshots.py" in paths
+
+
+def test_the_comparison_measures_the_noise_of_main_against_itself():
+    tool = (ROOT / "tools" / "compare_screenshots.mjs").read_text(encoding="utf-8")
+    assert '"before-again"' in tool                                   # main shot twice: the noise floor
+    for size in ("1440", "1280", "1024"):
+        assert size in tool
+    assert "390" in tool                                              # the phone pictures for the PR
