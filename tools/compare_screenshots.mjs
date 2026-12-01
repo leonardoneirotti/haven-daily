@@ -183,7 +183,9 @@ report.push("- cards: " + await phone.ev(`(() => { const cards = [...document.qu
   return cards.length + " cards, " + cards.filter((c) => c.classList.contains("is-folded")).length + " folded, heights " +
     cards.map((c) => Math.round(c.getBoundingClientRect().height)).join("/") + " px; toggles " +
     [...document.querySelectorAll(".item-toggle")].map((t) => t.getAttribute("aria-expanded")).join("/") +
-    "; the panel's list shown " + !!(list && list.offsetParent); })()`));
+    "; the panel's list shown " + !!(list && list.offsetParent) + "; toggle on the number's row " +
+    cards.every((c) => { const n = c.querySelector(".item-top .num"), t = c.querySelector(".item-toggle");
+      return !t || !n || Math.abs(t.getBoundingClientRect().top + t.offsetHeight / 2 - (n.getBoundingClientRect().top + n.offsetHeight / 2)) < 24; }); })()`));
 await phone.ev(`(() => { const top = document.querySelector(".status-chips").getBoundingClientRect().top + scrollY - 70; scrollTo(0, top); return 1; })()`);
 await sleep(500);
 await phone.shot(P("6-cards-folded"));

@@ -38,7 +38,12 @@
     }
   },
   "built_at": "2026-12-01T18:31:57+01:00",
-  "corrections": [],
+  "corrections": [
+    {
+      "at": "2026-12-01T19:21:35+01:00",
+      "note": "Same-story duplicate removed (#193, #195): the Blankenburgverbinding closure was kept twice, from two RTV Rijnmond articles. One item stays; the other article is linked on it as \"Also reported by RTV Rijnmond\". No fact changed."
+    }
+  ],
   "date": "2026-12-01",
   "items": [
     {
@@ -220,38 +225,11 @@
         "Hinterland",
         "A20"
       ],
-      "headline": "Verkeer muurvast op westelijke Ring Rotterdam door storing in tunnel",
-      "headline_en": "Blankenburg tunnel fault closes A24, gridlocking A20, A4 and A15 around Rotterdam",
-      "impact": "Truck pickups and deliveries to and from the port could be delayed on the A20, A4 and A15. Planners may want to allow extra time or reschedule slots, since the duration of the disruption is unclear.",
-      "language": "nl",
-      "map": {
-        "label": "A20",
-        "lat": 51.9253,
-        "lon": 4.2672,
-        "side": "right"
-      },
-      "permission": {
-        "granted": "2026-11-19",
-        "impact": true,
-        "max_sentences": 2
-      },
-      "published": "2026-12-01T07:41:21+01:00",
-      "severity": "high",
-      "source": "RTV Rijnmond",
-      "strike": null,
-      "summary": "A fault has closed the tunnels in the Blankenburgverbinding (A24). Traffic is gridlocked on the A20, A4 and A15, and it is unclear how long the problems will last.",
-      "url": "https://www.rijnmond.nl/nieuws/2290793/verkeer-muurvast-op-westelijke-ring-rotterdam-door-storing-in-tunnel",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
-      }
-    },
-    {
-      "access": "full",
-      "affects": [
-        "Truck pickups",
-        "Hinterland",
-        "A20"
+      "also": [
+        {
+          "source": "RTV Rijnmond",
+          "url": "https://www.rijnmond.nl/nieuws/2290793/verkeer-muurvast-op-westelijke-ring-rotterdam-door-storing-in-tunnel"
+        }
       ],
       "headline": "Blankenburgverbinding voorlopig in beide richtingen dicht door storing",
       "headline_en": "Blankenburgverbinding closed both ways by fault; A20, A4 and A15 heavily congested",
