@@ -45,7 +45,7 @@ ITEM_KEYS = {"severity", "headline", "url", "source", "language", "published", "
              "affects", "access", "written_by", "map", "strike", "permission"}  # permission: #107, spec §6
 STATUS_KEYS = {"key", "label", "icon", "value", "level", "place", "observed_at", "source_name",
                "source_url", "note"}
-BUILD_KEYS = {"sources_checked", "items_collected", "duplicates", "items_kept", "summaries",
+BUILD_KEYS = {"sources_checked", "items_collected", "duplicates", "items_kept", "same_story_merged", "summaries",
               "ai_unavailable", "feeds_read_at", "failures", "ai_usage"}
 
 
