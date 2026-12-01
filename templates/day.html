@@ -207,7 +207,7 @@
           {# Folded on a phone with JavaScript (site.js, #179 PR 2): the button shows only there; the
              list stays open everywhere else. #}
           {% set place_count = namespace(n=0) %}{% for group in ships.places %}{% set place_count.n = place_count.n + group.places | length %}{% endfor %}
-          <button type="button" class="dial-places-toggle" aria-expanded="true" aria-controls="dial-places-list"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg>Ships by place · {{ place_count.n }} {{ "place" if place_count.n == 1 else "places" }}</button>
+          <button type="button" class="link-button dial-places-toggle" aria-expanded="true" aria-controls="dial-places-list"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg>Ships by place · {{ place_count.n }} {{ "place" if place_count.n == 1 else "places" }}</button>
           <div class="dial-places" id="dial-places-list">
             {% for group in ships.places %}
             <p class="dial-places-head">{{ group.heading }}</p>
