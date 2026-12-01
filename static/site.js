@@ -136,6 +136,14 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   document.addEventListener("click", function (event) {
     if (!(phone && phone.matches) || !event.target.closest) return;
+    // "Open item" on the chart's bottom card (#179 PR 4): back to the News view, with that card open.
+    var openItem = event.target.closest('[data-action="open-item"]');
+    if (openItem) {
+      event.preventDefault();
+      show("news", true);
+      location.hash = "item-" + openItem.getAttribute("data-rank");
+      return;
+    }
     var cardToggle = event.target.closest(".item-toggle");
     if (cardToggle) {
       var card = cardToggle.closest(".item");

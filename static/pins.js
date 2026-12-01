@@ -104,11 +104,23 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function cardHtml(item, rank) {
+  // `nav` (a phone's bottom card, #179 PR 4): { prev, next } ranks, or null at either end. With it the
+  // card ends with "‹ Prev", "Open item" and "Next ›" instead of the "Full item" link.
+  function cardHtml(item, rank, nav) {
     var sev = escapeText(item.severity), links = [];
     if (item.url) links.push('<a class="btn" href="' + escapeText(item.url) + '">Read original ↗</a>');
     if (item.translate_url) links.push('<a class="btn" href="' + escapeText(item.translate_url) + '">Read in English ↗</a>');
-    links.push('<a class="btn" href="#item-' + rank + '">Full item ↓</a>');
+    if (!nav) links.push('<a class="btn" href="#item-' + rank + '">Full item ↓</a>');
+    var steps = "";
+    if (nav) {
+      var step = function (to, words) {
+        return '<button type="button" class="btn" data-action="card-step"' + (to ? ' data-rank="' + escapeText(to) + '"' : " disabled") +
+          ">" + words + "</button>";
+      };
+      steps = '<p class="chart-card-nav">' + step(nav.prev, "‹ Prev") +
+        '<a class="btn" href="#item-' + rank + '" data-action="open-item" data-rank="' + rank + '">Open item</a>' +
+        step(nav.next, "Next ›") + "</p>";
+    }
     var text = item.summary
       ? '<p class="chart-card-summary">' + escapeText(item.summary) + "</p>"
       : item.note ? '<p class="chart-card-summary is-empty">' + escapeText(item.note) + "</p>" : "";
@@ -119,7 +131,7 @@
       '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" ' +
       'aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></p>' +
       '<h3 class="chart-card-title" id="chart-card-title">' + escapeText(item.title) + "</h3>" +
-      credit + text + '<p class="chart-card-links">' + links.join("") + "</p></div>";
+      credit + text + '<p class="chart-card-links">' + links.join("") + "</p>" + steps + "</div>";
   }
 
   // Ships (their boxes) that would sit under a news number, or come closer to one than `gap` px

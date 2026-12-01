@@ -49,12 +49,25 @@
   var sheet = L.latLngBounds([bbox[0], bbox[1]], [bbox[2], bbox[3]]);
   var panel = document.querySelector(".panel");
   var frame = el.parentNode; // .chart-frame: what goes full screen (#134)
+  // A phone, at the same width as style.css's phone rules: the bottom item card and the controls kept
+  // clear of the numbers (#179 PR 4). The laptop keeps the popup.
+  var phoneView = window.matchMedia("(max-width: 40rem)");
 
   // How many pixels of the chart the panel covers on the left (0 when it sits below the chart,
   // and while the chart is full screen or expanded: the panel isn't in it then, #134).
   function panelCover() {
     if (isFull() || !panel || getComputedStyle(panel).position !== "absolute") return 0;
     return Math.max(0, panel.getBoundingClientRect().right - el.getBoundingClientRect().left);
+  }
+  // On a phone the controls column at the bottom right (full screen, whole port, zoom) is kept clear of
+  // the numbers: the opening view and a flight's landing leave it free (#179 PR 4). Not the labels'
+  // room: that nudged numbers off their places. 56: one 48 px button and its margin, before the
+  // controls exist.
+  function controlsRoom() {
+    if (!phoneView.matches) return 0;
+    var column = el.querySelector(".leaflet-bottom.leaflet-right .leaflet-control-zoom");
+    var width = column ? column.getBoundingClientRect().width : 0;
+    return Math.max(56, Math.round(width) + 8);
   }
   function boundsOf(view) {
     return L.latLngBounds([view.south, view.west], [view.north, view.east]);
@@ -103,7 +116,7 @@
     // inside maxBounds), internal but stable in the self-hosted 1.9.4. Working out the view
     // first, instead of trying views on the chart, avoids repainting the basemap each time.
     var normal = map._getBoundsCenterZoom(port, panelCover() ? viewPadding() : {});
-    var roomy = panelCover() ? viewPadding() : { paddingTopLeft: [NUM_HALF + 6, NUM_HALF + 6], paddingBottomRight: [NUM_HALF + 6, NUM_HALF + 6] };
+    var roomy = panelCover() ? viewPadding() : { paddingTopLeft: [NUM_HALF + 6, NUM_HALF + 6], paddingBottomRight: [NUM_HALF + 6 + controlsRoom(), NUM_HALF + 6] };
     var topLeft = L.point(roomy.paddingTopLeft), bottomRight = L.point(roomy.paddingBottomRight);
     for (var count = pins.length; count > 0; count--) {
       var some = L.latLngBounds(pins.slice(0, count));
@@ -1097,6 +1110,9 @@
 
   function selectItem(rank, options) {
     options = options || {};
+    // The item's card opens when it was picked on the chart, and on a phone for any pick: there the
+    // bottom card is the only place the item shows on the chart (#179 PR 4).
+    var withCard = options.fromChart || (phoneView.matches && !options.quiet);
     var item = document.getElementById("item-" + rank);
     var entry = panel && panel.querySelector('.panel-item[data-rank="' + rank + '"]');
     var callout = callouts[rank];
@@ -1136,7 +1152,7 @@
     // Clicked on the chart: the item's card opens next to its number once the chart has flown
     // there (#134), and the panel, when it floats over the chart, shows the entry too. The page
     // no longer scrolls down to the full card on a phone: the card is on the chart.
-    if (options.fromChart) {
+    if (withCard) {
       if (entry && panelCover()) entry.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
       whenStill(function () { openCard(rank); });
     } else if (!options.quiet) {
@@ -1144,7 +1160,7 @@
     }
     // From the chart, the card's room is part of where the chart goes (#150): it then opens without
     // moving the chart a second time (its auto-pan stays only as a safety net).
-    flyTo(points, linked.length ? 13.6 : 11.8, options.fromChart ? cardPadding(rank) : null);
+    flyTo(points, linked.length ? 13.6 : 11.8, withCard ? (phoneView.matches ? sheetPadding(rank) : cardPadding(rank)) : null);
     setHash("item-" + rank);
   }
 
@@ -1214,6 +1230,7 @@
   function showCard(rank) {
     var callout = callouts[rank];
     if (!callout) return;
+    if (phoneView.matches) return showSheet(rank);
     closeCard(false);
     frame.classList.add("has-card"); // on a phone the item line makes way for the card (style.css)
     var room = cardRoom();
@@ -1237,11 +1254,67 @@
   function closeCard(backToNumber) {
     if (!card) return;
     var rank = cardRank;
-    map.closePopup(card);
+    if (card === sheet) hideSheet();
+    else map.closePopup(card);
     card = null;
     if (!backToNumber) return;
     var number = el.querySelector('.leaflet-marker-pane [data-action="show-item"][data-rank="' + rank + '"]');
     if (number) number.focus({ preventScroll: true });
+  }
+  // The bottom item card (a phone, #179 PR 4), part of the pin card.
+  // On a phone the selected item shows in a card along the chart's bottom edge instead of a popup
+  // over the chart. The chart flies first, leaving room for the card under the number, and the card
+  // shows once it stands: it never pans the chart (#154) and is always inside it (#163). ‹ Prev and
+  // Next › step through the items with a place; "Open item" goes back to the News view (site.js).
+  var sheet = null;
+  function sheetEl() {
+    if (!sheet) {
+      sheet = L.DomUtil.create("div", "chart-sheet chart-card", frame);
+      sheet.hidden = true;
+    }
+    return sheet;
+  }
+  function sheetHtml(rank) {
+    var at = ranks.indexOf(rank);
+    return pinGeometry.cardHtml(callouts[rank].data, rank, {
+      prev: at > 0 ? ranks[at - 1] : null,
+      next: at >= 0 && at < ranks.length - 1 ? ranks[at + 1] : null,
+    });
+  }
+  // The room the bottom card needs, measured in a hidden copy: its height under the number, the bars
+  // on top, and the controls column on the right.
+  function sheetPadding(rank) {
+    var copy = L.DomUtil.create("div", "chart-sheet chart-sheet-measure", frame);
+    copy.setAttribute("aria-hidden", "true");
+    copy.style.visibility = "hidden";
+    copy.innerHTML = sheetHtml(rank).replace(/ id="chart-card-title"/, "");
+    var height = copy.getBoundingClientRect().height;
+    frame.removeChild(copy);
+    var box = el.getBoundingClientRect(), top = 0;
+    [".chart-filter", ".chart-focus"].forEach(function (selector) {
+      var bar = frame.querySelector(selector);
+      if (bar && !bar.hidden && bar.offsetParent) top = Math.max(top, bar.getBoundingClientRect().bottom - box.top);
+    });
+    return { top: top + NUM_HALF + 12, left: NUM_HALF + 12, right: controlsRoom() + NUM_HALF + 6, bottom: Math.round(height) + NUM_HALF + 16 };
+  }
+  function showSheet(rank) {
+    if (card && card !== sheet) map.closePopup(card);
+    var box = sheetEl();
+    box.innerHTML = sheetHtml(rank);
+    box.hidden = false;
+    frame.classList.add("has-card", "has-sheet"); // the item line makes way; the controls move up
+    frame.style.setProperty("--sheet-h", Math.round(box.getBoundingClientRect().height) + "px");
+    card = box;
+    cardRank = rank;
+    var body = box.querySelector("[role=dialog]");
+    if (body) body.focus({ preventScroll: true });
+  }
+  function hideSheet() {
+    if (!sheet) return;
+    sheet.hidden = true;
+    sheet.innerHTML = "";
+    frame.classList.remove("has-card", "has-sheet");
+    frame.style.removeProperty("--sheet-h");
   }
   // A click anywhere outside the open card closes it (a number opens its own card after).
   function closeCardOutside(event) {
@@ -1434,11 +1507,15 @@
       else if (action === "show-ship") showShip(target.getAttribute("data-ship"));
       else if (action === "show-place") showPlace(target.getAttribute("data-place"), target.getAttribute("data-label"));
       else if (action === "overview") overview();
+      else if (action === "card-step") selectItem(Number(target.getAttribute("data-rank")), { fromChart: true });
       return;
     }
-    // A click anywhere on an item card (not on a link) also shows it on the chart.
+    // A click anywhere on an item card (not on a link) also shows it on the chart; not in a phone's
+    // News view, where a tap opens the card and the chart is hidden (#179 PR 4).
     var card = event.target.closest(".item[data-place]");
-    if (card && !event.target.closest("a, button")) selectItem(Number(card.getAttribute("data-rank")));
+    if (card && !event.target.closest("a, button") && !document.documentElement.classList.contains("view-news")) {
+      selectItem(Number(card.getAttribute("data-rank")));
+    }
   });
 
   // Hovering an item, in the panel or in the full brief, lights up its number on the chart.
