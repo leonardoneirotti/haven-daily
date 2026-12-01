@@ -78,7 +78,16 @@ def test_the_ship_table_shows_a_dash_for_an_empty_field(tmp_path):
     html = preview_html(tmp_path, make_brief(sample=True, ships=snapshot(EMPTY)))
     row = BeautifulSoup(html, "html.parser").select_one(".ship-list tbody tr")
     cells = [td.get_text(" ", strip=True) for td in row.find_all("td")]
-    assert cells == ["Container ship", "Under way", "—", "—", "—", "—", "—"]   # the name is the row's <th>
+    assert cells == ["Container ship", "Under way", "—", "—", "—", "—"]   # the name is the row's <th>
+
+
+def test_the_ship_table_has_no_flag_column(tmp_path):
+    # AIS static data carries no flag and no ship ID is kept, so real ships never had one (owner, #186).
+    html = preview_html(tmp_path, make_brief(sample=True, ships=snapshot(vessel())))
+    table = BeautifulSoup(html, "html.parser").select_one(".ship-list table")
+    assert [th.get_text(strip=True) for th in table.select("thead th")] == [
+        "Ship", "Type", "Status", "Place", "Destination", "AIS text", "Length"]
+    assert "flag_name" not in DAY[DAY.index('class="wrap ship-list"'):]
 
 
 def test_the_template_never_says_unknown_or_blank_for_a_ship():
