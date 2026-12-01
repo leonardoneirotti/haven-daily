@@ -152,3 +152,12 @@ def test_the_input_check_measures_the_bottom_card_too():
 def test_a_closed_bottom_card_is_empty():
     hide = MAP_JS[MAP_JS.index("function hideSheet() {"):][:300]
     assert 'sheet.innerHTML = "";' in hide
+
+
+def test_the_input_check_follows_a_number_against_its_true_place():
+    # The check read the number's place as a map point at the start of the flight; when the flight
+    # zooms (now it does on a phone), a number that stays 62 px beside its pin looked 472 px off
+    # (diagnosis on #191). It now measures the number against the item's own place, in pixels.
+    follow = INPUT[INPUT.index("async function followNumber"):][:2500]
+    assert 'getElementById("map-data")' in follow
+    assert "f.offset" in follow
