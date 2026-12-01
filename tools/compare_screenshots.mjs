@@ -176,6 +176,30 @@ await phone.shot(P("4-ships-dial-open"));
 const opened = await phone.ev(`(() => { const t = document.querySelector(".dial-places-toggle"); if (!t) return null;
   return { expanded: t.getAttribute("aria-expanded"), height: Math.round(document.getElementById("dial-ships").getBoundingClientRect().height) }; })()`);
 report.push(folded ? `- ships dial: "${folded.text}", folded ${folded.expanded === "false"} (${folded.height} px), after a tap open ${opened.expanded === "true"} (${opened.height} px)` : "- ships dial: no place list");
+// Folded cards (#179 PR 3): the one item list, a tap opens one, "Show on chart" goes to the Map view.
+await phone.go(`${BASE}/after-ships/index.html`);
+report.push("- cards: " + await phone.ev(`(() => { const cards = [...document.querySelectorAll(".items > .item")];
+  const list = document.querySelector(".panel-items");
+  return cards.length + " cards, " + cards.filter((c) => c.classList.contains("is-folded")).length + " folded, heights " +
+    cards.map((c) => Math.round(c.getBoundingClientRect().height)).join("/") + " px; toggles " +
+    [...document.querySelectorAll(".item-toggle")].map((t) => t.getAttribute("aria-expanded")).join("/") +
+    "; the panel's list shown " + !!(list && list.offsetParent); })()`));
+await phone.ev(`(() => { const top = document.querySelector(".status-chips").getBoundingClientRect().top + scrollY - 70; scrollTo(0, top); return 1; })()`);
+await sleep(500);
+await phone.shot(P("6-cards-folded"));
+await phone.ev(`(() => { const t = document.querySelector(".items > .item .item-title"); (t.querySelector("a") || t).click(); return 1; })()`);
+await sleep(600);
+report.push("- tap on the first title: " + await phone.ev(`(() => { const c = document.querySelector(".items > .item");
+  return "card open " + !c.classList.contains("is-folded") + ", height " + Math.round(c.getBoundingClientRect().height) + " px, still on the page " + (location.pathname.endsWith("index.html") || location.pathname.endsWith("/")); })()`));
+await phone.ev(`document.querySelector(".items > .item").scrollIntoView(), 1`);
+await sleep(400);
+await phone.shot(P("7-card-open"));
+const chartButton = await phone.ev(`(() => { const b = document.querySelector('.items > .item:not(.is-folded) [data-action="show-item"]'); if (!b) return false; b.click(); return true; })()`);
+await sleep(3000);
+report.push("- Show on chart: " + (chartButton ? await phone.ev(`"Map view " + document.documentElement.classList.contains("view-map") + ", address " + location.hash`) : "no chart button on the first card"));
+await phone.shot(P("8-show-on-chart"));
+await phone.go(`${BASE}/after-ships/index.html#item-3`);
+report.push("- link to #item-3: " + await phone.ev(`(() => { const c = document.getElementById("item-3"); return c ? "card 3 open " + !c.classList.contains("is-folded") + ", card 1 folded " + document.getElementById("item-1").classList.contains("is-folded") : "no item 3"; })()`));
 await phone.go(`${BASE}/after-ships/index.html#map`);
 await phone.shot(P("5-map-view"));
 report.push("- page height on a phone: " + await phone.go(`${BASE}/after-ships/index.html`).then(() => phone.ev("document.documentElement.scrollHeight")) + " px");
