@@ -95,8 +95,15 @@ def test_a_selection_from_outside_the_chart_opens_the_bottom_card_on_a_phone():
 
 def test_the_controls_column_is_kept_clear_of_the_numbers_on_a_phone():
     assert "function controlsRoom()" in MAP_JS
-    assert re.search(r"right: size\.x - controlsRoom\(\)", MAP_JS)                     # labels and numbers
     assert re.search(r"NUM_HALF \+ 6 \+ controlsRoom\(\)", MAP_JS)                     # the opening view
+    assert re.search(r"right: controlsRoom\(\) \+ NUM_HALF \+ 6", MAP_JS)              # a flight's landing
+
+
+def test_the_labels_keep_the_whole_chart_so_a_number_stays_on_its_place():
+    # A narrower room for the labels nudged number 1 up to 125 px off its place in the expanded chart
+    # (speed run 46664160924, "Phone, expanded chart: tap item 1's number"): the labels keep the chart.
+    free = MAP_JS[MAP_JS.index("function freeChart() {"):][:300]
+    assert "right: size.x, bottom: size.y" in free and "controlsRoom" not in free
 
 
 def test_a_tap_on_a_card_in_the_phones_news_view_does_not_select_on_the_hidden_chart():
@@ -125,3 +132,23 @@ def test_the_screenshot_tool_shows_the_bottom_card():
 
 def test_the_spec_records_the_bottom_card():
     assert "**Bottom item card on a phone** *(#179" in SPEC
+
+
+# --- the speed run and the input check see the bottom card (speed run 46664160924 showed "–" and "no card") --
+
+MEASURE = (ROOT / "tools" / "measure_speed.mjs").read_text(encoding="utf-8")
+INPUT = (ROOT / "tools" / "check_map_input.mjs").read_text(encoding="utf-8")
+
+
+def test_the_speed_run_times_the_bottom_card_after_the_flight():
+    assert ".chart-sheet:not([hidden]):not(.chart-sheet-measure)" in MEASURE
+    assert '"chart-sheet chart-sheet-measure"' in MAP_JS                     # the hidden copy is not the card
+
+
+def test_the_input_check_measures_the_bottom_card_too():
+    assert INPUT.count(".chart-sheet.chart-card:not([hidden])") >= 2         # the bars check and the expanded chart
+
+
+def test_a_closed_bottom_card_is_empty():
+    hide = MAP_JS[MAP_JS.index("function hideSheet() {"):][:300]
+    assert 'sheet.innerHTML = "";' in hide
