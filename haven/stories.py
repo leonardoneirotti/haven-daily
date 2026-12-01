@@ -1,0 +1,91 @@
+"""Same-story duplicates (#193, owner 1 Dec 2026): one item per story when a brief is built.
+
+The collect step drops links seen before, but two articles about the same event have different links:
+on 1 Dec the Blankenburgverbinding closure was kept twice, from two RTV Rijnmond articles. A simple,
+safe rule, on Haven Daily's own words (the English title and summary): two items are one story only
+when all of these hold:
+
+- the same map place (e.g. A20);
+- published within 24 hours of each other;
+- the same named structure in both: a tunnel, bridge or lock ("Blankenburg…", "Botlek…");
+- an incident in both (fault, closure, accident, …);
+- neither is planned work, and neither is a reopening (news of its own).
+
+The more severe item is kept, in the first one's place; on a tie the more complete one (the longer
+summary). The other's source and link go to the kept item's `also`, shown on the card as "Also reported
+by …", so both sources stay linked (hard rule 1). Published briefs don't change (hard rule 11).
+"""
+
+from __future__ import annotations
+
+import re
+from datetime import datetime, timedelta
+
+SAME_DAY = timedelta(hours=24)
+_STRUCTURE = r"tunnels?|verbinding|brug|bridges?|sluis|locks?|viaduct|aquaduct"
+# "Blankenburgverbinding", "Botlektunnel", "Spijkenisserbrug": the name and the structure in one word.
+_COMPOUND = re.compile(rf"\b([A-Z][a-zà-ÿ]+?)(?:{_STRUCTURE})\b")
+# "Blankenburg toll tunnel", "Caland Bridge": the name, then the structure.
+_SEPARATE = re.compile(rf"\b([A-Z][a-zà-ÿ]+)(?:\s+(?:toll|road|rail|ring))?\s+(?i:{_STRUCTURE})\b")
+_NOT_A_NAME = {"the", "a", "an", "this", "that", "both", "its", "their", "new", "old"}
+_INCIDENT = re.compile(r"\b(faults?|malfunction\w*|failures?|breakdown|broke down|accidents?|crash\w*|collision|collided|"
+                       r"closed|closes|closure|shut|blocked|blocks|gridlock\w*|congest\w*|storing|ongeluk|dicht)\b", re.I)
+_PLANNED = re.compile(r"\b(planned|scheduled|maintenance|roadworks|road works|works?|renovation|onderhoud|werkzaamheden)\b", re.I)
+_REOPENED = re.compile(r"\b(reopen\w*|re-open\w*|open again|lifted|cleared|resumed)\b", re.I)
+_SEVERITY = {"high": 3, "medium": 2, "low": 1}
+
+
+def _words(item: dict) -> str:
+    """Haven Daily's own words about the item: its English title (a Dutch item's) and its summary."""
+    return " ".join(part for part in (item.get("headline_en"), item.get("summary")) if part)
+
+
+def structures(text: str) -> set[str]:
+    """The named tunnels, bridges and locks in a text, by name: {"blankenburg"}."""
+    names = {m.group(1) for m in _COMPOUND.finditer(text)} | {m.group(1) for m in _SEPARATE.finditer(text)}
+    return {name.lower() for name in names if name.lower() not in _NOT_A_NAME}
+
+
+def _published(item: dict) -> datetime | None:
+    try:
+        return datetime.fromisoformat(item["published"]) if item.get("published") else None
+    except ValueError:
+        return None
+
+
+def same_story(a: dict, b: dict) -> bool:
+    place_a, place_b = (a.get("map") or {}).get("label"), (b.get("map") or {}).get("label")
+    if not place_a or place_a != place_b:
+        return False
+    when_a, when_b = _published(a), _published(b)
+    if when_a is None or when_b is None or abs(when_a - when_b) > SAME_DAY:
+        return False
+    text_a, text_b = _words(a), _words(b)
+    if not structures(text_a) & structures(text_b):
+        return False
+    for text in (text_a, text_b):
+        if not _INCIDENT.search(text) or _PLANNED.search(text) or _REOPENED.search(text):
+            return False
+    return True
+
+
+def _rank(item: dict) -> tuple[int, int]:
+    return _SEVERITY.get(item.get("severity"), 0), len(item.get("summary") or "")
+
+
+def merge_same_stories(items: list[dict]) -> tuple[list[dict], int]:
+    """The items with one item per story, and how many were merged into another."""
+    kept: list[dict] = []
+    merged = 0
+    for item in items:
+        twin = next((n for n, earlier in enumerate(kept) if same_story(earlier, item)), None)
+        if twin is None:
+            kept.append(item)
+            continue
+        earlier = kept[twin]
+        winner, loser = (item, earlier) if _rank(item) > _rank(earlier) else (earlier, item)
+        winner["also"] = (list(winner.get("also") or []) + [{"source": loser["source"], "url": loser["url"]}]
+                          + list(loser.get("also") or []))
+        kept[twin] = winner
+        merged += 1
+    return kept, merged
