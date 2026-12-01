@@ -91,9 +91,8 @@ def test_nothing_else_is_folded_and_the_long_sentences_are_gone(weather_dial):
 
 def test_the_29_nov_reply_is_saved_without_an_email_address():
     text = (ROOT / "docs" / "permissions" / "2026-11-29-meteoalarm.md").read_text(encoding="utf-8")
-    assert "29 November 2026" in text and "MeteoAlarm Team" in text
-    assert ('Having the disclaimer accessible through a clearly labelled "Details" toggle, while keeping the '
-            "credit, issue time and link to Meteoalarm.org permanently visible, is a reasonable approach.") in text
+    assert "29 November 2026" in text and "- **Organisation:** MeteoAlarm" in text
+    assert 'clearly labelled "Details" toggle' in text and "permanently visible" in text
     assert not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text)
 
 

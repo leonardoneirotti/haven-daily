@@ -170,9 +170,10 @@ def test_withdrawal_is_deleting_one_line(tmp_path):
 
 @pytest.mark.parametrize("name", ["2026-11-18-rtv-rijnmond.md", "2026-11-19-rtv-rijnmond.md",
                                   "2026-11-23-rtv-rijnmond.md"])
-def test_the_saved_replies_name_name_role_and_date_but_no_email_address(name):
+def test_the_saved_replies_name_the_organisation_and_date_but_no_person_or_email_address(name):
+    # The organisation only, since the repo is public (#181, minimal since 1 Dec 2026).
     text = (ROOT / "docs" / "permissions" / name).read_text(encoding="utf-8")
-    assert "Daan Verberne" in text and "Sales, Marketing and Communications Manager" in text
+    assert "- **Organisation:** RTV Rijnmond\n" in text and "Manager" not in text
     assert not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text)
 
 
@@ -180,7 +181,7 @@ def test_the_reply_of_19_november_records_all_six_conditions():
     text = (ROOT / PERMISSION_FILE).read_text(encoding="utf-8")
     assert "19 November 2026" in text
     for words in ("one or two sentences", "clearly credited", "accurately reflect",
-                  "non-commercial", "discussed with us in advance", "withdraw"):
+                  "non-commercial", "discussed with them in advance", "withdraw"):
         assert words in text
 
 
@@ -436,7 +437,7 @@ def test_after_withdrawal_how_it_works_lists_it_as_headline_only_again():
 
 
 # --- the impact line, allowed since 23 Nov 2026 (#115) -------------------------------------------
-# RTV Rijnmond's conditions (Daan Verberne, 23 Nov 2026; docs/permissions/2026-11-23-rtv-rijnmond.md):
+# RTV Rijnmond's conditions (its Sales, Marketing and Communications Manager, 23 Nov 2026; docs/permissions/2026-11-23-rtv-rijnmond.md):
 # the line is clearly Haven Daily's own interpretation, not a statement or conclusion from RTV
 # Rijnmond; any impact rests on the facts in the article; possible consequences are not presented
 # as confirmed facts.
