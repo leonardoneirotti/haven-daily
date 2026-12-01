@@ -85,7 +85,8 @@ def test_on_a_phone_the_card_is_the_bottom_card_not_the_popup():
 
 def test_the_chart_flies_so_the_number_lands_above_the_card():
     assert "function sheetPadding(rank)" in MAP_JS
-    assert re.search(r"options\.fromChart \? \(phoneView\.matches \? sheetPadding\(rank\) : cardPadding\(rank\)\) : null", MAP_JS)
+    # Whenever the card opens (from the chart, or "Show on chart" on a phone), the landing leaves room for it.
+    assert re.search(r"withCard \? \(phoneView\.matches \? sheetPadding\(rank\) : cardPadding\(rank\)\) : null", MAP_JS)
 
 
 def test_a_selection_from_outside_the_chart_opens_the_bottom_card_on_a_phone():
