@@ -3382,3 +3382,81 @@ td.ais-text {
   }
 }
 
+/* ---------- Phone: How it works folds, the archive tightens (#179, option A, PR 5) ----------
+   On a phone with JavaScript each How it works section folds to its heading ("What this is" starts
+   open), and the folded headings are the page's list: the contents box hides there. The archive gets
+   less padding. The laptop and a phone without JavaScript are unchanged. */
+.section-toggle {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .js .contents {
+    display: none;
+  }
+
+  .js .prose section {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.5rem;
+  }
+
+  .js .prose section > * {
+    grid-column: 1 / -1;
+  }
+
+  .js .prose section > h2 {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .js .section-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+
+  .js .section-toggle[aria-expanded="true"] .summary-marker {
+    transform: rotate(90deg);
+  }
+
+  .js .prose section.is-folded > :not(h2):not(.section-toggle) {
+    display: none;
+  }
+
+  .js .prose section.is-folded {
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .js .prose section.is-folded > h2 {
+    font-size: 1.125rem;
+    cursor: pointer;
+  }
+
+  /* The archive (and the page heads of the archive and How it works): less padding on a phone. */
+  .page-head {
+    padding-block: 1.5rem 1.25rem;
+  }
+
+  .archive-legend {
+    margin-bottom: 1.25rem;
+  }
+
+  .day-row {
+    padding: 0.85rem 1rem;
+    gap: 0.45rem;
+  }
+
+  .day-date {
+    font-size: 1.25rem;
+  }
+}
+

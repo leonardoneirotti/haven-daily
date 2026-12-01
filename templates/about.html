@@ -36,9 +36,12 @@
     </ol>
   </nav>
 
+  {# On a phone with JavaScript each section folds to its heading (#179 PR 5): the button after each
+     heading opens it; hidden on a laptop and without JavaScript (style.css, site.js). #}
   <div class="prose">
     <section aria-labelledby="what">
       <h2 id="what">What this is</h2>
+      <button type="button" class="link-button section-toggle" aria-expanded="true" aria-label="What this is: section"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg></button>
       <p>Haven Daily is a short brief, published every morning, on what affects the Port of Rotterdam and what it means for logistics planners. It shows at most five items, most severe first, each with what happened, a link to the original source and an interpretation of the impact for a planner. Quiet days get a shorter brief, never padded. <em>Haven</em> means port in Dutch and a safe place in English.</p>
       {# The one link from the real site to the sample site at sample/ (owner, 25 Nov 2026). #}
       {% if sample_link is defined and sample_link %}<p class="sample-site">A sample version with invented data: <a href="{{ root }}sample/index.html">sample site</a>.</p>{% endif %}
@@ -48,6 +51,7 @@
        his one identity sentence (#138). #}
     <section aria-labelledby="maker">
       <h2 id="maker">Who makes this</h2>
+      <button type="button" class="link-button section-toggle" aria-expanded="true" aria-label="Who makes this: section"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg></button>
       <p>{{ site.about }}</p>
       <p class="about-identity">{{ site.author }} · {{ site.identity }}</p>
       <p>{{ site.built_by }}</p>
@@ -59,6 +63,7 @@
 
     <section aria-labelledby="steps">
       <h2 id="steps">How a brief is made</h2>
+      <button type="button" class="link-button section-toggle" aria-expanded="true" aria-label="How a brief is made: section"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg></button>
       <ol class="steps">
         <li><strong>Collect, around 06:45 Amsterdam time.</strong> A scheduled job reads the sources below and skips items it has seen in the last 14 days.</li>
         <li><strong>Filter.</strong> Fixed rules drop items older than 48 hours, ended port notices, old weekly roundups, off-topic headlines and any text that tries to instruct the AI. Items from Rotterdam-specific sources are kept. An AI model checks the rest and keeps only items with a clear link to the port, its hinterland routes or the shipping that calls there; a possible knock-on effect is not enough.</li>
@@ -71,6 +76,7 @@
 
     <section aria-labelledby="severity">
       <h2 id="severity">Severity rules</h2>
+      <button type="button" class="link-button section-toggle" aria-expanded="true" aria-label="Severity rules: section"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg></button>
       <dl class="rules">
         <div><dt><span class="swatch num-high"></span><span class="sev sev-high">High</span></dt><dd>Directly affects Rotterdam operations, with a timeframe: a strike at a terminal this week.</dd></div>
         <div><dt><span class="swatch num-medium"></span><span class="sev sev-medium">Medium</span></dt><dd>Affects a European route, carrier or hinterland connection that serves Rotterdam.</dd></div>
@@ -84,6 +90,7 @@
 
     <section aria-labelledby="thresholds">
       <h2 id="thresholds">Port status thresholds</h2>
+      <button type="button" class="link-button section-toggle" aria-expanded="true" aria-label="Port status thresholds: section"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg></button>
       <p>Each level is shown by a shape as well as a colour.</p>
       <div class="table-scroll" role="region" aria-labelledby="thresholds" tabindex="0">
         <table>
@@ -120,12 +127,14 @@
 
     <section aria-labelledby="weather">
       <h2 id="weather">Weather warnings</h2>
+      <button type="button" class="link-button section-toggle" aria-expanded="true" aria-label="Weather warnings: section"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg></button>
       <p>Warnings are issued by <strong>KNMI</strong>, the Dutch weather service, and read once a day, around 06:45, from <a href="https://www.meteoalarm.org">www.meteoalarm.org</a>. A warning counts when its area covers any place on the chart, at sea included. This is a morning snapshot, not a live warning service ("Warnings at 06:45 · not live"); MeteoAlarm agreed on 23 November 2026 to this once-a-day snapshot. Haven Daily is an independent project, not a MeteoAlarm or KNMI service: always check <a href="https://www.meteoalarm.org">the latest warnings on www.meteoalarm.org</a>. The dial shows KNMI's own level and hazard next to ours and the time of issue, never the warning text.</p>
       <p class="disclaimer">{{ meteoalarm_disclaimer }}</p>
     </section>
 
     <section aria-labelledby="strike">
       <h2 id="strike">How the strike flag works</h2>
+      <button type="button" class="link-button section-toggle" aria-expanded="true" aria-label="How the strike flag works: section"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg></button>
       <p>Strikes are announced days ahead, so the flag reads the news of the last 14 days, and strikes dated today or later from up to 60 days back. Dates come from the source's own words; a date it doesn't state is never guessed.</p>
       <ul>
         <li>The newest item about a strike decides. A cancellation brings the flag back to Normal.</li>
@@ -138,6 +147,7 @@
 
     <section aria-labelledby="models">
       <h2 id="models">The AI models</h2>
+      <button type="button" class="link-button section-toggle" aria-expanded="true" aria-label="The AI models: section"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg></button>
       <ul>
         <li><strong>Relevance check:</strong> {{ method.models.filter }}, one yes-or-no question per item the rules couldn't decide.</li>
         <li><strong>Summaries:</strong> {{ method.models.summary }}, chosen after a side-by-side test with {{ method.models.fallback }}, through Anthropic's Batch API at half the price. Items with no answer after {{ method.models.batch_wait_minutes }} minutes go to {{ method.models.fallback }}.</li>
@@ -148,6 +158,7 @@
 
     <section aria-labelledby="sources">
       <h2 id="sources">Sources</h2>
+      <button type="button" class="link-button section-toggle" aria-expanded="true" aria-label="Sources: section"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg></button>
       <p>Every source's terms and robots.txt were checked before use. A source that opts out of AI use is headline-only: its article text never goes to an AI. The one exception is a publisher's written permission, for that publisher only.</p>
       {% for statement in method.permissions %}<p class="permission-statement">{{ statement }}</p>{% endfor %}
       {% for group in method.source_groups %}
@@ -168,6 +179,7 @@
 
     <section aria-labelledby="copyright">
       <h2 id="copyright">Copyright and article text</h2>
+      <button type="button" class="link-button section-toggle" aria-expanded="true" aria-label="Copyright and article text: section"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg></button>
       <ul>
         <li>Every item links to its original source. Summaries are short and in the AI's own words, with no long quotes and nothing invented.</li>
         <li>No article text is stored. An article is read in memory for its summary, then discarded.</li>
@@ -177,6 +189,7 @@
 
     <section aria-labelledby="privacy">
       <h2 id="privacy">Privacy</h2>
+      <button type="button" class="link-button section-toggle" aria-expanded="true" aria-label="Privacy: section"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg></button>
       <ul>
         <li>This site sets no cookies and stores nothing in your browser, local storage included. No analytics or tracking of any kind.</li>
         <li>Everything a page needs is served from this site, the map included, so opening a page contacts no other server. Links are not loads: another site is contacted only when you click. <em>Read in English</em> gives Google Translate the article's address.</li>
@@ -186,6 +199,7 @@
 
     <section aria-labelledby="chart">
       <h2 id="chart">The chart</h2>
+      <button type="button" class="link-button section-toggle" aria-expanded="true" aria-label="The chart: section"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg></button>
       <ul>
         <li>Land and water come from OpenStreetMap data, prepared once: no map service.</li>
         <li>Lines in the water are decoration, not depth contours.</li>
@@ -200,6 +214,7 @@
        quoted from the International Code of Signals (haven/flags.py). #}
     <section aria-labelledby="flags">
       <h2 id="flags">The signal flags</h2>
+      <button type="button" class="link-button section-toggle" aria-expanded="true" aria-label="The signal flags: section"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg></button>
       <p>The logo is two maritime signal flags, H over D, for Haven Daily; the same flags are the icon in the browser tab and on a phone's home screen. Flown alone, each has its own meaning in the {{ flag_source.title }} ({{ flag_source.publication }}, {{ flag_source.edition }}):</p>
       <ul class="signal-key">
         {% for letter, used in [("H", "Logo and icon, on top."), ("D", "Logo and icon, under H; the page-not-found page.")] %}
@@ -220,6 +235,7 @@
 
     <section aria-labelledby="credits">
       <h2 id="credits">Credits</h2>
+      <button type="button" class="link-button section-toggle" aria-expanded="true" aria-label="Credits: section"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg></button>
       <ul>
         <li>Weather warnings by KNMI via <a href="https://www.meteoalarm.org">MeteoAlarm</a>.</li>
         <li>Rhine level at Kaub by WSV via PEGELONLINE (licence DL-DE→Zero-2.0). Rhine level at Lobith by Rijkswaterstaat (CC0).</li>
