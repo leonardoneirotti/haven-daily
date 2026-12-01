@@ -122,3 +122,19 @@ def test_the_comparison_measures_the_noise_of_main_against_itself():
     for size in ("1440", "1280", "1024"):
         assert size in tool
     assert "390" in tool                                              # the phone pictures for the PR
+
+
+# --- the speed run measures "news and status visible" with the chips (found in the #189 run) ------------
+
+MEASURE = (ROOT / "tools" / "measure_speed.mjs").read_text(encoding="utf-8")
+COMPARE = (ROOT / "tools" / "speed_compare.mjs").read_text(encoding="utf-8")
+
+
+def test_news_and_status_counts_the_chips_on_a_phone_and_the_list_on_a_laptop():
+    # Whichever status block is visible: the chips on a phone with JavaScript, the panel's list elsewhere.
+    assert '".status-chips li, .panel-status li"' in MEASURE
+
+
+def test_a_target_measured_before_but_not_after_fails_the_comparison():
+    # The #189 run showed "–" for the phone's news timing and nothing failed. Now it is a ❌.
+    assert "not measured ❌" in COMPARE
