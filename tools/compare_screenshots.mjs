@@ -200,8 +200,38 @@ report.push("- Show on chart: " + (chartButton ? await phone.ev(`"Map view " + d
 await phone.shot(P("8-show-on-chart"));
 await phone.go(`${BASE}/after-ships/index.html#item-3`);
 report.push("- link to #item-3: " + await phone.ev(`(() => { const c = document.getElementById("item-3"); return c ? "card 3 open " + !c.classList.contains("is-folded") + ", card 1 folded " + document.getElementById("item-1").classList.contains("is-folded") : "no item 3"; })()`));
+// A tap on the top row of a folded card (#179 PR 4): the card opens and the page stays where it is.
+await phone.go(`${BASE}/after-ships/index.html`);
+await phone.ev(`(() => { document.querySelector(".items").scrollIntoView(); scrollBy(0, -80); return 1; })()`);
+await sleep(500);
+const before = await phone.ev("Math.round(scrollY)");
+await phone.ev(`document.querySelector(".items > .item.is-folded .item-meta").click(), 1`);
+await sleep(1500);
+report.push("- tap on the top row of a folded card: card open " + await phone.ev(`!document.querySelector(".items > .item").classList.contains("is-folded")`) +
+  ", the page moved " + Math.abs((await phone.ev("Math.round(scrollY)")) - before) + " px");
 await phone.go(`${BASE}/after-ships/index.html#map`);
 await phone.shot(P("5-map-view"));
+// The bottom item card (#179 PR 4): number 1 tapped on the chart, then Next ›, then Open item.
+const sheetFacts = `(() => { const s = document.querySelector(".chart-sheet"); if (!s || s.hidden) return "not shown";
+  const m = document.getElementById("port-map").getBoundingClientRect(), r = s.getBoundingClientRect();
+  const rank = s.querySelector(".num").textContent, num = document.querySelector('#port-map .callout-item[data-rank="' + rank + '"]');
+  const n = num && num.getBoundingClientRect(), z = document.querySelector(".leaflet-control-zoom").getBoundingClientRect();
+  return "item " + rank + ", " + Math.round(r.height) + " px tall, inside the chart " + (r.top >= m.top - 1 && r.bottom <= m.bottom + 1) +
+    ", its number above it " + (n ? Math.round(n.bottom) <= Math.round(r.top) : "not drawn") + ", zoom buttons above it " + (z.bottom <= r.top + 1) +
+    ", a popup too " + !!document.querySelector(".leaflet-popup"); })()`;
+await phone.ev(`(() => { const b = document.querySelector('#port-map .callout-item[data-rank="1"]'); if (b) b.click(); return !!b; })()`);
+await sleep(3500);
+report.push("- bottom-card, number 1 tapped: " + await phone.ev(sheetFacts));
+await phone.shot(P("6-bottom-card"));
+await phone.ev(`(() => { const b = [...document.querySelectorAll('.chart-sheet [data-action="card-step"]')].find((x) => x.textContent.includes("Next")); if (b) b.click(); return !!b; })()`);
+await sleep(3500);
+report.push("- bottom-card after Next (card-step): " + await phone.ev(sheetFacts));
+await phone.shot(P("7-bottom-card-next"));
+await phone.ev(`(() => { const a = document.querySelector('.chart-sheet [data-action="open-item"]'); if (a) a.click(); return !!a; })()`);
+await sleep(1500);
+report.push("- Open item (open-item): " + await phone.ev(`(() => { const id = location.hash.slice(1), c = id && document.getElementById(id);
+  return "News view " + document.documentElement.classList.contains("view-news") + ", address " + location.hash + ", that card open " + !!(c && !c.classList.contains("is-folded")); })()`));
+await phone.shot(P("8-open-item"));
 report.push("- page height on a phone: " + await phone.go(`${BASE}/after-ships/index.html`).then(() => phone.ev("document.documentElement.scrollHeight")) + " px");
 if (phone.errors.length) report.push(`- phone: script errors: ${phone.errors.join(" | ")}`);
 await phone.close();
