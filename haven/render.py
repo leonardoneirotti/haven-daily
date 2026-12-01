@@ -728,7 +728,7 @@ def prepare_ships(brief: dict, ship_view: str | None = None) -> None:
     ships["at_anchor"] = sum(1 for ship in vessels if ship["status"] == "anchored")
     ships["underway"] = sum(1 for ship in vessels if ship["status"] == "underway")
     ships["linked"] = sum(1 for ship in vessels if ship["news_severity"])
-    ships["vessels"] = sorted(vessels, key=lambda ship: (ship["area"], ship["name"]))
+    ships["vessels"] = sorted(vessels, key=lambda ship: (ship["area"] or "", ship["name"]))  # area may be empty (#185)
     if ship_view:
         places = {place.id: place for place in load_places()}
         ships["at_berth"] = sum(1 for ship in vessels if ship["status"] == "moored")
@@ -790,7 +790,7 @@ def map_payload(brief: dict, ship_view: str | None = None) -> dict:
     ships = brief["ships"]
     decks = SHIP_DECKS if ship_view else {kind: SHIP_DECKS[kind] for kind in SHIP_TYPE_PLURALS}
     if ship_view:
-        ship_fields += ("place",)
+        ship_fields += ("place", "place_label")  # the popup's place (#185)
     payload = {
         "view_home": MAP_VIEW_HOME,
         "view_compact": MAP_VIEW_COMPACT,

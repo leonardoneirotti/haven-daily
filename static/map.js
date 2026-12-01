@@ -613,22 +613,7 @@
   }
 
   function shipPopup(ship) {
-    var status = ship.status_label + (ship.status === "underway" ? ", " + ship.speed_kn + " kn" : "");
-    var destination = ship.destination ? escapeHtml(ship.destination) : "Unknown";
-    var raw = ship.destination_raw ? escapeHtml(ship.destination_raw) : "(blank)";
-    var html =
-      '<p class="pop-name">' + escapeHtml(ship.name) + "</p>" +
-      '<p class="pop-type">' + escapeHtml(ship.type_label) + " · " + ship.length_m + " m · " + escapeHtml(ship.flag_name) + "</p>" +
-      '<dl class="pop-facts">' +
-      "<div><dt>Status</dt><dd>" + escapeHtml(status) + "</dd></div>" +
-      "<div><dt>Area</dt><dd>" + escapeHtml(ship.area) + "</dd></div>" +
-      "<div><dt>Destination</dt><dd>" + destination + ' <span class="ais-text">AIS: ' + raw + "</span></dd></div>" +
-      "</dl>";
-    if (ship.news_item) {
-      html += '<button type="button" class="btn pop-news sev-' + ship.news_severity + '" data-action="show-item" data-rank="' +
-        ship.news_item + '">At the terminal in item ' + ship.news_item + "</button>";
-    }
-    return html;
+    return pinGeometry.shipPopupHtml(ship); // static/pins.js: tested in Node with empty fields (#185)
   }
 
   // The ship layer (#156, the `ships` switch or a sample preview; owner's change on PR #157): every

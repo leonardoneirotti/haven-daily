@@ -182,7 +182,8 @@ def test_every_button_and_action_link_on_the_pages_is_in_the_set(site):
 
 
 def test_the_buttons_made_by_the_chart_are_in_the_set():
-    assert 'class="btn pop-news' in MAP_JS
+    # The ship popup's button is built in pins.js since #185 (tested in Node there).
+    assert 'class="btn pop-news' in MAP_JS + (STATIC / "pins.js").read_text(encoding="utf-8")
 
 
 def test_text_buttons_look_like_links():

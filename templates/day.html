@@ -261,7 +261,7 @@
       <div class="table-scroll" tabindex="0" role="region" aria-labelledby="ships-title">
         <table>
           <thead>
-            <tr><th scope="col">Ship</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col">{% if brief.map.get("ship_view") %}Place{% else %}Area{% endif %}</th><th scope="col">Destination</th><th scope="col">AIS text</th><th scope="col">Flag</th><th scope="col" class="num-col">Length</th></tr>
+            <tr><th scope="col">Ship</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col">{% if brief.map.get("ship_view") %}Place{% else %}Area{% endif %}</th><th scope="col">Destination</th><th scope="col">AIS text</th><th scope="col" class="num-col">Length</th></tr>
           </thead>
           <tbody>
             {% for ship in ships.vessels %}
@@ -272,12 +272,12 @@
                 {% if ship.news_item %}<a href="#item-{{ ship.news_item }}" class="ship-news">item {{ ship.news_item }}</a>{% endif %}
               </th>
               <td>{{ ship.type_label }}</td>
-              <td>{{ ship.status_label }}{% if ship.status == "underway" %}, {{ ship.speed_kn }} kn{% endif %}</td>
-              <td>{% if brief.map.get("ship_view") %}{{ ship.place_label or ship.area }}{% else %}{{ ship.area }}{% endif %}</td>
-              <td>{{ ship.destination or "Unknown" }}</td>
-              <td class="ais-text">{{ ship.destination_raw or "(blank)" }}</td>
-              <td>{{ ship.flag_name }}</td>
-              <td class="num-col">{{ ship.length_m }} m</td>
+              {# An empty field shows a dash, never "None" (#185). #}
+              <td>{{ ship.status_label }}{% if ship.status == "underway" and ship.speed_kn is not none %}, {{ ship.speed_kn }} kn{% endif %}</td>
+              <td>{% if brief.map.get("ship_view") %}{{ ship.place_label or ship.area or "—" }}{% else %}{{ ship.area or "—" }}{% endif %}</td>
+              <td>{{ ship.destination or "—" }}</td>
+              <td class="ais-text">{{ ship.destination_raw or "—" }}</td>
+              <td class="num-col">{% if ship.length_m %}{{ ship.length_m }} m{% else %}—{% endif %}</td>
             </tr>
             {% endfor %}
           </tbody>
@@ -293,7 +293,7 @@
           </thead>
           <tbody>
             {% for ship in ships.expected_list %}
-            <tr><td>{{ ship.name }}</td><td>{{ ship.type_label }}</td><td>{{ ship.eta_label }}</td><td>{{ ship.place_label or "Unknown" }}</td><td class="num-col">{% if ship.length_m %}{{ ship.length_m }} m{% else %}–{% endif %}</td></tr>
+            <tr><td>{{ ship.name }}</td><td>{{ ship.type_label }}</td><td>{{ ship.eta_label }}</td><td>{{ ship.place_label or "—" }}</td><td class="num-col">{% if ship.length_m %}{{ ship.length_m }} m{% else %}—{% endif %}</td></tr>
             {% endfor %}
           </tbody>
         </table>
