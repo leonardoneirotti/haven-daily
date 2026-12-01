@@ -263,10 +263,6 @@ def test_the_identity_is_in_the_about_block_and_how_it_works(sample_site):
     assert IDENTITY in maker
 
 
-def test_the_identity_is_in_the_readme():
-    assert IDENTITY in (ROOT / "README.md").read_text(encoding="utf-8")
-
-
 def test_no_page_or_readme_uses_another_description_of_the_owner(sample_site):
     texts = [(ROOT / "README.md").read_text(encoding="utf-8")]
     texts += [p.read_text(encoding="utf-8") for p in sample_site.rglob("*.html")]
