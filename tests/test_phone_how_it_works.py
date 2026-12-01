@@ -43,8 +43,10 @@ def test_every_section_has_a_toggle_right_after_its_heading(how):
         toggle = heading.find_next_sibling()
         assert toggle.name == "button" and "section-toggle" in toggle["class"] and "link-button" in toggle["class"]
         assert toggle["type"] == "button" and toggle["aria-expanded"] == "true"            # open by default
-        assert section["id"] == f"section-{heading['id']}" and toggle["aria-controls"] == section["id"]
-        assert toggle.select_one(".visually-hidden").get_text(strip=True) == f"{heading.get_text(strip=True)}: section"
+        # Its name in an attribute: no words added to the page (How it works has a word limit), and the
+        # section's own tag stays as other tests find it (no id added).
+        assert toggle["aria-label"] == f"{heading.get_text(strip=True)}: section"
+        assert not section.has_attr("id") and not toggle.get_text(strip=True)
         assert heading.find("button") is None                                             # the heading's words stay
 
 
