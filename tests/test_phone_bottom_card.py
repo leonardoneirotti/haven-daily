@@ -42,7 +42,7 @@ def card(*args):
         f"vm.runInNewContext(fs.readFileSync({json.dumps(str(PINS_JS))}, 'utf8'), ctx);"
         f"console.log(JSON.stringify(ctx.HavenPins.cardHtml(...{json.dumps(list(args))})));"
     )
-    done = subprocess.run([NODE, "-e", script], capture_output=True, text=True, timeout=30)
+    done = subprocess.run([NODE, "-e", script], capture_output=True, text=True, encoding="utf-8", timeout=30)
     assert done.returncode == 0, done.stderr
     return json.loads(done.stdout)
 
