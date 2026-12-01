@@ -144,10 +144,12 @@ window.__perf = { lt: [], lcp: 0, fcp: 0, frames: [], text: 0, map: 0 };
 (function textProbe() {
   requestAnimationFrame(function (t) {
     // The status: the chips on a phone with JavaScript, the panel's list elsewhere (#179 PR 2).
-    var news = document.querySelector(".panel-title, .panel-quiet");
+    // The news: the panel's list, or the brief's cards where they are the list (a phone, #179 PR 3).
+    var news = Array.prototype.some.call(document.querySelectorAll(".panel-title, .panel-quiet, .item-title, .quiet"),
+      function (cell) { return cell.getBoundingClientRect().height > 0; });
     var status = Array.prototype.some.call(document.querySelectorAll(".status-chips li, .panel-status li"),
       function (cell) { return cell.getBoundingClientRect().height > 0; });
-    if (news && status && news.getBoundingClientRect().height) __perf.text = t;
+    if (news && status) __perf.text = t;
     else if (document.readyState !== "complete" || !__perf.fcp) textProbe();
   });
 })();

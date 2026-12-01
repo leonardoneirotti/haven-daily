@@ -3278,3 +3278,57 @@ td.ais-text {
   }
 }
 
+/* ---------- Phone: folded item cards, one list (#179, option A, PR 3) ----------
+   On a phone with JavaScript, in the News view, the brief's cards fold to their top row and title and
+   are the one item list, right under the chips: the panel's short list hides there (owner, 1 Dec 2026).
+   A tap opens a card. The laptop and a phone without JavaScript are unchanged. */
+.item-toggle {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .view-news .panel-items,
+  .view-news .panel-quiet,
+  .view-news .panel-more,
+  .view-news .brief-intro {
+    display: none;
+  }
+
+  .js .item-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    margin: -0.6rem -0.75rem -0.6rem auto;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+
+  .js .item-toggle[aria-expanded="true"] .summary-marker {
+    transform: rotate(90deg);
+  }
+
+  .js .item.is-folded article > :not(.item-top):not(.item-title):not(.item-credit) {
+    display: none;
+  }
+
+  .js .item.is-folded {
+    padding: 0.85rem 1rem 0.95rem;
+    cursor: pointer;
+  }
+
+  .js .item.is-folded article {
+    gap: 0.35rem;
+  }
+
+  .js .item.is-folded .item-title {
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+
+  .js .items {
+    gap: 0.6rem;
+  }
+}
+

@@ -133,9 +133,11 @@ def test_panel_head_items_and_status_come_before_the_chart(tmp_path, items):
 
 
 def test_no_rule_hides_the_panel_item_list():
-    """Not on phones (#81), and since #138 not on an empty day on a wide screen either."""
+    """Not on phones (#81), and since #138 not on an empty day on a wide screen either. One exception
+    (owner, 1 Dec 2026, #179 PR 3): a phone's News view, where the folded cards are the one item list."""
     for sel, body in css_rules(CSS):
-        assert not (".panel-items" in sel and re.search(r"display\s*:\s*none", body)), sel
+        phone_news = all(".view-news" in part for part in sel.split(",") if ".panel-items" in part)
+        assert not (".panel-items" in sel and re.search(r"display\s*:\s*none", body) and not phone_news), sel
 
 
 # --- S4: ships note in v1, failure note in v2 ------------------------------------------------

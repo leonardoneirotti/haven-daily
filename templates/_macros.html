@@ -138,6 +138,8 @@
         <span>{{ item.language_name }}</span>
         {% if item.published_label %}<time datetime="{{ item.published }}">{{ item.published_label }}</time>{% endif %}
       </span>
+      {# A phone's fold (#179 PR 3): shown only on a phone with JavaScript (style.css, site.js). #}
+      <button type="button" class="link-button item-toggle" aria-expanded="true" aria-controls="item-{{ rank }}"><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg><span class="visually-hidden">Item {{ rank }}: details</span></button>
     </p>
     <h3 class="item-title" id="item-{{ rank }}-title">{% if item.url %}<a href="{{ item.url }}">{{ item.shown_headline }}</a>{% else %}{{ item.shown_headline }}{% endif %}</h3>
     {# A Dutch item (#153): its English title is Haven Daily's, so the source is credited below it. #}

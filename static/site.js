@@ -102,6 +102,24 @@ document.addEventListener("DOMContentLoaded", function () {
     list.classList.toggle("is-folded", !open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
   }
+  // Folded item cards (#179 PR 3): on a phone each card of the brief shows its top row and title, and a
+  // tap opens it. A link to "#item-3" opens that card. Open everywhere else, and without JavaScript.
+  function setCard(card, open) {
+    card.classList.toggle("is-folded", !open);
+    var toggle = card.querySelector(".item-toggle");
+    if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function openFromHash() {
+    if (!/^#item-\d+$/.test(location.hash)) return;
+    var card = document.getElementById(location.hash.slice(1));
+    if (card && card.classList.contains("is-folded")) setCard(card, true);
+  }
+  function foldCards() {
+    var cards = document.querySelectorAll(".items > .item");
+    for (var i = 0; i < cards.length; i++) setCard(cards[i], !(phone && phone.matches));
+    openFromHash();
+  }
+
   function foldPlaces() {
     var toggles = document.querySelectorAll(".dial-places-toggle");
     for (var i = 0; i < toggles.length; i++) setPlaces(toggles[i], !(phone && phone.matches));
@@ -109,6 +127,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.addEventListener("DOMContentLoaded", function () {
     foldPlaces();
+    foldCards();
     if (!document.querySelector(".view-switch")) {
       root.classList.remove("view-map", "view-news"); // not a day page
       return;
@@ -117,6 +136,18 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   document.addEventListener("click", function (event) {
     if (!(phone && phone.matches) || !event.target.closest) return;
+    var cardToggle = event.target.closest(".item-toggle");
+    if (cardToggle) {
+      var card = cardToggle.closest(".item");
+      setCard(card, card.classList.contains("is-folded"));
+      return;
+    }
+    var folded = event.target.closest(".item.is-folded");
+    if (folded) {
+      event.preventDefault(); // the title of a folded card opens the card, not the source
+      setCard(folded, true);
+      return;
+    }
     var placesToggle = event.target.closest(".dial-places-toggle");
     if (placesToggle) {
       setPlaces(placesToggle, placesToggle.getAttribute("aria-expanded") !== "true");
@@ -132,7 +163,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var item = event.target.closest('[data-action="show-item"]');
     if (item && view !== "map" && !item.closest("#port-map")) show("map", true);
   });
-  if (phone && phone.addEventListener) phone.addEventListener("change", function () { show(view, false); foldPlaces(); });
+  if (phone && phone.addEventListener) phone.addEventListener("change", function () { show(view, false); foldPlaces(); foldCards(); });
+  window.addEventListener("hashchange", openFromHash);
   // Added before map.js's own: the measure is fresh when Leaflet sizes the chart on a resize.
   window.addEventListener("resize", measureHead);
   if (document.fonts && document.fonts.ready) {
