@@ -28,6 +28,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import socket
 import ssl
 import struct
@@ -111,6 +112,84 @@ class Ships:
                         draught=_float(body.get("MaximumStaticDraught")), destination=_clean(body.get("Destination")))
 
 
+# UN/LOCODEs that ships often type as their destination, and the port each one is (#185). A code not
+# in this table is left out, never guessed. Add a code only with its port checked in the UN/LOCODE list.
+DESTINATION_CODES = {
+    "NLRTM": "Rotterdam", "NLEUR": "Europoort", "NLAMS": "Amsterdam", "NLVLI": "Vlissingen",
+    "NLMOE": "Moerdijk", "NLDOR": "Dordrecht", "NLTNZ": "Terneuzen", "NLIJM": "IJmuiden", "NLDZL": "Delfzijl",
+    "BEANR": "Antwerp", "BEZEE": "Zeebrugge", "BEGNE": "Ghent", "BEOST": "Ostend",
+    "DEHAM": "Hamburg", "DEBRV": "Bremerhaven", "DEBRE": "Bremen", "DEWVN": "Wilhelmshaven", "DEEME": "Emden",
+    "DEDUI": "Duisburg",
+    "GBFXT": "Felixstowe", "GBLGP": "London Gateway", "GBLON": "London", "GBTIL": "Tilbury",
+    "GBSOU": "Southampton", "GBIMM": "Immingham", "GBHUL": "Hull", "GBTEE": "Teesport",
+    "FRLEH": "Le Havre", "FRDKK": "Dunkirk", "DKAAR": "Aarhus", "DKCPH": "Copenhagen", "SEGOT": "Gothenburg",
+    "NOOSL": "Oslo", "PLGDN": "Gdansk", "ESALG": "Algeciras", "ESVLC": "Valencia", "ESBCN": "Barcelona",
+    "ITGOA": "Genoa", "IEORK": "Cork", "IEDUB": "Dublin", "CASEI": "Sept-Îles", "USNYC": "New York",
+    "USHOU": "Houston", "SGSIN": "Singapore", "CNSHA": "Shanghai",
+}
+_CODE = re.compile(r"([A-Z]{2})[ _-]?([A-Z0-9]{3})")
+# Countries whose codes ships here use. A bare five-letter word is a code only when it starts with one
+# of these ("GBEAM"); otherwise it is a name ("BASEL").
+_CODE_COUNTRIES = {code[:2] for code in DESTINATION_CODES} | {
+    "FI", "EE", "LV", "LT", "RU", "PT", "GR", "TR", "MT", "GI", "IS", "MA", "EG", "AE", "IN", "JP", "KR", "BR",
+    "ZA", "NG", "HR", "RO", "BG", "UA"}
+AIS_DESTINATION_LENGTH = 20  # AIS sends at most 20 characters: a destination that long was likely cut
+
+
+def clean_destination(raw) -> str | None:
+    """The AIS destination as a reader can read it (#185), or None: not sent, or nothing readable in it.
+
+    Trimmed and in title case; a UN/LOCODE from the table becomes its port ("NL RTM" → "Rotterdam");
+    "A>B" gives the next port, "A<>B" both ends ("Europoort – Immingham"). A code not in the table, or
+    text with fewer than three letters, is left out: never a guess."""
+    text = _clean(raw)
+    if not text:
+        return None
+    cut = len(text) == AIS_DESTINATION_LENGTH
+    text = text.upper()
+    if "<>" in text:
+        ends = [_port(part) for part in text.split("<>")]
+        ends = [end for end in ends if end]
+        return " – ".join(ends) or None
+    if ">" in text:
+        parts = [part for part in text.split(">") if part.strip(" -=")]
+        return _port(parts[-1].strip(" -=")) if parts else None
+    port = _port(text)
+    return port + "…" if port and cut else port
+
+
+def _port(part: str) -> str | None:
+    part = " ".join(part.replace("_", " ").split())
+    code = part.replace(" ", "").replace("-", "")
+    if code in DESTINATION_CODES:
+        return DESTINATION_CODES[code]
+    if _CODE.fullmatch(part) and (part != code or part[:2] in _CODE_COUNTRIES):
+        return None                                                   # a code we can't read: never a guess
+    words = part.split(" ")
+    if len(words) > 1 and words[0] in DESTINATION_CODES:            # "NLRTM WAALHAVEN"
+        return DESTINATION_CODES[words[0]] + " " + _title(" ".join(words[1:]))
+    if not _readable(part):
+        return None
+    return _title(part)[:40].rstrip() or None
+
+
+def _readable(part: str) -> bool:
+    """A name a reader can read: four letters or more and a vowel; no word that mixes letters and digits
+    (a reference such as "NLTLB00124…"), except an ordinal ("3E"); not only short codes ("VLA-IMM-VLA")."""
+    if len(re.findall(r"[A-Z]", part)) < 4 or not re.search(r"[AEIOUY]", part):
+        return False
+    words = part.split(" ")
+    if any(re.search(r"[A-Z]", w) and re.search(r"\d", w) and not re.fullmatch(r"\d+(E|STE|DE)", w) for w in words):
+        return False
+    return not all(len(chunk) <= 3 for w in words for chunk in w.split("-"))
+
+
+def _title(text: str) -> str:
+    """ "ROTTERDAM 3E PETROHAVEN" → "Rotterdam 3e Petrohaven"."""
+    return " ".join(word.lower() if word[:1].isdigit() else "-".join(p[:1].upper() + p[1:].lower() for p in word.split("-"))
+                    for word in text.split(" "))
+
+
 def _clean(value) -> str | None:
     if not isinstance(value, str):
         return None
@@ -186,7 +265,7 @@ def snapshot(seen: Ships, start: datetime, end: datetime, places) -> dict:
             "speed_kn": round(ship["sog"], 1) if ship.get("sog") is not None else None,
             "length_m": ship.get("length"), "width_m": ship.get("width"),
             "flag": None, "area": None,
-            "destination_raw": ship.get("destination"), "destination": None,
+            "destination_raw": ship.get("destination"), "destination": clean_destination(ship.get("destination")),
             "news_item": None,
         })
     vessels.sort(key=lambda v: (v["place"] is None, v["place"] or "", v["name"]))

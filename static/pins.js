@@ -138,7 +138,32 @@
     return hidden;
   }
 
-  root.HavenPins = { boxAt: boxAt, overlaps: overlaps, separateSides: separateSides, glideEase: glideEase,
+  // A ship's popup on the chart (#185): only what the snapshot knows. An empty field is left out (no
+  // "null", no "Unknown"); with no readable destination there is no destination line.
+  function shipPopupHtml(ship) {
+    var known = function (value) { return value !== null && value !== undefined && value !== ""; };
+    var status = (ship.status_label || "") +
+      (ship.status === "underway" && typeof ship.speed_kn === "number" ? ", " + ship.speed_kn + " kn" : "");
+    var facts = [ship.type_label, typeof ship.length_m === "number" && ship.length_m > 0 ? ship.length_m + " m" : null,
+      ship.flag_name].filter(known);
+    var place = ship.place_label || ship.area;
+    var html = '<p class="pop-name">' + escapeText(ship.name || "Unnamed ship") + "</p>" +
+      (facts.length ? '<p class="pop-type">' + facts.map(escapeText).join(" · ") + "</p>" : "") +
+      '<dl class="pop-facts">' +
+      (status ? "<div><dt>Status</dt><dd>" + escapeText(status) + "</dd></div>" : "") +
+      (known(place) ? "<div><dt>Area</dt><dd>" + escapeText(place) + "</dd></div>" : "") +
+      (known(ship.destination) ? "<div><dt>Destination</dt><dd>" + escapeText(ship.destination) +
+        (known(ship.destination_raw) ? ' <span class="ais-text">AIS: ' + escapeText(ship.destination_raw) + "</span>" : "") +
+        "</dd></div>" : "") +
+      "</dl>";
+    if (ship.news_item) {
+      html += '<button type="button" class="btn pop-news sev-' + escapeText(ship.news_severity) + '" data-action="show-item" data-rank="' +
+        escapeText(ship.news_item) + '">At the terminal in item ' + escapeText(ship.news_item) + "</button>";
+    }
+    return html;
+  }
+
+  root.HavenPins = { boxAt: boxAt, shipPopupHtml: shipPopupHtml, overlaps: overlaps, separateSides: separateSides, glideEase: glideEase,
     coveredBoxes: coveredBoxes,
     glideDuration: glideDuration, onChart: onChart, shipScale: shipScale,
     nudgeInside: nudgeInside, swipeTaker: swipeTaker,
