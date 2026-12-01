@@ -9,7 +9,7 @@ Now, as in GitHub's own Pages workflow:
 - two jobs: `build` (render + upload) and `deploy` (needs build), so the deploy only starts once
   the upload has finished, and re-running the deploy job alone uploads nothing new;
 - the deploy is tried once more after a short wait, in the same job (same upload);
-- the README says what the owner does if a deploy still fails.
+- the spec says what the owner does if a deploy still fails (the README until #187).
 """
 
 import re
@@ -20,7 +20,7 @@ from test_workflows import code_lines
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
-README = (ROOT / "README.md").read_text(encoding="utf-8")
+SPEC = (ROOT / "docs" / "SPEC.md").read_text(encoding="utf-8")
 DEPLOY_ACTION = "uses: actions/deploy-pages@"
 UPLOAD_ACTION = "uses: actions/upload-pages-artifact@"
 
@@ -72,9 +72,10 @@ def test_one_deploy_at_a_time_never_cancelled():
     assert re.search(r"concurrency:\s*\n\s*group: pages\s*\n\s*cancel-in-progress: false", deploy)
 
 
-def test_the_readme_says_what_to_do_when_the_morning_deploy_fails():
-    section = README[README.index("## If the morning deploy fails"):]
-    section = section[: section.find("\n## ", 1) if "\n## " in section[1:] else len(section)]
+def test_the_spec_says_what_to_do_when_the_morning_deploy_fails():
+    # In the spec since #187: the README is a very short note now (owner, 1 Dec 2026).
+    section = SPEC[SPEC.index("**If the morning deploy fails**"):]
+    section = section[: section.index("\n\n**Never re-run") + 200]
     for words in ("Re-run failed jobs", "deploy", "Build and deploy site", "Run workflow",
                   "Daily brief", "githubstatus.com", "https://havendaily.nl/"):
         assert words in section, words

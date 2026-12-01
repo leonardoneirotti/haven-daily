@@ -21,6 +21,8 @@ Owner: Leonardo Neirotti. Compiled 31 October 2026.*
 
 ### Positioning (for README and interviews)
 
+**The README** *(#187, owner, 1 Dec 2026)*: a very short note of 3–5 lines: what Haven Daily is, the link https://havendaily.nl, and "Designed and directed by Leonardo Neirotti, built with Claude Code." No permissions, file lists or long sections; the positioning below is for interviews. The deploy runbook is in §5 ("If the morning deploy fails").
+
 | Kind | Examples |
 |---|---|
 | Commercial, paid, B2B | Yusen Logistics "Supply Chain Disruption Radar" (2026), Sea Sentinel AI, GoComet, Portcast / SeaVantage / Beacon congestion trackers |
@@ -253,7 +255,18 @@ Rules and limits:
 
 **`haven/guard.py`** holds the §5.1.1 rules and is tested on fixed clocks (winter and summer at each trigger, the 06:30 edge, both 2026 clock-change days and the days before, brief already there, manual runs, the Amsterdam date late in the evening): it prints its decision and writes `build`, `last_trigger` and `day` to `$GITHUB_OUTPUT`. A stop exits 0 (green). **`haven/publish.py`** does the commit: on `main` only; `git add --all -- data`; then refuses, before committing, anything but **new files under `data/` with exactly one new brief** (a file staged outside `data/`, a changed or removed earlier day, no brief, two briefs); commits as `github-actions[bot]`, `Brief YYYY-MM-DD (automatic)`; `git pull --rebase --autostash origin main`, `git push origin HEAD:main`, one retry. Tested with real git against a local "origin" (only `data/` committed while other files changed, a correction pushed at the same moment kept underneath, nothing committed on any refusal) and with a fake git for the retries.
 
-**`pages.yml`** is now one job (render + deploy) that checks out the **latest `main`**, renders with `python -m haven.render --out site` and deploys; it runs on the owner's pushes, by hand, and from the daily job. **Since #146 (26 Nov 2026): two jobs, as in GitHub's own Pages workflow.** `build` (contents: read) checks out the latest `main`, renders (`--with-sample`) and uploads; `deploy` (pages: write, id-token: write; `needs: build`; concurrency group `pages`) publishes that upload, and if GitHub answers with an error it waits 60 s and tries once more with the same upload. *Why:* four deploys on 24–25 Nov failed after a good build, three with "Found 0 artifact(s)" (in one job the deploy asked for the upload before GitHub listed it) and one with "try again later"; and "Re-run failed jobs" re-ran the upload too, so the deploy then found two. Now re-running the deploy job alone uploads nothing new. What the owner does when a morning deploy fails: README, "If the morning deploy fails" (re-run the deploy job; else run "Build and deploy site" by hand; never re-run the whole "Daily brief").
+**`pages.yml`** is now one job (render + deploy) that checks out the **latest `main`**, renders with `python -m haven.render --out site` and deploys; it runs on the owner's pushes, by hand, and from the daily job. **Since #146 (26 Nov 2026): two jobs, as in GitHub's own Pages workflow.** `build` (contents: read) checks out the latest `main`, renders (`--with-sample`) and uploads; `deploy` (pages: write, id-token: write; `needs: build`; concurrency group `pages`) publishes that upload, and if GitHub answers with an error it waits 60 s and tries once more with the same upload. *Why:* four deploys on 24–25 Nov failed after a good build, three with "Found 0 artifact(s)" (in one job the deploy asked for the upload before GitHub listed it) and one with "try again later"; and "Re-run failed jobs" re-ran the upload too, so the deploy then found two. Now re-running the deploy job alone uploads nothing new. What the owner does when a morning deploy fails: below.
+
+**If the morning deploy fails** *(moved from the README, #187)*
+
+The morning job ("Daily brief") commits the day's brief to `main` first and deploys the site after. So a failed deploy never loses the brief: the page is just late. GitHub sends a notification for the failed run.
+
+1. Open the failed run in the **Actions** tab. If only the **deploy** job is red (the site was built), click **Re-run failed jobs**. It re-runs the deploy alone, with the same upload; nothing is built or committed again. The deploy already tries twice by itself (#146), so this is a third try.
+2. Still red, or the **build** job failed: **Actions → Build and deploy site → Run workflow** (branch `main`). This builds the latest `main` (the brief included) and deploys it. It costs nothing, since no AI is used.
+3. Check https://havendaily.nl/: the date at the top should be today's.
+4. If it keeps failing, look at https://www.githubstatus.com/ (Pages or Actions): when GitHub reports a problem, wait and run step 2 later.
+
+**Never re-run the whole "Daily brief" for a deploy problem.** Today's brief is already on `main`, so its guard stops the run; and if it didn't, it would be a second paid AI run.
 
 *Proposed by Claude, all eight confirmed by the owner 2 Nov 2026 (issue #26, PR #77):*
 1. **The guard and the commit are Python modules, not shell in the YAML**, so the rules the issue asks to test (summer/winter, "only `data/` ever staged") are tested like the rest of the pipeline. `tests/test_workflows.py` checks the YAML calls them and keeps no copy of their logic (e.g. no `git add` in it, the crons equal `guard.SCHEDULE_CRONS`).

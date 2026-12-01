@@ -169,10 +169,18 @@ def test_the_address_is_written_nowhere_else_in_the_code():
     assert found == []
 
 
-def test_the_readme_links_the_site_and_the_sample_site_at_the_setting():
+def test_the_readme_links_the_site_at_the_setting():
+    # The README is a very short note since #187 (owner, 1 Dec 2026): the site's link, at the setting.
+    assert BASE.rstrip("/") in read(ROOT / "README.md")
+
+
+def test_the_readme_is_very_short_and_says_who_made_it_and_how():
     readme = read(ROOT / "README.md")
-    assert f"Live site: {BASE}" in readme
-    assert f"Sample site (invented data): {BASE}sample/" in readme
+    lines = [line for line in readme.splitlines() if line.strip()]
+    assert 3 <= len(lines) <= 5, lines
+    assert "Designed and directed by Leonardo Neirotti, built with Claude Code." in readme
+    for gone in ("docs/permissions", "## ", "```", "|"):          # no permissions, sections, file lists, tables
+        assert gone not in readme, gone
 
 
 def test_the_spec_says_how_to_move_to_the_domain():
