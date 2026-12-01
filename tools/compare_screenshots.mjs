@@ -233,6 +233,23 @@ report.push("- Open item (open-item): " + await phone.ev(`(() => { const id = lo
   return "News view " + document.documentElement.classList.contains("view-news") + ", address " + location.hash + ", that card open " + !!(c && !c.classList.contains("is-folded")); })()`));
 await phone.shot(P("8-open-item"));
 report.push("- page height on a phone: " + await phone.go(`${BASE}/after-ships/index.html`).then(() => phone.ev("document.documentElement.scrollHeight")) + " px");
+// How it works and the archive (#179 PR 5).
+await phone.go(`${BASE}/after/about.html`, 2500);
+await phone.shot(P("9-how-it-works-folded"));
+const howFacts = `(() => { const s = [...document.querySelectorAll(".prose > section")];
+  return s.length + " sections, " + s.filter((x) => x.classList.contains("is-folded")).length + " folded, the first open " + !s[0].classList.contains("is-folded") +
+    ", contents shown " + !!document.querySelector(".contents").offsetParent + ", page " + document.documentElement.scrollHeight + " px"; })()`;
+report.push("- how-it-works-folded: " + await phone.ev(howFacts));
+await phone.ev(`document.querySelectorAll(".prose > section")[2].querySelector("h2").click(), 1`);
+await sleep(400);
+report.push("- a tap on the third heading: open " + await phone.ev(`!document.querySelectorAll(".prose > section")[2].classList.contains("is-folded")`));
+await phone.go(`${BASE}/after/about.html#thresholds`, 2500);
+report.push("- a link to #thresholds: that section open " + await phone.ev(`!document.getElementById("thresholds").closest("section").classList.contains("is-folded")`) +
+  ", its heading at " + await phone.ev(`Math.round(document.getElementById("thresholds").getBoundingClientRect().top)`) + " px");
+await phone.go(`${BASE}/after/archive.html`, 2500);
+await phone.shot(P("10-archive-phone"));
+report.push("- archive-phone: first row " + await phone.ev(`Math.round(document.querySelector(".day-row").getBoundingClientRect().height)`) +
+  " px, page " + await phone.ev("document.documentElement.scrollHeight") + " px");
 if (phone.errors.length) report.push(`- phone: script errors: ${phone.errors.join(" | ")}`);
 await phone.close();
 

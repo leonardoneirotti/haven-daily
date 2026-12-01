@@ -120,6 +120,24 @@ document.addEventListener("DOMContentLoaded", function () {
     openFromHash();
   }
 
+  // How it works (#179 PR 5): on a phone each section folds to its heading ("What this is" starts open);
+  // a tap opens it, and a link to a section (#thresholds, #flags) opens that one.
+  function setSection(section, open) {
+    section.classList.toggle("is-folded", !open);
+    var toggle = section.querySelector(":scope > .section-toggle");
+    if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function openSectionFromHash() {
+    var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    var section = target && target.closest && target.closest(".prose > section");
+    if (section && section.classList.contains("is-folded")) setSection(section, true);
+  }
+  function foldSections() {
+    var sections = document.querySelectorAll(".prose > section");
+    for (var i = 0; i < sections.length; i++) setSection(sections[i], i === 0 || !(phone && phone.matches));
+    openSectionFromHash();
+  }
+
   function foldPlaces() {
     var toggles = document.querySelectorAll(".dial-places-toggle");
     for (var i = 0; i < toggles.length; i++) setPlaces(toggles[i], !(phone && phone.matches));
@@ -128,6 +146,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener("DOMContentLoaded", function () {
     foldPlaces();
     foldCards();
+    foldSections();
     if (!document.querySelector(".view-switch")) {
       root.classList.remove("view-map", "view-news"); // not a day page
       return;
@@ -137,6 +156,17 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener("click", function (event) {
     if (!(phone && phone.matches) || !event.target.closest) return;
     // "Open item" on the chart's bottom card (#179 PR 4): back to the News view, with that card open.
+    var sectionToggle = event.target.closest(".section-toggle");
+    if (sectionToggle) {
+      var section = sectionToggle.closest("section");
+      setSection(section, section.classList.contains("is-folded"));
+      return;
+    }
+    var foldedHeading = event.target.closest(".prose section.is-folded > h2");
+    if (foldedHeading) {
+      setSection(foldedHeading.parentNode, true);
+      return;
+    }
     var openItem = event.target.closest('[data-action="open-item"]');
     if (openItem) {
       event.preventDefault();
@@ -171,8 +201,9 @@ document.addEventListener("DOMContentLoaded", function () {
     var item = event.target.closest('[data-action="show-item"]');
     if (item && view !== "map" && !item.closest("#port-map")) show("map", true);
   });
-  if (phone && phone.addEventListener) phone.addEventListener("change", function () { show(view, false); foldPlaces(); foldCards(); });
+  if (phone && phone.addEventListener) phone.addEventListener("change", function () { show(view, false); foldPlaces(); foldCards(); foldSections(); });
   window.addEventListener("hashchange", openFromHash);
+  window.addEventListener("hashchange", openSectionFromHash);
   // Added before map.js's own: the measure is fresh when Leaflet sizes the chart on a resize.
   window.addEventListener("resize", measureHead);
   if (document.fonts && document.fonts.ready) {
