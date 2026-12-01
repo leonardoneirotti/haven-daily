@@ -1,0 +1,511 @@
+{
+  "build": {
+    "ai_unavailable": false,
+    "ai_usage": {
+      "relevance_check": {
+        "calls": 62,
+        "input_tokens": 95429,
+        "output_tokens": 3544
+      },
+      "summariser": {
+        "batch_input_tokens": 68655,
+        "batch_output_tokens": 2793,
+        "calls": 2,
+        "input_tokens": 78230,
+        "output_tokens": 3247,
+        "standard_input_tokens": 9575,
+        "standard_output_tokens": 454
+      }
+    },
+    "duplicates": 34,
+    "failures": [
+      {
+        "error": "some notices may have been missed: the feed keeps only the latest notices, and all of them are newer than the last run",
+        "source": "PIN notices to shipping"
+      },
+      {
+        "error": "handshake refused (HTTP/1.1 503 Service Unavailable)",
+        "source": "Ship positions (aisstream.io)"
+      }
+    ],
+    "feeds_read_at": "2026-12-01T18:27:53+01:00",
+    "items_collected": 74,
+    "items_kept": 15,
+    "sources_checked": 8,
+    "summaries": {
+      "batch": 13,
+      "fallback": 2
+    }
+  },
+  "built_at": "2026-12-01T18:31:57+01:00",
+  "corrections": [],
+  "date": "2026-12-01",
+  "items": [
+    {
+      "access": "full",
+      "affects": [
+        "IT systems"
+      ],
+      "headline": "The Port of Rotterdam Authority investigates cyber incident",
+      "impact": "Shipping traffic in the port is reported unaffected, and no customer or supplier data is reported to be involved, so planners may need no operational changes. Staff-related phishing attempts could be possible, so extra caution with emails purporting to come from the Authority may be sensible.",
+      "language": "en",
+      "map": null,
+      "permission": null,
+      "published": "2026-11-30T14:33:19+01:00",
+      "severity": "low",
+      "source": "Port of Rotterdam Authority news & press releases",
+      "strike": null,
+      "summary": "The Port of Rotterdam Authority is investigating a cyber incident in which employee contact details such as names, job titles, work phone numbers and email addresses were accessed. Internal systems were secured and staff informed.",
+      "url": "https://www.portofrotterdam.com/en/news-and-press-releases/port-rotterdam-authority-investigates-cyber-incident",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Sea access"
+      ],
+      "headline": "Capacity Arrangement Pilots - De-activate",
+      "impact": "Pilot-related restrictions have been lifted, so vessel arrivals and departures could no longer be held up by the arrangement. Planners may not need to adjust schedules for it, though the Harbour Coordination Center can answer questions.",
+      "language": "en",
+      "map": null,
+      "permission": null,
+      "published": "2026-12-01T13:16:40+01:00",
+      "severity": "low",
+      "source": "PIN notices to shipping",
+      "strike": null,
+      "summary": "The Port of Rotterdam has ended its pilot service capacity arrangement for all areas. Pilotage for all vessels is operating normally again, according to the notice published on 1 December.",
+      "url": "https://pin.portofrotterdam.com/pin-16887",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Sea access"
+      ],
+      "headline": "Capacity Arrangement Pilots - Activate",
+      "impact": "Vessels needing a pilot could face boarding waits of three hours or longer, which may delay arrivals and departures and push back terminal and barge planning. Planners could check with agents and the Harbour Coordination Center for updates.",
+      "language": "en",
+      "map": null,
+      "permission": null,
+      "published": "2026-12-01T01:14:53+01:00",
+      "severity": "low",
+      "source": "PIN notices to shipping",
+      "strike": null,
+      "summary": "The pilot capacity arrangement at Rotterdam was switched on early on 1 December because pilot demand surged. Boarding can take up to three hours or more, and agents are told if an earlier slot opens.",
+      "url": "https://pin.portofrotterdam.com/pin-16885",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Barge",
+        "Containers",
+        "Hinterland"
+      ],
+      "headline": "UPDATE: Congestion in Antwerp and Rotterdam",
+      "impact": "Barge handling at Rotterdam could take longer than planned, so inland container transport may be delayed. Planners may want to allow extra time for barge legs and check with Contargo for current waiting times.",
+      "language": "en",
+      "map": null,
+      "permission": null,
+      "published": "2026-11-30",
+      "severity": "medium",
+      "source": "Contargo business news",
+      "strike": null,
+      "summary": "Contargo reports current average waiting times for its barges at the seaports: 44 hours in Antwerp and 54 hours in Rotterdam.",
+      "url": "https://www.contargo.net/en/business/business-news/detail-business/update-congestion-in-antwerp-and-rotterdam-f9640d711b07b068d65817bcd5849f6e/",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Customs",
+        "Containers"
+      ],
+      "headline": "13 kilo cocaïne onderschept in Rotterdamse haven",
+      "headline_en": "13 kilos of cocaine found on a ship from Ecuador in Rotterdam port",
+      "impact": "Ships on the Ecuador–Panama–Antwerp–Rotterdam route may draw extra customs attention, which could mean closer inspections of cargo from that route. Planners may want to allow for possible checks, though the item gives no sign of delays.",
+      "language": "nl",
+      "map": null,
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "published": "2026-12-01T15:09:06+01:00",
+      "severity": "low",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "Customs officers found 13 kilos of cocaine on a ship last Thursday in the Port of Rotterdam. The vessel had sailed from Ecuador, calling at Panama and Antwerp before reaching Rotterdam.",
+      "url": "https://www.rijnmond.nl/nieuws/2290999/13-kilo-cocaine-onderschept-in-rotterdamse-haven",
+      "written_by": {
+        "api": "standard",
+        "model": "claude-sonnet-5-5",
+        "why": "rephrase retry: impact states consequences as certain (no \"could\", \"may\" or \"might\")"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Truck pickups"
+      ],
+      "headline": "Na urenlange storing en verschrikkelijke ochtendspits is tunnel weer vrij",
+      "headline_en": "A24 Blankenburg tunnels reopen after hours-long software outage",
+      "impact": "The closure is over, so it should no longer affect today's plans. Trucks that were held up in the morning could still be running late on pickups and deliveries around the port.",
+      "language": "nl",
+      "map": null,
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "published": "2026-12-01T09:58:44+01:00",
+      "severity": "low",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "The Blankenburgverbinding (A24) tunnels reopened around 10:00 on Tuesday morning. A software fault had kept them closed for hours, causing a severe morning rush hour.",
+      "url": "https://www.rijnmond.nl/nieuws/2290836/na-urenlange-storing-en-verschrikkelijke-ochtendspits-is-tunnel-weer-vrij",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Truck pickups",
+        "Heinenoordtunnel"
+      ],
+      "headline": "Lange file voor Heinenoordtunnel door ongeluk, met twee rijstroken dicht",
+      "headline_en": "Crash before Heinenoordtunnel on A29 caused long delays; road now clear",
+      "impact": "Truck pickups and deliveries using this route on Tuesday morning may have run late. As the road is clear again, further delays from this incident appear unlikely to continue, though no further details are given.",
+      "language": "nl",
+      "map": {
+        "label": "Heinenoordtunnel",
+        "lat": 51.8324,
+        "lon": 4.5127,
+        "side": "right"
+      },
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "published": "2026-12-01T09:35:49+01:00",
+      "severity": "low",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "A collision between two cars just before the Heinenoordtunnel on the A29 closed two lanes on Tuesday morning and caused a long tailback, with delays of over an hour and a half. The road has since cleared.",
+      "url": "https://www.rijnmond.nl/nieuws/2290824/lange-file-voor-heinenoordtunnel-door-ongeluk-met-twee-rijstroken-dicht",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Truck pickups",
+        "Hinterland",
+        "A20"
+      ],
+      "headline": "Verkeer muurvast op westelijke Ring Rotterdam door storing in tunnel",
+      "headline_en": "Blankenburg tunnel fault closes A24, gridlocking A20, A4 and A15 around Rotterdam",
+      "impact": "Truck pickups and deliveries to and from the port could be delayed on the A20, A4 and A15. Planners may want to allow extra time or reschedule slots, since the duration of the disruption is unclear.",
+      "language": "nl",
+      "map": {
+        "label": "A20",
+        "lat": 51.9253,
+        "lon": 4.2672,
+        "side": "right"
+      },
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "published": "2026-12-01T07:41:21+01:00",
+      "severity": "high",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "A fault has closed the tunnels in the Blankenburgverbinding (A24). Traffic is gridlocked on the A20, A4 and A15, and it is unclear how long the problems will last.",
+      "url": "https://www.rijnmond.nl/nieuws/2290793/verkeer-muurvast-op-westelijke-ring-rotterdam-door-storing-in-tunnel",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Truck pickups",
+        "Hinterland",
+        "A20"
+      ],
+      "headline": "Blankenburgverbinding voorlopig in beide richtingen dicht door storing",
+      "headline_en": "Blankenburgverbinding closed both ways by fault; A20, A4 and A15 heavily congested",
+      "impact": "Trucks heading to or from the port could face long delays on the A20, A15 and A4, so pickups and deliveries may be late. Planners may want to allow extra time or consider rescheduling until the tunnels reopen.",
+      "language": "nl",
+      "map": {
+        "label": "A20",
+        "lat": 51.9253,
+        "lon": 4.2672,
+        "side": "right"
+      },
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "published": "2026-12-01T06:33:03+01:00",
+      "severity": "high",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "The Blankenburgverbinding (A24) tunnels are closed in both directions because of a malfunction. Traffic on the nearby A20, A4 and A15 is heavily congested, and it is unclear how long the disruption will last.",
+      "url": "https://www.rijnmond.nl/nieuws/2290776/blankenburgverbinding-voorlopig-in-beide-richtingen-dicht-door-storing",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Customs"
+      ],
+      "headline": "13 kilo cocaïne onderschept in Rotterdamse haven | Automobilist met doorgeladen vuurwapen aangehouden",
+      "headline_en": "13 kilos of cocaine intercepted in Rotterdam port; driver arrested with loaded firearm",
+      "impact": null,
+      "language": "nl",
+      "map": null,
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "published": "2026-12-01T06:16:52+01:00",
+      "severity": "low",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "Police news roundup for Monday 1 December from the Rijnmond region. Headline items include 13 kilos of cocaine intercepted in the Rotterdam port and a driver arrested with a loaded firearm.",
+      "url": "https://www.rijnmond.nl/nieuws/2290762/13-kilo-cocaine-onderschept-in-rotterdamse-haven-automobilist-met-doorgeladen-vuurwapen-aangehouden",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Truck pickups",
+        "Hinterland",
+        "A15"
+      ],
+      "headline": "Let op! Aan deze tunnels en wegen wordt deze week gewerkt",
+      "headline_en": "Roadworks this week on A15, A20, A16 Drechttunnel and A24 Blankenburg tunnel",
+      "impact": "Trucks serving the port could face delays or detours on the A15 and A20 this week. Planners may want to allow extra transit time and check the specific closures before dispatching. The item gives no details on times or lanes.",
+      "language": "nl",
+      "map": {
+        "label": "A15",
+        "lat": 51.8686,
+        "lon": 4.2714,
+        "side": "right"
+      },
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "published": "2026-11-30T16:42:48+01:00",
+      "severity": "medium",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "Roadworks and maintenance are planned this week on several roads and tunnels in the region. Maintenance on the Drechttunnel (A16) and the Blankenburg toll tunnel (A24) resumes, and work is also under way on the A15 and A20.",
+      "url": "https://www.rijnmond.nl/nieuws/2289698/let-op-aan-deze-tunnels-en-wegen-wordt-deze-week-gewerkt",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Sea access",
+        "Nieuwe Maas"
+      ],
+      "headline": "Splashtours-bus dobbert stuurloos op Nieuwe Maas: vijftig passagiers geëvacueerd",
+      "headline_en": "Splashtours amphibious bus breaks down on Nieuwe Maas near Katendrecht; 50 passengers evacuated",
+      "impact": "The incident was a tourist craft and is already over, with no mention of commercial shipping being hindered. Port logistics planners may not need to adjust plans based on this item.",
+      "language": "nl",
+      "map": {
+        "label": "Nieuwe Maas",
+        "lat": 51.9041,
+        "lon": 4.4686,
+        "side": "right"
+      },
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "published": "2026-11-30T11:58:42+01:00",
+      "severity": "low",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "An amphibious tour bus run by Splashtours broke down on the Nieuwe Maas near Katendrecht on Saturday after a sensor failed. Fifty passengers were taken off by water taxi.",
+      "url": "https://www.rijnmond.nl/nieuws/2290139/splashtours-bus-dobbert-stuurloos-op-nieuwe-maas-vijftig-passagiers-geevacueerd",
+      "written_by": {
+        "api": "standard",
+        "model": "claude-sonnet-5-5",
+        "why": "rephrase retry: impact states consequences as certain (no \"could\", \"may\" or \"might\")"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Truck pickups",
+        "Hinterland"
+      ],
+      "headline": "Flinke file op A16: ongeluk net na Moerdijkbrug",
+      "headline_en": "Crash on A16 past Moerdijkbrug towards Rotterdam causes queue with delays of over an hour",
+      "impact": "Trucks heading to Rotterdam on the A16 could have faced delays of over an hour, which may have affected pickup and delivery times. The lane has been reopened, so planners may only need to check for knock-on delays.",
+      "language": "nl",
+      "map": null,
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "published": "2026-11-30T08:00:18+01:00",
+      "severity": "low",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "A crash involving several cars occurred just past the Moerdijkbrug on the A16 towards Rotterdam. The left lane was closed, causing a long queue with delays of more than an hour.",
+      "url": "https://www.rijnmond.nl/nieuws/2290080/flinke-file-op-a16-ongeluk-net-na-moerdijkbrug",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Barge",
+        "Sea access",
+        "Oude Maas"
+      ],
+      "headline": "Duwboot botst in dichte mist op Spijkenisserbrug, onderzoek naar schade en hinder voor scheepvaart",
+      "headline_en": "Pusher tug hits Spijkenisserbrug pier in fog, Oude Maas shipping halted",
+      "impact": "Barge and other vessel traffic on the Oude Maas could have been delayed or rerouted. Planners may want to check the current status of the waterway, since the article does not say whether traffic has resumed.",
+      "language": "nl",
+      "map": {
+        "label": "Oude Maas",
+        "lat": 51.8474,
+        "lon": 4.4957,
+        "side": "right"
+      },
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "published": "2026-11-29T21:53:33+01:00",
+      "severity": "low",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "On Sunday evening a pusher tug hit the central pier of the Spijkenisserbrug in Spijkenisse in dense fog, and shipping on the Oude Maas was stopped. The headline says damage and the hindrance to shipping are being investigated.",
+      "url": "https://www.rijnmond.nl/nieuws/2289742/duwboot-botst-in-dichte-mist-op-spijkenisserbrug-onderzoek-naar-schade-en-hinder-voor-scheepvaart",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "headline-only",
+      "affects": [],
+      "headline": "Port operational updates from around the world (25 Nov - 1 Dec 2026)",
+      "impact": null,
+      "language": "en",
+      "map": null,
+      "permission": null,
+      "published": null,
+      "severity": "low",
+      "source": "Kuehne+Nagel SeaNews",
+      "strike": null,
+      "summary": null,
+      "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  ],
+  "sample": false,
+  "ships": null,
+  "status": [
+    {
+      "hazards": [
+        "Wind"
+      ],
+      "icon": "wind",
+      "issued_at": "2026-12-01T05:36:46+01:00",
+      "key": "weather",
+      "knmi_level": "yellow",
+      "label": "Weather warnings",
+      "level": "amber",
+      "note": "Warnings at 18:30 · not live",
+      "observed_at": "2026-12-01T18:30:03+01:00",
+      "place": "Port of Rotterdam area",
+      "source_name": "KNMI via MeteoAlarm",
+      "source_url": "https://www.meteoalarm.org",
+      "value": "Code yellow · Wind",
+      "warnings": [
+        {
+          "expires": "2026-12-02T05:36:45+01:00",
+          "hazard": "Wind",
+          "issued_at": "2026-12-01T05:36:46+01:00",
+          "level": "yellow",
+          "onset": "2026-11-30T05:03:04+01:00"
+        }
+      ]
+    },
+    {
+      "gauge_max": 700,
+      "icon": "waves",
+      "key": "rhine",
+      "label": "Rhine water level",
+      "level": "amber",
+      "note": null,
+      "observed_at": "2026-12-01T18:15:00+01:00",
+      "place": "Kaub gauge",
+      "source_name": "WSV via PEGELONLINE",
+      "source_url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+      "unit": "cm",
+      "value": 120
+    },
+    {
+      "icon": "megaphone",
+      "items": [],
+      "key": "strike",
+      "label": "Strike flag",
+      "level": "green",
+      "note": null,
+      "observed_at": "2026-12-01T18:27:53+01:00",
+      "place": "From the news of the last 14 days",
+      "source_name": "Haven Daily's news sources",
+      "source_url": null,
+      "value": "No active strike"
+    }
+  ]
+}
