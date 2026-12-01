@@ -30,12 +30,22 @@ def test_the_switch_is_on_with_aisstreams_written_permission():
 
 
 def test_days_before_ships_show_nothing_about_ships(tmp_path):
+    # 23 and 25 Nov were published before ships were on: nothing about ships, on their pages or their
+    # archive rows. Since 1 Dec real days try ships (the first one's read failed: aisstream answered 503),
+    # so the latest page and the archive's newest row may speak about ships.
     render.render_site(ROOT / "data" / "briefs", tmp_path / "site")
-    for page in ("index.html", "days/2026-11-23.html", "days/2026-11-25.html", "archive.html"):
+    for page in ("days/2026-11-23.html", "days/2026-11-25.html"):
         html = (tmp_path / "site" / page).read_text(encoding="utf-8")
         text = text_of(html)
         assert "AIS snapshot failed" not in text and "No ship data" not in text, page
         assert 'data-key="ships"' not in html, page
+    archive = (tmp_path / "site" / "archive.html").read_text(encoding="utf-8")
+    for day in ("2026-11-23", "2026-11-25"):
+        row = archive[archive.index(f'days/{day}.html'):]
+        row = row[:row.index("</li>")]
+        assert "No ship data" not in text_of(row) and "ships" not in text_of(row), day
+    first_with_ships = (tmp_path / "site" / "days" / "2026-12-01.html").read_text(encoding="utf-8")
+    assert "The AIS snapshot failed" in text_of(first_with_ships)
 
 
 def failed_ships_brief(day):
