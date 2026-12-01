@@ -143,8 +143,11 @@ window.__perf = { lt: [], lcp: 0, fcp: 0, frames: [], text: 0, map: 0 };
 // and the port status are laid out on screen. Frames only run once the page can be painted.
 (function textProbe() {
   requestAnimationFrame(function (t) {
-    var news = document.querySelector(".panel-title, .panel-quiet"), status = document.querySelector(".panel-status li");
-    if (news && status && news.getBoundingClientRect().height && status.getBoundingClientRect().height) __perf.text = t;
+    // The status: the chips on a phone with JavaScript, the panel's list elsewhere (#179 PR 2).
+    var news = document.querySelector(".panel-title, .panel-quiet");
+    var status = Array.prototype.some.call(document.querySelectorAll(".status-chips li, .panel-status li"),
+      function (cell) { return cell.getBoundingClientRect().height > 0; });
+    if (news && status && news.getBoundingClientRect().height) __perf.text = t;
     else if (document.readyState !== "complete" || !__perf.fcp) textProbe();
   });
 })();
