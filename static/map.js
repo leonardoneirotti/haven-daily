@@ -60,8 +60,9 @@
     return Math.max(0, panel.getBoundingClientRect().right - el.getBoundingClientRect().left);
   }
   // On a phone the controls column at the bottom right (full screen, whole port, zoom) is kept clear of
-  // the numbers: the opening view and the labels leave it free (#179 PR 4). 56: one 48 px button and
-  // its margin, before the controls exist.
+  // the numbers: the opening view and a flight's landing leave it free (#179 PR 4). Not the labels'
+  // room: that nudged numbers off their places. 56: one 48 px button and its margin, before the
+  // controls exist.
   function controlsRoom() {
     if (!phoneView.matches) return 0;
     var column = el.querySelector(".leaflet-bottom.leaflet-right .leaflet-control-zoom");
@@ -848,7 +849,7 @@
   var planChart = null;
   function freeChart() {
     var size = map.getSize();
-    return planChart || { left: panelCover(), top: 0, right: size.x - controlsRoom(), bottom: size.y };
+    return planChart || { left: panelCover(), top: 0, right: size.x, bottom: size.y };
   }
   // Where a place is on the chart: now, or, while planView is set, once the chart stands at that view
   // (a glide's landing, #161), with Leaflet's own sums after a move: the projected place rounded, less
@@ -1283,7 +1284,7 @@
   // The room the bottom card needs, measured in a hidden copy: its height under the number, the bars
   // on top, and the controls column on the right.
   function sheetPadding(rank) {
-    var copy = L.DomUtil.create("div", "chart-sheet", frame);
+    var copy = L.DomUtil.create("div", "chart-sheet chart-sheet-measure", frame);
     copy.setAttribute("aria-hidden", "true");
     copy.style.visibility = "hidden";
     copy.innerHTML = sheetHtml(rank).replace(/ id="chart-card-title"/, "");
@@ -1311,6 +1312,7 @@
   function hideSheet() {
     if (!sheet) return;
     sheet.hidden = true;
+    sheet.innerHTML = "";
     frame.classList.remove("has-card", "has-sheet");
     frame.style.removeProperty("--sheet-h");
   }

@@ -397,6 +397,11 @@ const FLIGHT_PROBE = `(() => {
     return { a: sc ? Number(sc[1]) : 1, e: tr ? Number(tr[1]) : 0, f: tr ? Number(tr[2]) : 0 };
   };
   if (markers) new MutationObserver((records) => p.mutations.push([performance.now(), records.length])).observe(markers, { childList: true });
+  // The phone's bottom card (#179 PR 4) is the card there: shown in the chart's frame, not as a popup.
+  const chartFrame = document.querySelector(".chart-frame");
+  if (chartFrame) new MutationObserver(() => {
+    if (!p.card && chartFrame.querySelector(".chart-sheet:not([hidden]):not(.chart-sheet-measure)")) p.card = performance.now();
+  }).observe(chartFrame, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"] });
   if (popups) new MutationObserver(() => { if (!p.card && popups.querySelector(".leaflet-popup")) p.card = performance.now(); })
     .observe(popups, { childList: true, subtree: true });
   (function loop(t) {

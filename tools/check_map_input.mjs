@@ -235,7 +235,7 @@ async function followNumber(t, rank, press) {
     return 1; })()`);
   await press(t, p);
   await sleep(2900);
-  const r = await t.ev(`(() => { const c = document.querySelector(".chart-card .leaflet-popup-content-wrapper");
+  const r = await t.ev(`(() => { const c = document.querySelector(".chart-card .leaflet-popup-content-wrapper, .chart-sheet.chart-card:not([hidden])"); // the bottom card on a phone (#179 PR 4)
     const m = document.getElementById("port-map").getBoundingClientRect(), b = c && c.getBoundingClientRect(), f = __follow;
     return { start: Math.round(f.start), during: Math.round(f.during), after: Math.round(f.after), moved: !!f.place,
       sameSide: f.sideAtStart === f.sideAtEnd, card: !!c,
@@ -409,7 +409,7 @@ const CHECKS = [
     if (!n) return "no numbered marker on this page";
     await tap(t, n);
     await sleep(2500);
-    const r = await t.ev(`(() => { const c = document.querySelector(".chart-card .leaflet-popup-content-wrapper");
+    const r = await t.ev(`(() => { const c = document.querySelector(".chart-card .leaflet-popup-content-wrapper, .chart-sheet.chart-card:not([hidden])"); // the bottom card on a phone (#179 PR 4)
       if (!c) return null;
       const b = c.getBoundingClientRect(), m = document.getElementById("port-map").getBoundingClientRect();
       const bars = Array.from(document.querySelectorAll(".chart-filter, .chart-focus")).filter((e) => !e.hidden && e.offsetParent)
