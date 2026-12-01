@@ -33,7 +33,7 @@ SITE = "https://www.meteoalarm.org"
 
 def test_the_reply_is_saved_with_name_role_and_date_but_no_email_address():
     text = REPLY.read_text(encoding="utf-8")
-    assert "MeteoAlarm Team" in text and "23 November 2026" in text
+    assert "- **Organisation:** MeteoAlarm" in text and "23 November 2026" in text
     assert not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text)
 
 

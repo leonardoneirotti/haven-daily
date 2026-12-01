@@ -249,10 +249,9 @@ def test_read_ais_without_a_key_contacts_nothing():
 
 def test_the_permission_is_saved_with_the_owners_conditions():
     text = (ROOT / "docs" / "permissions" / "2026-11-29-aisstream.md").read_text(encoding="utf-8")
-    assert "The AISstream Team" in text and "29 November 2026" in text
-    # The one key sentence (#181: no full email quotes).
-    assert ("A short daily connection focused on the Rotterdam area for a non-commercial project is "
-            "absolutely in the spirit of what we hope people will use AISstream for.") in text
+    # Minimal since #181: organisation, date, what is allowed, the conditions.
+    assert "- **Organisation:** aisstream.io" in text and "29 November 2026" in text
+    assert "one short connection" in text and "morning ship snapshot" in text
     for condition in ("about 10 minutes", "Rotterdam area only", "non-commercial", "credit", "no ship ids",
                       "stop"):
         assert condition in text.lower() or condition in text, condition
