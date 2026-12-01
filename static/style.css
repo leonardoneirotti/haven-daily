@@ -3460,3 +3460,9 @@ td.ais-text {
   }
 }
 
+/* The same story from other articles (#193): one small line under the title. */
+.item-also {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+

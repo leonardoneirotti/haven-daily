@@ -144,6 +144,8 @@
     <h3 class="item-title" id="item-{{ rank }}-title">{% if item.url %}<a href="{{ item.url }}">{{ item.shown_headline }}</a>{% else %}{{ item.shown_headline }}{% endif %}</h3>
     {# A Dutch item (#153): its English title is Haven Daily's, so the source is credited below it. #}
     {% if item.credit %}<p class="item-credit">{{ item.credit }}</p>{% endif %}
+    {# The same story from other articles (#193): both sources stay linked. #}
+    {% if item.also %}<p class="item-also">Also reported by {% for other in item.also %}<a href="{{ other.url }}">{{ other.source }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
     {% if item.headline_note %}
     {# The short card (S5, #82): no summary, so nothing to interpret either. One grey line says
        why (headline-only source, article not read, or unrated: the AI failed, spec §5.6). #}

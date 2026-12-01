@@ -640,6 +640,7 @@ def prepare_item(item: dict, brief_date: str) -> None:
     # The English title written from Haven Daily's summary of a Dutch item (#153) is the one shown;
     # the card credits the source and its language instead of showing the Dutch headline.
     item.setdefault("headline_en", None)
+    item.setdefault("also", [])  # the same story from other articles (#193): [{"source", "url"}]
     item["shown_headline"] = item["headline_en"] or item["headline"]
     item["permission_note"] = permission_note(item)
     # No impact block when the publisher's permission doesn't cover one (#107), or when the impact was

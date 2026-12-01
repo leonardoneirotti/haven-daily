@@ -52,7 +52,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Callable
 
-from haven import ais, clock, storage
+from haven import ais, clock, storage, stories
 from haven.collect import ArticleResult, CollectResult, add_article_text, run_collect
 from haven.config import load_filter, load_sources
 from haven.env import load_env
@@ -276,6 +276,8 @@ def run(*, last_trigger: bool = False, data_dir: Path = storage.DATA_DIR, utc_no
 
     # 8. The brief, and the three files.
     shown = [brief_item(items[n], sources) for n in shown_at]
+    # One item per story (#193): two articles about the same event keep one item, both sources linked.
+    shown, same_story_merged = stories.merge_same_stories(shown)
     brief = {
         "date": today.isoformat(),
         "sample": False,
@@ -288,6 +290,7 @@ def run(*, last_trigger: bool = False, data_dir: Path = storage.DATA_DIR, utc_no
             "items_collected": len(collected.items),
             "duplicates": collected.duplicates,
             "items_kept": len(shown_at),
+            "same_story_merged": same_story_merged,
             "summaries": summaries,
             "ai_unavailable": ai_down,
             "feeds_read_at": collected.feeds_read_at,
