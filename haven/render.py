@@ -1113,6 +1113,9 @@ def render_site(briefs_dir: Path, out_dir: Path, rhine_path: Path | None = None,
     env = make_environment()
     # Every page's own address (canonical link, og:url): the one setting, base_url, + where this site is.
     env.globals["page_base"] = load_site().base_url + sub_path
+    # Every link to today carries the latest brief's version (#203): a new address after each new or
+    # rebuilt brief, so a stale CDN copy of index.html (GitHub Pages keeps pages 10 minutes) isn't shown.
+    env.globals["today_version"] = today_version(briefs[-1])
     shutil.copytree(STATIC_DIR, out_dir / "static", dirs_exist_ok=True)
     sample = any(brief["sample"] for brief in briefs)
 
@@ -1150,6 +1153,15 @@ def render_site(briefs_dir: Path, out_dir: Path, rhine_path: Path | None = None,
     if not sample and not sub_path:  # search engines: the real site's pages only
         write_search_files(out_dir, briefs)
     return len(briefs)
+
+
+def today_version(brief: dict) -> str:
+    """The latest brief's version for the links to today (#203): its date, build time, correction times and
+    item links, as the first 10 hex of a SHA-256."""
+    parts = [brief.get("date", ""), brief.get("built_at", "")]
+    parts += [fix.get("at", "") for fix in brief.get("corrections", [])]
+    parts += [item.get("url", "") for item in brief.get("items", [])]
+    return hashlib.sha256("|".join(map(str, parts)).encode("utf-8")).hexdigest()[:10]
 
 
 def write_search_files(out_dir: Path, briefs: list[dict]) -> None:
