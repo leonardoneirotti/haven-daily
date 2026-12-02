@@ -72,7 +72,12 @@
         {% endfor %}
       </ol>
       {% else %}
+      {# No new items but events still in effect (#199): say so, and link the section, instead of "Nothing significant". #}
+      {% if brief.still_in_effect %}
+      <p class="panel-quiet">No new items {% if is_latest %}today{% else %}on this day{% endif %} · <a href="#still">Still in effect below</a></p>
+      {% else %}
       <p class="panel-quiet">Nothing significant {% if is_latest %}today{% else %}on this day{% endif %}.</p>
+      {% endif %}
       {% endif %}
       <ul class="panel-status" aria-label="Port status">
         {% for ind in brief.status %}
@@ -162,7 +167,11 @@
       </ol>
       {% else %}
       <div class="quiet">
+        {% if brief.still_in_effect %}
+        <h3>No new items {% if is_latest %}today{% else %}on this day{% endif %} · <a href="#still">Still in effect below</a></h3>
+        {% else %}
         <h3>Nothing significant {% if is_latest %}today{% else %}on this day{% endif %}.</h3>
+        {% endif %}
         {% if brief.build.ai_unavailable %}
         <p>Without the AI step only items from the Rotterdam-specific sources can be shown, and they had nothing new. The port status still applies.</p>
         {% else %}
@@ -172,7 +181,7 @@
       {% endif %}
       {# Still in effect (#199): events from earlier briefs that haven't ended. Never numbered or new; no map. #}
       {% if brief.still_in_effect %}
-      <section class="still" aria-labelledby="still-title">
+      <section class="still" id="still" aria-labelledby="still-title">
         <h3 id="still-title">Still in effect</h3>
         <ul class="still-list">
           {% for entry in brief.still_in_effect %}

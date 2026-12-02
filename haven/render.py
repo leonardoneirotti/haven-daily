@@ -1020,6 +1020,10 @@ def day_preview(brief: dict) -> dict:
     if brief["sample"]:
         return {"title": f"{title} (sample data)", "description": SAMPLE_NOTE}
     items = brief["items"]  # ranked: most severe first
+    if not items and brief.get("still_in_effect"):  # #199: say what is still going on
+        still = brief["still_in_effect"]
+        more = f" (and {len(still) - 1} more)" if len(still) > 1 else ""
+        return {"title": title, "description": f"No new items on this day. Still in effect: {still[0]['title']}{more}"}
     if not items:
         return {"title": title, "description": QUIET_DAY}
     more = f" (and {len(items) - 1} more)" if len(items) > 1 else ""
