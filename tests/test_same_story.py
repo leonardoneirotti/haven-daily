@@ -43,7 +43,10 @@ def item(summary, place="A15", severity="medium", published="2026-12-01T07:00:00
 
 def test_on_1_december_nothing_more_merges_and_the_different_events_stayed():
     merged, count = stories.merge_same_stories(copy.deepcopy(DEC1))
-    assert count == 0 and len(merged) == len(DEC1)
+    # Since #199 a repeat is one story too: RTV Rijnmond's 112 roundup repeats the cocaine item. Nothing else.
+    assert count == 1 and len(merged) == len(DEC1) - 1
+    roundup = next(i for i in merged if i.get("also") and "cocaïne" in i["headline"])
+    assert len(roundup["also"]) == 1
     headlines = " ".join(i["headline"] for i in DEC1)
     assert "weer vrij" in headlines                  # the tunnel's reopening (no place)
     assert "Aan deze tunnels en wegen wordt deze week gewerkt" in headlines    # the A15 roadworks

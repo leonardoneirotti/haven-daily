@@ -200,7 +200,7 @@ def test_the_request_uses_sonnet_by_default_structured_output_and_no_sampling_pa
     assert call["output_config"]["format"]["type"] == "json_schema"
     schema = call["output_config"]["format"]["schema"]
     assert schema["additionalProperties"] is False
-    assert set(schema["required"]) == {"summary", "impact", "severity", "place", "tags", "strike"}
+    assert set(schema["required"]) == {"summary", "impact", "severity", "place", "tags", "strike", "ends_phrase"}
     assert schema["properties"]["severity"]["enum"] == ["high", "medium", "low"]
     strike_schema = schema["properties"]["strike"]["anyOf"][0]
     assert {"start_phrase", "end_phrase"} <= set(strike_schema["required"])  # words as written, not dates
@@ -256,7 +256,7 @@ def test_a_headline_only_item_sends_only_its_headline_and_gets_no_summary_or_imp
     assert secret not in json.dumps(call, default=str)
     assert "<headline>Invented: strike at Maasvlakte terminals</headline>" in user_text(call)
     assert "<article>" not in user_text(call)
-    assert set(call["output_config"]["format"]["schema"]["required"]) == {"severity", "place", "tags", "strike"}
+    assert set(call["output_config"]["format"]["schema"]["required"]) == {"severity", "place", "tags", "strike", "ends_phrase"}
     ai = result.items[0].ai
     assert ai["summary"] is None and ai["impact"] is None
     assert ai["severity"] == "high" and ai["map"]["label"] == "Maasvlakte"

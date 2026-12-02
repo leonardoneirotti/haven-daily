@@ -53,7 +53,23 @@ def _published(item: dict) -> datetime | None:
         return None
 
 
+def _segments(headline: str | None) -> set[str]:
+    """A headline's parts (split on " | ", as in a news roundup), each as lower-case words, 4 words or more."""
+    parts = re.split(r"\s+\|\s+", headline or "")
+    words = (" ".join(re.findall(r"\w+", part.casefold())) for part in parts)
+    return {part for part in words if len(part.split()) >= 4}
+
+
+def repeats(a: dict, b: dict) -> bool:
+    """The same story re-published under a new link (#199): the same headline part from the same source,
+    like RTV Rijnmond's 112 roundup repeating "13 kilo cocaïne onderschept in Rotterdamse haven"."""
+    return bool(a.get("source")) and a.get("source") == b.get("source") and bool(
+        _segments(a.get("headline")) & _segments(b.get("headline")))
+
+
 def same_story(a: dict, b: dict) -> bool:
+    if repeats(a, b):
+        return True
     place_a, place_b = (a.get("map") or {}).get("label"), (b.get("map") or {}).get("label")
     if not place_a or place_a != place_b:
         return False

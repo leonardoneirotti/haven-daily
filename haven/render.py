@@ -822,6 +822,13 @@ def prepare_briefs(briefs: list[dict], rhine_path: Path = CONFIG_DIR / "rhine.to
     shown_ranks = {
         brief["date"]: {item["url"]: rank for rank, item in enumerate(brief["items"], start=1)} for brief in briefs
     }
+    # Still in effect (#199): each event links its first day's card when that page shows it, else the day.
+    for brief in briefs:
+        for entry in brief.setdefault("still_in_effect", []):
+            rank = shown_ranks.get(entry["day"], {}).get(entry["url"])
+            entry["href"] = f"days/{entry['day']}.html" + (f"#item-{rank}" if rank else "")
+            entry["since_label"] = _day_month(date.fromisoformat(entry["since"]))
+            entry["until_label"] = _day_month(date.fromisoformat(entry["until"])) if entry.get("until") else None
     previous_status: dict[str, dict] = {}
     previous_date: str | None = None
     for number, brief in enumerate(briefs, start=1):
@@ -1013,6 +1020,10 @@ def day_preview(brief: dict) -> dict:
     if brief["sample"]:
         return {"title": f"{title} (sample data)", "description": SAMPLE_NOTE}
     items = brief["items"]  # ranked: most severe first
+    if not items and brief.get("still_in_effect"):  # #199: say what is still going on
+        still = brief["still_in_effect"]
+        more = f" (and {len(still) - 1} more)" if len(still) > 1 else ""
+        return {"title": title, "description": f"No new items on this day. Still in effect: {still[0]['title']}{more}"}
     if not items:
         return {"title": title, "description": QUIET_DAY}
     more = f" (and {len(items) - 1} more)" if len(items) > 1 else ""

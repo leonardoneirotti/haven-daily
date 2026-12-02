@@ -52,7 +52,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Callable
 
-from haven import ais, clock, storage, stories
+from haven import ais, clock, ongoing, storage, stories
 from haven.collect import ArticleResult, CollectResult, add_article_text, run_collect
 from haven.config import load_filter, load_sources
 from haven.env import load_env
@@ -278,6 +278,9 @@ def run(*, last_trigger: bool = False, data_dir: Path = storage.DATA_DIR, utc_no
     shown = [brief_item(items[n], sources) for n in shown_at]
     # One item per story (#193): two articles about the same event keep one item, both sources linked.
     shown, same_story_merged = stories.merge_same_stories(shown)
+    # Still in effect (#199): lasting events from the last 14 days' briefs; a repeat or a later article
+    # about one of them is not a new item.
+    shown, still, counts = ongoing.apply(today, shown, ongoing.previous_items(today, data_dir / "briefs"))
     brief = {
         "date": today.isoformat(),
         "sample": False,
@@ -285,12 +288,15 @@ def run(*, last_trigger: bool = False, data_dir: Path = storage.DATA_DIR, utc_no
         "corrections": [],
         "status": [weather.reading, *rhine.shown, strike.reading],
         "items": shown,
+        "still_in_effect": still,
         "build": {
             "sources_checked": collected.sources_checked,
             "items_collected": len(collected.items),
             "duplicates": collected.duplicates,
             "items_kept": len(shown_at),
             "same_story_merged": same_story_merged,
+            "repeats_dropped": counts["repeats"],
+            "still_in_effect_updates": counts["updates"],
             "summaries": summaries,
             "ai_unavailable": ai_down,
             "feeds_read_at": collected.feeds_read_at,
