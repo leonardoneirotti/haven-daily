@@ -249,3 +249,45 @@ def test_the_screenshot_tool_checks_the_section():
 
 def test_the_spec_records_it():
     assert "**Still in effect** *(#199" in SPEC
+
+
+# --- a day with no new items but events still in effect (owner, 2 Dec 2026) -------------------------------
+
+STILL = [{"title": "Botlektunnel closed", "source": "Invented source", "url": "https://example.com/first",
+          "day": "2026-11-30", "since": "2026-11-30", "until": None, "place": "A15", "latest": None}]
+
+
+def quiet_with_still(tmp_path):
+    earlier = make_brief("2026-11-30", items=[news("Maintenance closes the Botlektunnel (A15).", place="A15",
+                                                  url="https://example.com/first", headline="Botlektunnel closed")])
+    today = make_brief("2026-12-02", items=[])
+    today["still_in_effect"] = STILL
+    render_days(tmp_path, earlier, today)
+    site = tmp_path / "site"
+    return {name: BeautifulSoup((site / name).read_text(encoding="utf-8"), "html.parser")
+            for name in ("index.html", "days/2026-12-02.html", "archive.html")}
+
+
+def test_a_quiet_day_with_events_still_in_effect_says_no_new_items_and_links_the_section(tmp_path):
+    pages = quiet_with_still(tmp_path)
+    for name, when in (("index.html", "today"), ("days/2026-12-02.html", "on this day")):
+        page = pages[name]
+        assert "Nothing significant" not in page.get_text(" ")
+        panel = page.select_one(".panel-quiet")
+        assert panel.get_text(" ", strip=True) == f"No new items {when} · Still in effect below"
+        assert panel.select_one("a")["href"] == "#still"
+        quiet = page.select_one(".brief-col .quiet h3")
+        assert quiet.get_text(" ", strip=True) == f"No new items {when} · Still in effect below"
+        assert quiet.select_one("a")["href"] == "#still"
+        assert page.select_one("section.still")["id"] == "still"
+        assert page.select_one('meta[property="og:description"]')["content"].startswith("No new items on this day.")
+
+
+def test_the_archive_row_of_such_a_day_says_no_new_items(tmp_path):
+    row = quiet_with_still(tmp_path)["archive.html"].select_one('a[href="days/2026-12-02.html"] .day-top')
+    assert row.get_text(" ", strip=True) == "No new items · still in effect"
+
+
+def test_a_quiet_day_without_such_events_still_says_nothing_significant(tmp_path):
+    html = render_days(tmp_path, make_brief("2026-12-02", items=[]))["2026-12-02"]
+    assert "Nothing significant on this day." in BeautifulSoup(html, "html.parser").select_one(".panel-quiet").get_text()
