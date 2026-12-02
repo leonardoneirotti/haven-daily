@@ -200,7 +200,7 @@ def test_the_request_uses_sonnet_by_default_structured_output_and_no_sampling_pa
     assert call["output_config"]["format"]["type"] == "json_schema"
     schema = call["output_config"]["format"]["schema"]
     assert schema["additionalProperties"] is False
-    assert set(schema["required"]) == {"summary", "impact", "severity", "place", "tags", "strike"}
+    assert set(schema["required"]) == {"summary", "impact", "severity", "place", "tags", "strike", "ends_phrase"}
     assert schema["properties"]["severity"]["enum"] == ["high", "medium", "low"]
     strike_schema = schema["properties"]["strike"]["anyOf"][0]
     assert {"start_phrase", "end_phrase"} <= set(strike_schema["required"])  # words as written, not dates
