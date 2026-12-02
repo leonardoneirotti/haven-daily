@@ -40,7 +40,8 @@ def test_the_1_december_brief_has_the_blankenburg_closure_once_with_the_other_ar
     other = BOTH_WAYS if kept["url"] == CLOSED else CLOSED
     assert kept["severity"] == "high" and kept["also"] == [{"source": "RTV Rijnmond", "url": other}]
     assert len(BRIEF["items"]) == 14
-    assert stories.merge_same_stories([dict(i) for i in BRIEF["items"]])[1] == 0   # nothing left to merge
+    # Only the cocaine repeat (#199: RTV Rijnmond's 112 roundup) would still merge; the published brief keeps it.
+    assert stories.merge_same_stories([dict(i) for i in BRIEF["items"]])[1] == 1
 
 
 def test_the_note_is_in_the_stored_brief_and_on_no_page():

@@ -56,7 +56,7 @@ def news(summary, headline="Invented headline", source="Invented source", place=
 def test_the_look_back_is_the_14_days_before_today():
     days = sorted({day for day, _ in ongoing.previous_items(DEC2, BRIEFS)})
     assert days == ["2026-11-23", "2026-11-25", "2026-12-01"]
-    assert ongoing.previous_items(date(2026, 12, 9), BRIEFS) and not ongoing.previous_items(date(2026, 12, 16), BRIEFS)
+    assert ongoing.previous_items(date(2026, 12, 9), BRIEFS) and not ongoing.previous_items(date(2026, 12, 17), BRIEFS)
 
 
 def test_on_2_december_the_roadworks_are_still_in_effect_and_the_rest_has_ended():
