@@ -1,0 +1,17 @@
+# Temporary (#197, owner 2 Dec 2026): do schedules fire in this repository? On 2 Dec no scheduled run
+# had ever started here. Every 15 minutes this prints the time, nothing else: no checkout, no keys, no
+# token. Removed the same day, once the result is known.
+name: Schedule check (temporary)
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions: {}
+
+jobs:
+  time:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: date -u +"%Y-%m-%d %H:%M:%S UTC"
