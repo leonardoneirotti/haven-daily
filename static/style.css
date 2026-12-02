@@ -3491,6 +3491,7 @@ td.ais-text {
 .still {
   display: grid;
   gap: 0.6rem;
+  scroll-margin-top: calc(var(--topbar-h) + 1rem);
   margin-top: 1.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
