@@ -280,7 +280,12 @@ def test_a_quiet_day_with_events_still_in_effect_says_no_new_items_and_links_the
         assert quiet.get_text(" ", strip=True) == f"No new items {when} · Still in effect below"
         assert quiet.select_one("a")["href"] == "#still"
         assert page.select_one("section.still")["id"] == "still"
-        assert page.select_one('meta[property="og:description"]')["content"].startswith("No new items on this day.")
+
+
+def test_the_day_pages_link_preview_says_no_new_items(tmp_path):
+    # The front page keeps the site's own description; a day page describes its day.
+    page = quiet_with_still(tmp_path)["days/2026-12-02.html"]
+    assert page.select_one('meta[property="og:description"]')["content"] ==         "No new items on this day. Still in effect: Botlektunnel closed"
 
 
 def test_the_archive_row_of_such_a_day_says_no_new_items(tmp_path):
