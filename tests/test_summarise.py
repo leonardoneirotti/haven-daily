@@ -256,7 +256,7 @@ def test_a_headline_only_item_sends_only_its_headline_and_gets_no_summary_or_imp
     assert secret not in json.dumps(call, default=str)
     assert "<headline>Invented: strike at Maasvlakte terminals</headline>" in user_text(call)
     assert "<article>" not in user_text(call)
-    assert set(call["output_config"]["format"]["schema"]["required"]) == {"severity", "place", "tags", "strike"}
+    assert set(call["output_config"]["format"]["schema"]["required"]) == {"severity", "place", "tags", "strike", "ends_phrase"}
     ai = result.items[0].ai
     assert ai["summary"] is None and ai["impact"] is None
     assert ai["severity"] == "high" and ai["map"]["label"] == "Maasvlakte"
