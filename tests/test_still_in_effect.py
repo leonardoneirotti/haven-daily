@@ -72,8 +72,12 @@ def test_on_2_december_the_roadworks_are_still_in_effect_and_the_rest_has_ended(
 
 
 def test_on_2_december_the_112_roundup_is_a_repeat_not_new():
+    # The 09:29 run's one new item (the stored 2 Dec brief was rebuilt in #201 and no longer has it).
+    roundup = news("Cocaine was seized in the port; a fourth arrest followed a shooting.", source="RTV Rijnmond",
+                   headline="Vierde aanhouding na schiet- en steekincident | 13 kilo cocaïne onderschept in Rotterdamse haven",
+                   published="2026-12-01T06:16:52+01:00", url="https://example.com/roundup", severity="low")
     previous = ongoing.previous_items(DEC2, BRIEFS)
-    today, _, counts = ongoing.apply(DEC2, copy.deepcopy(stored("2026-12-02")["items"]), previous)
+    today, _, counts = ongoing.apply(DEC2, [roundup], previous)
     assert today == [] and counts == {"repeats": 1, "updates": 0}
 
 
@@ -204,7 +208,8 @@ def test_brief_item_carries_ends_on_only_when_there_is_one():
 
 
 def test_the_run_keeps_still_in_effect_and_drops_repeats():
-    assert "ongoing.apply(today, shown, ongoing.previous_items(today, data_dir / \"briefs\"))" in RUN
+    # Through carry.combine since #201, which calls ongoing.apply with the items from before the window.
+    assert 'carry.combine(today, read_at, shown, ongoing.previous_items(today, data_dir / "briefs"))' in RUN
     assert '"still_in_effect": still,' in RUN
     assert '"repeats_dropped": counts["repeats"],' in RUN and '"still_in_effect_updates": counts["updates"],' in RUN
 

@@ -107,7 +107,8 @@ def test_on_a_tie_the_more_complete_item_is_kept_in_the_first_ones_place():
 
 
 def test_the_run_merges_before_writing_the_brief():
-    assert "stories.merge_same_stories(shown)" in RUN
+    # Inside carry.combine since #201 (today's items and the last 24 hours together).
+    assert "carry.combine(today, read_at, shown," in RUN
     assert '"same_story_merged":' in RUN
 
 

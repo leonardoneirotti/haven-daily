@@ -17,6 +17,7 @@
         "standard_output_tokens": 227
       }
     },
+    "carried_over": 4,
     "duplicates": 94,
     "failures": [
       {
@@ -27,44 +28,104 @@
     "feeds_read_at": "2026-12-02T09:18:30+01:00",
     "items_collected": 14,
     "items_kept": 1,
-    "same_story_merged": 0,
+    "repeats_dropped": 1,
+    "same_story_merged": 1,
     "sources_checked": 8,
+    "still_in_effect_updates": 0,
     "summaries": {
       "batch": 0,
       "fallback": 1
     }
   },
   "built_at": "2026-12-02T09:29:44+01:00",
-  "corrections": [],
+  "corrections": [
+    {
+      "at": "2026-12-02T11:01:07+01:00",
+      "note": "Rebuilt (#201): the brief now shows every relevant item from the 24 hours before the morning run, also those the 1 Dec brief already showed, with their summaries and ratings as written then (no new AI). The one item found new this morning is left out as a repeat of a story the 1 Dec brief already had; the roadworks are listed under Still in effect."
+    }
+  ],
   "date": "2026-12-02",
   "items": [
     {
       "access": "full",
       "affects": [
-        "Customs"
+        "Sea access"
       ],
-      "headline": "Vierde aanhouding na schiet- en steekincident | 13 kilo cocaïne onderschept in Rotterdamse haven",
-      "headline_en": "Cocaine seized in Rotterdam port and fourth arrest after shooting and stabbing, in 112 news roundup",
-      "impact": null,
-      "impact_left_out": true,
+      "carried_from": "2026-12-01",
+      "headline": "Capacity Arrangement Pilots - De-activate",
+      "impact": "Pilot-related restrictions have been lifted, so vessel arrivals and departures could no longer be held up by the arrangement. Planners may not need to adjust schedules for it, though the Harbour Coordination Center can answer questions.",
+      "language": "en",
+      "map": null,
+      "permission": null,
+      "published": "2026-12-01T13:16:40+01:00",
+      "severity": "low",
+      "source": "PIN notices to shipping",
+      "strike": null,
+      "summary": "The Port of Rotterdam has ended its pilot service capacity arrangement for all areas. Pilotage for all vessels is operating normally again, according to the notice published on 1 December.",
+      "url": "https://pin.portofrotterdam.com/pin-16887",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Truck pickups"
+      ],
+      "carried_from": "2026-12-01",
+      "headline": "Na urenlange storing en verschrikkelijke ochtendspits is tunnel weer vrij",
+      "headline_en": "A24 Blankenburg tunnels reopen after hours-long software outage",
+      "impact": "The closure is over, so it should no longer affect today's plans. Trucks that were held up in the morning could still be running late on pickups and deliveries around the port.",
       "language": "nl",
       "map": null,
       "permission": {
         "granted": "2026-11-19",
         "impact": true,
-        "impact_left_out": true,
         "max_sentences": 2
       },
-      "published": "2026-12-01T06:16:52+01:00",
+      "published": "2026-12-01T09:58:44+01:00",
       "severity": "low",
       "source": "RTV Rijnmond",
       "strike": null,
-      "summary": "A roundup of Monday 1 December's notable 112 news in the Rijnmond region. The headline says a fourth arrest was made after a shooting and stabbing incident, and that 13 kilos of cocaine were intercepted in the port of Rotterdam.",
-      "url": "https://www.rijnmond.nl/nieuws/2290762/vierde-aanhouding-na-schiet-en-steekincident-13-kilo-cocaine-onderschept-in-rotterdamse-haven",
+      "summary": "The Blankenburgverbinding (A24) tunnels reopened around 10:00 on Tuesday morning. A software fault had kept them closed for hours, causing a severe morning rush hour.",
+      "url": "https://www.rijnmond.nl/nieuws/2290836/na-urenlange-storing-en-verschrikkelijke-ochtendspits-is-tunnel-weer-vrij",
       "written_by": {
-        "api": "standard",
-        "model": "claude-sonnet-5-5",
-        "why": "rephrase retry: impact states consequences as certain (no \"could\", \"may\" or \"might\")"
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Truck pickups",
+        "Heinenoordtunnel"
+      ],
+      "carried_from": "2026-12-01",
+      "headline": "Lange file voor Heinenoordtunnel door ongeluk, met twee rijstroken dicht",
+      "headline_en": "Crash before Heinenoordtunnel on A29 caused long delays; road now clear",
+      "impact": "Truck pickups and deliveries using this route on Tuesday morning may have run late. As the road is clear again, further delays from this incident appear unlikely to continue, though no further details are given.",
+      "language": "nl",
+      "map": {
+        "label": "Heinenoordtunnel",
+        "lat": 51.8324,
+        "lon": 4.5127,
+        "side": "right"
+      },
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "published": "2026-12-01T09:35:49+01:00",
+      "severity": "low",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "A collision between two cars just before the Heinenoordtunnel on the A29 closed two lanes on Tuesday morning and caused a long tailback, with delays of over an hour and a half. The road has since cleared.",
+      "url": "https://www.rijnmond.nl/nieuws/2290824/lange-file-voor-heinenoordtunnel-door-ongeluk-met-twee-rijstroken-dicht",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
       }
     }
   ],
@@ -2104,6 +2165,18 @@
       "source_name": "Haven Daily's news sources",
       "source_url": null,
       "value": "No active strike"
+    }
+  ],
+  "still_in_effect": [
+    {
+      "day": "2026-12-01",
+      "latest": null,
+      "place": "A15",
+      "since": "2026-11-30",
+      "source": "RTV Rijnmond",
+      "title": "Roadworks this week on A15, A20, A16 Drechttunnel and A24 Blankenburg tunnel",
+      "until": null,
+      "url": "https://www.rijnmond.nl/nieuws/2289698/let-op-aan-deze-tunnels-en-wegen-wordt-deze-week-gewerkt"
     }
   ]
 }
