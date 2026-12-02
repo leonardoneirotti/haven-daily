@@ -39,5 +39,5 @@ jobs:
             exit 0
           fi
           gh workflow run daily.yml --ref main -f last_trigger=true
-          echo "::error::No brief for $DAY on main at 07:30 UTC and no Daily brief run under way: started one. Check havendaily.nl."
+          echo "::error::No brief for $DAY on main at 07:30 UTC and no Daily brief run under way: started one. Check the live site."
           exit 1
