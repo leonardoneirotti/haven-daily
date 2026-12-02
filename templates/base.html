@@ -51,7 +51,7 @@
     {# The logo (#117): flags H over D, their letters beside them (owner's pick, PR #120: the hover label
        alone didn't explain them and doesn't work on phones), the name in Manrope; on hover and focus
        what the flags say. #}
-    <a class="brand" href="{{ root }}index.html" aria-label="{{ site.name }}, today's brief" aria-describedby="brand-hint">
+    <a class="brand" href="{{ root }}index.html{% if today_version %}?v={{ today_version }}{% endif %}" aria-label="{{ site.name }}, today's brief" aria-describedby="brand-hint">
       {{ m.hoist() }}
       <span class="hoist-letters" aria-hidden="true"><span>H</span><span>D</span></span>
       <span class="brand-name">{{ site.name }}</span>
@@ -61,7 +61,7 @@
     <div class="topbar-tools">
       <nav class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="{{ root }}index.html"{% if active == "today" %} aria-current="page"{% endif %}>Today</a></li>
+          <li><a href="{{ root }}index.html{% if today_version %}?v={{ today_version }}{% endif %}"{% if active == "today" %} aria-current="page"{% endif %}>Today</a></li>
           <li><a href="{{ root }}archive.html"{% if active == "archive" %} aria-current="page"{% endif %}>Archive</a></li>
           <li><a href="{{ root }}about.html"{% if active == "method" %} aria-current="page"{% endif %}>How it works</a></li>
         </ul>

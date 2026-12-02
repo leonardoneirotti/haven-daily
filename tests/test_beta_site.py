@@ -197,4 +197,5 @@ def test_the_site_lives_at_the_root_of_havendaily_nl(tmp_path):
     assert BASE == "https://havendaily.nl/"
     render.render_site(SAMPLES, tmp_path / "site")
     not_found = read(tmp_path / "site" / "404.html")
-    assert 'href="/index.html"' in not_found and "/haven-daily/" not in not_found
+    # With the latest brief's version since #203.
+    assert 'href="/index.html?v=' in not_found and "/haven-daily/" not in not_found
