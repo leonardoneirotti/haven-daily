@@ -270,7 +270,7 @@ def quiet_with_still(tmp_path):
 
 def test_a_quiet_day_with_events_still_in_effect_says_no_new_items_and_links_the_section(tmp_path):
     pages = quiet_with_still(tmp_path)
-    for name, when in (("index.html", "today"), ("days/2026-12-02.html", "on this day")):
+    for name, when in (("index.html", "today"), ("days/2026-12-02.html", "today")):   # the latest day: "today"
         page = pages[name]
         assert "Nothing significant" not in page.get_text(" ")
         panel = page.select_one(".panel-quiet")
@@ -290,4 +290,4 @@ def test_the_archive_row_of_such_a_day_says_no_new_items(tmp_path):
 
 def test_a_quiet_day_without_such_events_still_says_nothing_significant(tmp_path):
     html = render_days(tmp_path, make_brief("2026-12-02", items=[]))["2026-12-02"]
-    assert "Nothing significant on this day." in BeautifulSoup(html, "html.parser").select_one(".panel-quiet").get_text()
+    assert "Nothing significant today." in BeautifulSoup(html, "html.parser").select_one(".panel-quiet").get_text()
