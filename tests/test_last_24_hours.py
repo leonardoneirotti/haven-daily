@@ -86,7 +86,11 @@ def test_outside_the_window_a_repeat_is_still_not_new():
 
 
 def test_on_2_december_the_rebuild_from_the_stored_items():
-    original = next(i for i in stored("2026-12-02")["items"] if not i.get("carried_from"))
+    # The one item the 09:29 run found new (it is not in the rebuilt brief: a repeat).
+    original = item("2026-12-01T06:16:52+01:00", source="RTV Rijnmond", severity="low",
+                    url="https://www.rijnmond.nl/nieuws/2290762/vierde-aanhouding-na-schiet-en-steekincident-13-kilo-cocaine-onderschept-in-rotterdamse-haven",
+                    headline="Vierde aanhouding na schiet- en steekincident | 13 kilo cocaïne onderschept in Rotterdamse haven",
+                    summary="Cocaine was seized in the port, and a fourth arrest followed a shooting and stabbing.")
     items, still, counts = carry.combine(DEC2, READ_AT, [copy.deepcopy(original)],
                                          ongoing.previous_items(DEC2, BRIEFS))
     titles = sorted(i.get("headline_en") or i["headline"] for i in items)
