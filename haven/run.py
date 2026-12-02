@@ -52,7 +52,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Callable
 
-from haven import ais, clock, ongoing, storage, stories
+from haven import ais, carry, clock, ongoing, storage
 from haven.collect import ArticleResult, CollectResult, add_article_text, run_collect
 from haven.config import load_filter, load_sources
 from haven.env import load_env
@@ -276,11 +276,10 @@ def run(*, last_trigger: bool = False, data_dir: Path = storage.DATA_DIR, utc_no
 
     # 8. The brief, and the three files.
     shown = [brief_item(items[n], sources) for n in shown_at]
-    # One item per story (#193): two articles about the same event keep one item, both sources linked.
-    shown, same_story_merged = stories.merge_same_stories(shown)
-    # Still in effect (#199): lasting events from the last 14 days' briefs; a repeat or a later article
-    # about one of them is not a new item.
-    shown, still, counts = ongoing.apply(today, shown, ongoing.previous_items(today, data_dir / "briefs"))
+    # The last 24 hours (#201): today's items with every item an earlier brief showed from the 24 hours
+    # before the read time (stored summaries and ratings, no new AI); one item per story (#193, #199);
+    # before the window, repeats are not new and lasting events are Still in effect (#199).
+    shown, still, counts = carry.combine(today, read_at, shown, ongoing.previous_items(today, data_dir / "briefs"))
     brief = {
         "date": today.isoformat(),
         "sample": False,
@@ -294,7 +293,8 @@ def run(*, last_trigger: bool = False, data_dir: Path = storage.DATA_DIR, utc_no
             "items_collected": len(collected.items),
             "duplicates": collected.duplicates,
             "items_kept": len(shown_at),
-            "same_story_merged": same_story_merged,
+            "same_story_merged": counts["same_story_merged"],
+            "carried_over": counts["carried_over"],
             "repeats_dropped": counts["repeats"],
             "still_in_effect_updates": counts["updates"],
             "summaries": summaries,
