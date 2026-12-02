@@ -204,7 +204,8 @@ def test_brief_item_carries_ends_on_only_when_there_is_one():
 
 
 def test_the_run_keeps_still_in_effect_and_drops_repeats():
-    assert "ongoing.apply(today, shown, ongoing.previous_items(today, data_dir / \"briefs\"))" in RUN
+    # Through carry.combine since #201, which calls ongoing.apply with the items from before the window.
+    assert 'carry.combine(today, read_at, shown, ongoing.previous_items(today, data_dir / "briefs"))' in RUN
     assert '"still_in_effect": still,' in RUN
     assert '"repeats_dropped": counts["repeats"],' in RUN and '"still_in_effect_updates": counts["updates"],' in RUN
 
