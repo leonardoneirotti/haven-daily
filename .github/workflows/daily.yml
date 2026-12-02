@@ -19,6 +19,8 @@ name: Daily brief
 on:
   schedule:
     # Must be exactly haven.guard.SCHEDULE_CRONS, in this order (tests/test_workflows.py).
+    # 2 Dec 2026 (#197): no scheduled run had ever started in this repository, so the schedule was
+    # re-registered with this change to the file. The morning check (morning-check.yml) is the safety net.
     - cron: "45 4 * * *"
     - cron: "45 5 * * *"
     - cron: "45 6 * * *"

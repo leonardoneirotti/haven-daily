@@ -1,0 +1,43 @@
+# The morning check (#197, owner 2 Dec 2026): a safety net for the morning brief.
+# On 2 Dec no scheduled "Daily brief" run started at all, and nobody was told: a run that never starts
+# sends no email. At 07:30 UTC (08:30 Amsterdam in winter, 09:30 in summer), after the last of the
+# three triggers, this looks on main for today's brief (Amsterdam date). If there is none and no
+# "Daily brief" run is queued or running, it starts one (last_trigger: a reduced brief if the AI is
+# down) and ends red, so GitHub emails the owner. A brief that is there, or a run under way, ends green.
+name: Morning check
+
+on:
+  schedule:
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Start "Daily brief" (actions) and look for today's file (contents); nothing else.
+    permissions:
+      actions: write
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Today's brief, or start one
+        run: |
+          DAY=$(TZ=Europe/Amsterdam date +%F)
+          if gh api "repos/$GH_REPO/contents/data/briefs/$DAY.json?ref=main" --silent 2>/dev/null; then
+            echo "The brief for $DAY is on main."
+            exit 0
+          fi
+          QUEUED=$(gh run list --workflow daily.yml --status queued --json databaseId -q length)
+          RUNNING=$(gh run list --workflow daily.yml --status in_progress --json databaseId -q length)
+          if [ "$QUEUED" -gt 0 ] || [ "$RUNNING" -gt 0 ]; then
+            echo "No brief for $DAY yet, but a Daily brief run is under way: leaving it alone."
+            exit 0
+          fi
+          gh workflow run daily.yml --ref main -f last_trigger=true
+          echo "::error::No brief for $DAY on main at 07:30 UTC and no Daily brief run under way: started one. Check the live site."
+          exit 1
