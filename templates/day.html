@@ -23,7 +23,7 @@
       <header class="panel-head">
         <p class="kicker">
           <span>Morning brief · No. {{ "%03d" % brief.edition }}</span>
-          {% if not is_latest %}<a href="{{ root }}index.html?v={{ today_version }}">Archived. Go to today</a>{% endif %}
+          {% if not is_latest %}<a href="{{ root }}index.html{% if today_version %}?v={{ today_version }}{% endif %}">Archived. Go to today</a>{% endif %}
         </p>
         <h1 id="brief-title"><span>{{ brief.day.strftime("%A") }}</span> {{ brief.day | date_only }}</h1>
         <p class="publication">{{ brief.publication }}{% if brief.correction_link %} <a href="{{ brief.correction_link[0] }}">{{ brief.correction_link[1] }}</a>{% endif %}</p>

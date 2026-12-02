@@ -1065,6 +1065,7 @@ def make_environment() -> Environment:
     env.filters.update(long_date=long_date, date_only=date_only, short_date=short_date, clock=clock)
     site = load_site()
     env.globals.update(
+        today_version=None,  # set by render_site to the latest brief's version (#203)
         # The owner's texts (SITE) and the addresses from config/site.toml, as one `site`.
         site={**SITE, "base_url": site.base_url, "linkedin_url": site.linkedin_url, "repo_url": site.repo_url},
         social_image=social_image(site),
