@@ -348,7 +348,7 @@ def test_the_404_page_shows_flag_d_a_friendly_line_and_a_way_back(site):
     text = text_of(main)
     assert "Keep clear of me; I am maneuvering with difficulty." in text
     back = [a for a in main.select("a") if "Today" in text_of(a)]
-    assert back and back[0]["href"] == f"{BASE_PATH}index.html"
+    assert back and back[0]["href"].startswith(f"{BASE_PATH}index.html?v=")   # the latest brief's version (#203)
 
 
 def test_the_404_page_works_at_any_address(site):
