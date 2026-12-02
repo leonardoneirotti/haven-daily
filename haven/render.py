@@ -822,6 +822,13 @@ def prepare_briefs(briefs: list[dict], rhine_path: Path = CONFIG_DIR / "rhine.to
     shown_ranks = {
         brief["date"]: {item["url"]: rank for rank, item in enumerate(brief["items"], start=1)} for brief in briefs
     }
+    # Still in effect (#199): each event links its first day's card when that page shows it, else the day.
+    for brief in briefs:
+        for entry in brief.setdefault("still_in_effect", []):
+            rank = shown_ranks.get(entry["day"], {}).get(entry["url"])
+            entry["href"] = f"days/{entry['day']}.html" + (f"#item-{rank}" if rank else "")
+            entry["since_label"] = _day_month(date.fromisoformat(entry["since"]))
+            entry["until_label"] = _day_month(date.fromisoformat(entry["until"])) if entry.get("until") else None
     previous_status: dict[str, dict] = {}
     previous_date: str | None = None
     for number, brief in enumerate(briefs, start=1):

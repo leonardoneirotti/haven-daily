@@ -212,6 +212,10 @@ tags: up to 5 of these for what the item affects, most important first. Each tag
 its meaning says. Only these, or the label of a place from the list above:
 {tags}
 
+ends_phrase: when the item says when a closure, restriction, works, disruption or other measure \
+ends, copy those words from the item word for word (for example "until 5 December" or "tot en met \
+vrijdag"); otherwise null. Only an end the item states: never guess or work one out.
+
 strike: null unless the item is about a strike or other labour action (a work stoppage, walkout \
 or go-slow, also when announced, called off or settled). Otherwise:
 - state: "announced" (planned or called), "ongoing" (happening now) or "cancelled" (called off, \
@@ -275,6 +279,8 @@ def output_format(headline_only: bool, impact: bool = True, english_headline: bo
     properties["place"] = {"type": "string"}
     properties["tags"] = {"type": "array", "items": {"type": "string"}}
     properties["strike"] = {"anyOf": [_STRIKE_SCHEMA, {"type": "null"}]}
+    # When the item says a closure, restriction or works end: the item's own words (#199), read by the code.
+    properties["ends_phrase"] = _NULLABLE_TEXT
     return {"type": "json_schema", "schema": {"type": "object", "properties": properties,
                                                "required": list(properties), "additionalProperties": False}}
 
@@ -732,7 +738,8 @@ def _checked(data: dict, item: Item, known_ids: set[str], today: date, places, t
     impact_left_out = False
     headline_only = _headline_only(item)
     required = output_format(headline_only, _impact_allowed(permission))["schema"]["required"]
-    if any(key not in data for key in required):
+    # An answer without ends_phrase (written before #199) still reads: no end date.
+    if any(key not in data for key in required if key != "ends_phrase"):
         raise _ItemFailed("unreadable answer")
 
     if data["severity"] not in SEVERITIES:
@@ -768,6 +775,12 @@ def _checked(data: dict, item: Item, known_ids: set[str], today: date, places, t
         raise _ItemFailed("unreadable tags")
     source_text = item.headline if headline_only else f"{item.headline}\n{item.article_text}"
     strike = _strike(data["strike"], source_text, known_ids, today, published_day(item.published), notes)
+    # The end of a closure, restriction or works, only when the item states it (#199): the item's own
+    # words, found in it and read as a date by the code, as for strike dates; a bad one is left out.
+    ends = _phrase_date(data.get("ends_phrase"), "end", source_text, published_day(item.published), today, notes,
+                        what="item")
+    published = published_day(item.published)
+    ends_on = ends[1] if ends and (published is None or ends[1] >= published) else None
 
     # A road is a fallback: a more specific place the item names wins (#138, owner's review of #139).
     text = f"{item.headline}\n{summary or ''}"
@@ -784,6 +797,8 @@ def _checked(data: dict, item: Item, known_ids: set[str], today: date, places, t
             picked = Pick(map=fallback.map, affects=fallback.affects, unlisted=picked.unlisted)
     ai = {"severity": data["severity"], "summary": summary, "impact": impact, **picked.record(),
           "strike": strike, "written_by": None}
+    if ends_on is not None:  # only then (#199): Still in effect keeps the event until this day
+        ai["ends_on"] = ends_on.isoformat()
     if from_text is not None:  # recorded on the item and printed in the run log (run.log_lines)
         ai["place_named"] = from_text
     if impact_left_out:  # only then: the page shows no impact block, not "Not enough information"
@@ -933,14 +948,14 @@ def _strike(value, source_text: str, known_ids: set[str], today: date, published
 
 
 def _phrase_date(phrase, key: str, source_text: str, published: date | None, today: date,
-                 notes: list[str]) -> tuple[date, date] | None:
+                 notes: list[str], what: str = "strike") -> tuple[date, date] | None:
     if phrase is None or (isinstance(phrase, str) and not phrase.strip()):
         return None
     if not isinstance(phrase, str) or len(phrase) > PHRASE_MAX:
-        notes.append(f"strike {key} date is not a short phrase (left out)")
+        notes.append(f"{what} {key} date is not a short phrase (left out)")
         return None
     if not phrase_in(phrase, source_text):
-        notes.append(f"strike {key} date not stated in the source (left out)")
+        notes.append(f"{what} {key} date not stated in the source (left out)")
         return None
     return resolve_phrase(phrase, published, today)  # None = vague: no date, no failure
 
@@ -1118,4 +1133,6 @@ def brief_item(item: Item, sources: tuple[Source, ...]) -> dict:
         **({"headline_en": ai["headline_en"]} if ai.get("headline_en") else {}),
         # Only when the pin came from the item's own text, not from the AI's answer (#164).
         **({"place_named": ai["place_named"]} if ai.get("place_named") else {}),
+        # Only when the item states when it ends (#199): Still in effect keeps the event until then.
+        **({"ends_on": ai["ends_on"]} if ai.get("ends_on") else {}),
     }

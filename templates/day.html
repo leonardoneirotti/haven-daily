@@ -170,6 +170,21 @@
         {% endif %}
       </div>
       {% endif %}
+      {# Still in effect (#199): events from earlier briefs that haven't ended. Never numbered or new; no map. #}
+      {% if brief.still_in_effect %}
+      <section class="still" aria-labelledby="still-title">
+        <h3 id="still-title">Still in effect</h3>
+        <ul class="still-list">
+          {% for entry in brief.still_in_effect %}
+          <li>
+            <a href="{{ root }}{{ entry.href }}">{{ entry.title }}</a>
+            <span class="still-meta">{% if entry.place %}{{ entry.place }} · {% endif %}since {{ entry.since_label }} · {% if entry.until %}until {{ entry.until_label }}{% else %}no end date given{% endif %}</span>
+            {% if entry.latest %}<a class="still-latest" href="{{ entry.latest.url }}">Latest report ({{ entry.latest.source }}) ↗</a>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
     </section>
 
     <section class="status" aria-labelledby="status-title">

@@ -3486,3 +3486,44 @@ td.ais-text {
   }
 }
 
+/* ---------- Still in effect (#199): events from earlier briefs that haven't ended ----------
+   A compact list below the numbered news, laptop and phone: never numbered, no map marker. */
+.still {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.still h3 {
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.still-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.still-list li {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.still-list li > a:first-child {
+  font-weight: 700;
+}
+
+.still-meta,
+.still-latest {
+  font-size: 0.875rem;
+}
+
+.still-meta {
+  color: var(--ink-2);
+}
+
