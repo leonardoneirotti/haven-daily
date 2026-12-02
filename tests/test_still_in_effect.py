@@ -296,3 +296,8 @@ def test_the_archive_row_of_such_a_day_says_no_new_items(tmp_path):
 def test_a_quiet_day_without_such_events_still_says_nothing_significant(tmp_path):
     html = render_days(tmp_path, make_brief("2026-12-02", items=[]))["2026-12-02"]
     assert "Nothing significant today." in BeautifulSoup(html, "html.parser").select_one(".panel-quiet").get_text()
+
+
+def test_the_section_lands_clear_of_the_header_bar():
+    css = (ROOT / "static" / "style.css").read_text(encoding="utf-8")
+    assert re.search(r"\.still \{[^}]*scroll-margin-top: calc\(var\(--topbar-h\) \+ 1rem\);", css)
