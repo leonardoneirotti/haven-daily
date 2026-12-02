@@ -22,7 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def today_links(soup):
-    return [a for a in soup.find_all("a", href=True) if re.match(r"(\.\./)?index\.html", a["href"])]
+    # Relative on most pages; from the site root on the 404 page ("/index.html").
+    return [a for a in soup.find_all("a", href=True) if re.match(r"(\.\./|/)?index\.html", a["href"])]
 
 
 def test_every_link_to_today_carries_the_latest_briefs_version(tmp_path):
