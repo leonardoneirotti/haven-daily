@@ -132,3 +132,16 @@ def test_the_run_combines_today_with_the_last_24_hours():
 
 def test_the_spec_records_it():
     assert "**The last 24 hours** *(#201" in SPEC
+
+
+def test_the_rebuild_note_is_kept_in_the_data_only(tmp_path):
+    # Owner, 2 Dec 2026: adding items from the last 24 hours is not a factual correction.
+    import tomllib
+    from bs4 import BeautifulSoup
+    from haven import render
+    note = next(c for c in stored("2026-12-02")["corrections"] if "#201" in c["note"])
+    hidden = tomllib.loads((ROOT / "config" / "corrections.toml").read_text(encoding="utf-8"))["hidden"]
+    assert {"date": "2026-12-02", "at": note["at"]} in hidden
+    render.render_site(BRIEFS, tmp_path / "site")
+    page = BeautifulSoup((tmp_path / "site" / "days" / "2026-12-02.html").read_text(encoding="utf-8"), "html.parser")
+    assert "Corrected" not in page.select_one(".publication").get_text(" ", strip=True)
