@@ -1,0 +1,48 @@
+# Ships added later to today's brief (3 Dec 2026 hotfix): when the morning ship read failed, read
+# one ship snapshot now and put it into today's existing brief with a correction note
+# (haven/ships_now.py). By hand only, from main. No AI, no new brief, the guard is not involved.
+#
+# Read-only, like the daily build job (#125): it never pushes. The updated brief is uploaded as an
+# artifact; the owner puts it on main through a pull request (hard rule 11: the owner sees the
+# change and the note first), and the push to main deploys the site (pages.yml).
+name: Ships now
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ships:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # One read of about 10 minutes (the morning job's LISTEN_SECONDS), plus setup.
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      # Standard library only (haven.ais, haven.storage), so nothing is installed.
+      # Prints counts only; exit 1 or 2 = nothing written, and the job ends red.
+      - name: Read ships and add them to today's brief
+        env:
+          AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
+        run: python -m haven.ships_now
+
+      - name: Today's date (Amsterdam)
+        id: day
+        run: echo "day=$(TZ=Europe/Amsterdam date +%F)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the updated brief
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: brief-with-ships
+          path: data/briefs/${{ steps.day.outputs.day }}.json
+          if-no-files-found: error
+          retention-days: 1
