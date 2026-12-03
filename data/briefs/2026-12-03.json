@@ -1,0 +1,158 @@
+{
+  "build": {
+    "ai_unavailable": false,
+    "ai_usage": {
+      "relevance_check": {
+        "calls": 31,
+        "input_tokens": 47314,
+        "output_tokens": 1713
+      },
+      "summariser": {
+        "batch_input_tokens": 9194,
+        "batch_output_tokens": 309,
+        "calls": 0,
+        "input_tokens": 9194,
+        "output_tokens": 309,
+        "standard_input_tokens": 0,
+        "standard_output_tokens": 0
+      }
+    },
+    "carried_over": 0,
+    "duplicates": 76,
+    "failures": [
+      {
+        "error": "The read operation timed out",
+        "source": "Ship positions (aisstream.io)"
+      }
+    ],
+    "feeds_read_at": "2026-12-03T06:25:38+01:00",
+    "items_collected": 32,
+    "items_kept": 2,
+    "repeats_dropped": 0,
+    "same_story_merged": 0,
+    "sources_checked": 8,
+    "still_in_effect_updates": 0,
+    "summaries": {
+      "batch": 2,
+      "fallback": 0
+    }
+  },
+  "built_at": "2026-12-03T06:28:19+01:00",
+  "corrections": [],
+  "date": "2026-12-03",
+  "items": [
+    {
+      "access": "headline-only",
+      "affects": [
+        "Containers",
+        "Sea access"
+      ],
+      "headline": "Premier Alliance to route two more Asia-Europe services through Suez",
+      "impact": null,
+      "language": "en",
+      "map": null,
+      "permission": null,
+      "published": "2026-12-02T14:15:56+01:00",
+      "severity": "medium",
+      "source": "The Loadstar",
+      "strike": null,
+      "summary": null,
+      "url": "https://theloadstar.com/premier-alliance-to-route-two-more-asia-europe-services-through-suez/",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Truck pickups",
+        "Kethelplein"
+      ],
+      "headline": "Ravage na ongeluk in 'beruchte bocht' van A20 naar A4",
+      "headline_en": "Multi-car crash at Kethelplein in Schiedam, on the A20 curve to the A4 toward the Beneluxtunnel",
+      "impact": "The crash happened on the evening of 2 December, and the item gives no details on closures or lasting delays. Truck pickups near Kethelplein and the Beneluxtunnel route could be affected, but there is not enough information to judge this.",
+      "language": "nl",
+      "map": {
+        "label": "Kethelplein",
+        "lat": 51.9257,
+        "lon": 4.3655,
+        "side": "right"
+      },
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "published": "2026-12-02T21:53:55+01:00",
+      "severity": "low",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "A crash involving several cars happened Wednesday evening at Kethelplein in Schiedam, in the curve from the A20 to the A4 heading toward the Beneluxtunnel. Nothing is known about injuries, but the damage is heavy.",
+      "url": "https://www.rijnmond.nl/nieuws/2291709/ravage-na-ongeluk-in-beruchte-bocht-van-a20-naar-a4",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  ],
+  "sample": false,
+  "ships": null,
+  "status": [
+    {
+      "hazards": [],
+      "icon": "wind",
+      "issued_at": null,
+      "key": "weather",
+      "knmi_level": "green",
+      "label": "Weather warnings",
+      "level": "green",
+      "note": "Warnings at 06:27 · not live",
+      "observed_at": "2026-12-03T06:27:03+01:00",
+      "place": "Port of Rotterdam area",
+      "source_name": "KNMI via MeteoAlarm",
+      "source_url": "https://www.meteoalarm.org",
+      "value": "No warnings",
+      "warnings": []
+    },
+    {
+      "gauge_max": 700,
+      "icon": "waves",
+      "key": "rhine",
+      "label": "Rhine water level",
+      "level": "amber",
+      "note": null,
+      "observed_at": "2026-12-03T06:15:00+01:00",
+      "place": "Kaub gauge",
+      "source_name": "WSV via PEGELONLINE",
+      "source_url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+      "unit": "cm",
+      "value": 111
+    },
+    {
+      "icon": "megaphone",
+      "items": [],
+      "key": "strike",
+      "label": "Strike flag",
+      "level": "green",
+      "note": null,
+      "observed_at": "2026-12-03T06:25:38+01:00",
+      "place": "From the news of the last 14 days",
+      "source_name": "Haven Daily's news sources",
+      "source_url": null,
+      "value": "No active strike"
+    }
+  ],
+  "still_in_effect": [
+    {
+      "day": "2026-12-01",
+      "latest": null,
+      "place": "A15",
+      "since": "2026-11-30",
+      "source": "RTV Rijnmond",
+      "title": "Roadworks this week on A15, A20, A16 Drechttunnel and A24 Blankenburg tunnel",
+      "until": null,
+      "url": "https://www.rijnmond.nl/nieuws/2289698/let-op-aan-deze-tunnels-en-wegen-wordt-deze-week-gewerkt"
+    }
+  ]
+}
