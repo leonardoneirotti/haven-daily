@@ -1247,6 +1247,39 @@ html.js .topbar {
     top: 1rem;
     left: calc(var(--panel-width) + 2rem);
   }
+
+}
+
+/* Ships from an earlier day (3 Dec 2026: the 2 Dec snapshot): the chart says so itself. On a phone
+   in its bottom-left corner: above the attribution line, and narrow enough to leave the column of
+   zoom buttons and the scale bar (bottom right) free; on a wide screen just under the ship filter,
+   because the legend sits along the bottom there. The same line on the chip, the status list, the
+   Ships dial and the ship list is set a little heavier. */
+.chart-note.chart-note-older {
+  top: auto;
+  bottom: 30px;
+  max-width: min(22rem, calc(100% - 140px));
+}
+
+@media (min-width: 64rem) {
+  .chart-note.chart-note-older {
+    top: calc(1rem + var(--btn-h) + 0.5rem);
+    bottom: auto;
+    max-width: min(22rem, calc(100% - var(--panel-width) - 4rem));
+  }
+}
+
+.chip-note {
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.mini-older,
+.dial-older,
+.ship-list summary .ship-list-older {
+  font-weight: 600;
 }
 
 .chart-legend {

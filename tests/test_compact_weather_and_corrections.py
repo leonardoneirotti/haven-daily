@@ -145,9 +145,10 @@ def test_23_nov_points_to_the_corrected_item_instead_of_a_list(real_site):
     assert '<a href="#item-4">See correction</a>' in publication
 
 
-@pytest.mark.parametrize("name", ["days/2026-11-25.html", "index.html"])
-def test_25_nov_and_today_show_no_correction(real_site, name):
-    html = page(real_site, name)
+# Written on 28 Nov, when today (index.html) was the 25 Nov brief; index.html now follows the latest
+# brief, which may have its own correction (3 Dec 2026), so only the fixed 25 Nov page is checked.
+def test_25_nov_shows_no_correction(real_site):
+    html = page(real_site, "days/2026-11-25.html")
     assert "Corrected" not in text_of(html) and "See correction" not in html
 
 

@@ -713,6 +713,7 @@ def prepare_ships(brief: dict, ship_view: str | None = None) -> None:
     if not ships:
         brief["ships"] = None
         return
+    older_snapshot(brief, ships)
     items = brief["items"]
     for ship in ships["vessels"]:
         ship.setdefault("news_item", None)  # rank of the item about this ship's terminal
@@ -743,6 +744,23 @@ def prepare_ships(brief: dict, ship_view: str | None = None) -> None:
                  if _moment(ship["eta"]) else ship["eta"],
                  place_label=places[ship["place"]].label if ship.get("place") else None)
             for ship in sorted(expected, key=lambda ship: ship["eta"])]
+
+
+def older_snapshot(brief: dict, ships: dict) -> None:
+    """A snapshot from an earlier day than the brief (3 Dec 2026: the 2 Dec ships, copied by hand after
+    the day's read failed) is labelled wherever its ships are shown, so it never looks like the day's:
+    `older_line` "Ship positions from Wed 2 Dec, 09:19 · today's ship read failed (aisstream.io)" and
+    `from_day` "Wed 2 Dec" (the archive). Both None for a snapshot from the brief's own day."""
+    start = amsterdam_time(ships["snapshot_start"])
+    if start.date().isoformat() == str(brief["date"]):
+        ships["older_line"] = ships["from_day"] = None
+        return
+    ships["from_day"] = short_date(start.date())
+    ships["older_line"] = f"Ship positions from {ships['from_day']}, {start:%H:%M}"
+    failures = (brief.get("build") or {}).get("failures") or []
+    if any(fix.get("source") == SHIPS_FAILURE_SOURCE for fix in failures):
+        source = re.search(r"\((.+)\)", SHIPS_FAILURE_SOURCE)
+        ships["older_line"] += f" · today's ship read failed ({source.group(1) if source else 'no data'})"
 
 
 def ship_places(vessels: list[dict], places: dict, items: list[dict]) -> list[dict]:
