@@ -228,7 +228,7 @@ def test_main_writes_build_true_and_the_day_for_the_workflow(tmp_path, monkeypat
     code = guard.main(["--event", "schedule", "--schedule", LAST, "--data-dir", str(tmp_path)],
                       utc_now=at(2026, 11, 3, 6, 45))
     assert code == 0
-    assert read_outputs(outputs) == {"build": "true", "last_trigger": "true", "day": "2026-11-03"}
+    assert read_outputs(outputs) == {"build": "true", "last_trigger": "true", "day": "2026-11-03", "ships_only": "false"}
     assert "Build" in capsys.readouterr().out
 
 

@@ -39,6 +39,9 @@ normal, strike flag No data, only the items auto-kept by the rules, all unrated,
 
 **Write once:** if any of today's three files already exists, the run stops before any request
 or AI call and exits 2, changing nothing.
+
+**`--ships-only`** (#207): the last trigger's retry when today's brief has no ships because the
+morning ship read failed (the guard decides): only `haven.ships_now.add_ships`, no collect, no AI.
 """
 
 from __future__ import annotations
@@ -52,7 +55,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Callable
 
-from haven import ais, carry, clock, ongoing, storage
+from haven import ais, carry, clock, ongoing, ships_now, storage
 from haven.collect import ArticleResult, CollectResult, add_article_text, run_collect
 from haven.config import load_filter, load_sources
 from haven.env import load_env
@@ -364,10 +367,16 @@ def main(argv=None) -> int:
                         help="where data/items, data/status and data/briefs live (default: the repo's data/)")
     parser.add_argument("--ships-preview", action="store_true",
                         help="dry runs only (#156): read the morning ship snapshot although the ships switch is off")
+    parser.add_argument("--ships-only", action="store_true",
+                        help="the last trigger's retry (#207): add ships to today's brief, no AI, no new brief")
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # headlines and "·" on a Windows console
     load_env()
+    if args.ships_only:
+        added = ships_now.add_ships(data_dir=args.data_dir)
+        print(added.message)  # counts only: names and positions stay in the brief (#156)
+        return added.exit_code
     from haven.config import load_site
 
     ships = load_site().ships or args.ships_preview  # the switch (config/site.toml), or a dry run's preview

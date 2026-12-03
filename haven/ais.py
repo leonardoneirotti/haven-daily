@@ -18,6 +18,11 @@ What it returns is the shared morning snapshot (haven/ships.py), `kind = "positi
 The WebSocket client is the standard library only (RFC 6455, text and binary frames, ping/pong,
 fragments): the job that holds the API keys installs no extra package for it (#125).
 `python -m haven.ais --check --seconds 120` is the connection test: it prints counts only.
+
+**Connecting (#207, owner 3 Dec 2026):** up to CONNECT_TIMEOUT (60 s) for the connection, and up to 3
+tries, pausing 30 s then 60 s (RETRY_PAUSES), when it fails before any data arrives (1 Dec: a 503;
+3 Dec: "The read operation timed out"). Still one successful connection per run; a connection that
+breaks after data arrived is not tried again. The log gets the attempt and aisstream's error only.
 """
 
 from __future__ import annotations
@@ -61,6 +66,8 @@ STOPPED_KN = 0.5
 PLACE_RADIUS_KM = {"terminal": 1.5, "area": 3.0, "anchorage": 4.0}
 _KIND_ORDER = ("terminal", "area", "anchorage")  # a terminal before the area around it
 NO_HEADING = 511
+CONNECT_TIMEOUT = 60.0  # seconds for TCP, TLS and the WebSocket upgrade answer (was 30 s, #207)
+RETRY_PAUSES = (30, 60)  # seconds before the 2nd and the 3rd try, after a failed connection (#207)
 
 
 class AisError(Exception):
@@ -342,7 +349,7 @@ def read_message(sock) -> str | None:
             return b"".join(parts).decode("utf-8")
 
 
-def _connect(timeout: float = 30.0):
+def _connect(timeout: float = CONNECT_TIMEOUT):
     raw = socket.create_connection((HOST, 443), timeout=timeout)
     sock = ssl.create_default_context().wrap_socket(raw, server_hostname=HOST)
     key = base64.b64encode(os.urandom(16)).decode()
@@ -364,10 +371,33 @@ def _connect(timeout: float = 30.0):
     return sock
 
 
-def listen(key: str, seconds: float) -> Iterator[dict]:
-    """aisstream's messages for `seconds`, one connection (owner's condition), then a clean close."""
+def _log(line: str) -> None:
+    print(f"aisstream: {line}", file=sys.stderr)  # attempts and errors only, never the key
+
+
+def connect_with_retries(connect: Callable = _connect, sleep: Callable = time.sleep, pauses=RETRY_PAUSES):
+    """An open connection, after at most len(pauses) + 1 tries; the last error if every try failed."""
+    tries = len(pauses) + 1
+    for attempt in range(1, tries + 1):
+        try:
+            sock = connect()
+        except (OSError, AisError) as error:
+            why = str(error) or type(error).__name__
+            if attempt == tries:
+                raise AisError(f"{tries} connection attempts failed; the last: {why}") from error
+            _log(f"connection attempt {attempt} of {tries} failed ({why[:120]}); next try in {pauses[attempt - 1]} s")
+            sleep(pauses[attempt - 1])
+            continue
+        if attempt > 1:
+            _log(f"connected on attempt {attempt} of {tries}")
+        return sock
+
+
+def listen(key: str, seconds: float, *, connect: Callable = _connect, sleep: Callable = time.sleep) -> Iterator[dict]:
+    """aisstream's messages for `seconds` from the moment it connects, one successful connection (owner's
+    condition, retried only when it fails before any data), then a clean close."""
+    sock = connect_with_retries(connect, sleep)
     deadline = time.monotonic() + seconds
-    sock = _connect()
     try:
         send_text(sock, json.dumps(subscription(key)))  # within 3 s of connecting, as aisstream asks
         while True:
