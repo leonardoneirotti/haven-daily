@@ -47,6 +47,7 @@
         <li><a class="status-chip" href="#dial-ships">
           <span class="chip-label">{{ m.icon("ship") }}Ships in the port area</span>
           <span class="chip-value">{% if ships %}{{ ships.count }}{% else %}No data{% endif %}</span>
+          {% if ships and ships.older_line %}<span class="chip-note">{{ ships.older_line }}</span>{% endif %}
         </a></li>
         {% endif %}
       </ul>
@@ -92,6 +93,7 @@
         <li>
           <span class="mini-label">{{ m.icon("ship") }}Ships in the port area</span>
           <span class="mini-value">{% if ships %}{{ ships.count }}{% else %}No data{% endif %}</span>
+          {% if ships and ships.older_line %}<span class="mini-meaning mini-older">{{ ships.older_line }}</span>{% endif %}
         </li>
         {% endif %}
       </ul>
@@ -101,7 +103,7 @@
     <div class="chart" id="chart">
       <h2 class="visually-hidden">Chart of the port</h2>
       <div class="chart-frame">
-        <div id="port-map" class="chart-map" role="region" aria-label="Chart of the Port of Rotterdam{% if ships %} with {{ ships.count }} ships{% endif %}{% if brief.map.callouts %} and today's numbered items{% endif %}. Everything on the chart is also listed on this page."></div>
+        <div id="port-map" class="chart-map" role="region" aria-label="Chart of the Port of Rotterdam{% if ships %} with {{ ships.count }} ships{% if ships.older_line %} ({{ ships.older_line }}){% endif %}{% endif %}{% if brief.map.callouts %} and today's numbered items{% endif %}. Everything on the chart is also listed on this page."></div>
         <script type="application/json" id="map-data">{{ brief.map | tojson }}</script>
         {# Until the chart is drawn; aria-hidden: the chart's own label already describes it. #}
         <p class="chart-loading needs-map" id="chart-loading" aria-hidden="true">Loading chart…</p>
@@ -122,6 +124,8 @@
           {% endfor %}
           {% endif %}
         </div>
+        {# Ships from an earlier day (3 Dec 2026: the 2 Dec snapshot) say so on the chart itself, bottom left. #}
+        {% if ships.older_line %}<p class="chart-note chart-note-older">{{ ships.older_line }}</p>{% endif %}
         {% elif ais_snapshot_built and brief.ships_tried %}
         {# A real failure (hard rule 9), so it stays on the chart, but in its corner, off the port. #}
         <p class="chart-note">No ship positions for this day. The AIS snapshot failed.</p>
@@ -242,7 +246,8 @@
             </ul>
             {% endfor %}
           </div>
-          <p class="dial-meta"><span>Snapshot <time datetime="{{ ships.snapshot_start }}">{{ ships.snapshot_start | clock }}</time>–<time datetime="{{ ships.snapshot_end }}">{{ ships.snapshot_end | clock }}</time></span>{% if ships.source_id == "aisstream" %}<a href="https://aisstream.io">{{ ships.source_name }}{{ m.icon("external") }}</a>{% else %}<span>{{ ships.source_name }}</span>{% endif %}</p>
+          {% if ships.older_line %}<p class="dial-note dial-older">{{ ships.older_line }}</p>{% endif %}
+          <p class="dial-meta"><span>Snapshot<time datetime="{{ ships.snapshot_start }}">{{ ships.snapshot_start | clock }}</time>–<time datetime="{{ ships.snapshot_end }}">{{ ships.snapshot_end | clock }}</time></span>{% if ships.source_id == "aisstream" %}<a href="https://aisstream.io">{{ ships.source_name }}{{ m.icon("external") }}</a>{% else %}<span>{{ ships.source_name }}</span>{% endif %}</p>
           {% elif ships %}
           <p class="dial-status">
             <button type="button" class="link-button needs-map" data-action="show-ships" data-status="anchored">{{ m.icon("anchor") }}{{ ships.at_anchor }} at anchor</button>
@@ -250,7 +255,8 @@
             <button type="button" class="link-button needs-map" data-action="show-ships" data-status="underway">{{ ships.underway }} under way</button>
             <span class="no-map">{{ ships.underway }} under way</span>
           </p>
-          <p class="dial-meta"><span>Snapshot <time datetime="{{ ships.snapshot_start }}">{{ ships.snapshot_start | clock }}</time>–<time datetime="{{ ships.snapshot_end }}">{{ ships.snapshot_end | clock }}</time></span>{% if ships.source_id == "aisstream" %}<a href="https://aisstream.io">{{ ships.source_name }}{{ m.icon("external") }}</a>{% else %}<span>{{ ships.source_name }}</span>{% endif %}</p>
+          {% if ships.older_line %}<p class="dial-note dial-older">{{ ships.older_line }}</p>{% endif %}
+          <p class="dial-meta"><span>Snapshot<time datetime="{{ ships.snapshot_start }}">{{ ships.snapshot_start | clock }}</time>–<time datetime="{{ ships.snapshot_end }}">{{ ships.snapshot_end | clock }}</time></span>{% if ships.source_id == "aisstream" %}<a href="https://aisstream.io">{{ ships.source_name }}{{ m.icon("external") }}</a>{% else %}<span>{{ ships.source_name }}</span>{% endif %}</p>
           {% endif %}
         </li>
         {% endif %}
@@ -281,7 +287,7 @@
   <section class="wrap ship-list" aria-labelledby="ships-title">
     <details>
       {# The ▸ turns down when the list is open; drawn as SVG, so it doesn't depend on the font (S10). #}
-      <summary><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg><h2 id="ships-title">All {{ ships.count }} ships in the snapshot</h2><span>As sent over AIS. Select a name to find the ship on the chart.</span></summary>
+      <summary><svg class="summary-marker" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 1.5 8 5l-5 3.5z"/></svg><h2 id="ships-title">All {{ ships.count }} ships in the snapshot</h2>{% if ships.older_line %}<span class="ship-list-older">{{ ships.older_line }}</span>{% endif %}<span>As sent over AIS. Select a name to find the ship on the chart.</span></summary>
       <div class="table-scroll" tabindex="0" role="region" aria-labelledby="ships-title">
         <table>
           <thead>
