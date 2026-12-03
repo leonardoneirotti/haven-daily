@@ -36,9 +36,10 @@ import re
 import subprocess
 import sys
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path, PurePosixPath
 from typing import Callable
+from zoneinfo import ZoneInfo
 
 __all__ = ["BOT_EMAIL", "BOT_NAME", "PublishError", "Published", "main", "publish"]
 
@@ -67,9 +68,8 @@ class Published:
 
 
 def _today() -> date:
-    from haven import clock
-
-    return clock.today()
+    """Today in Amsterdam (as haven.clock, kept here so the publish job needs only the standard library)."""
+    return datetime.now(ZoneInfo("Europe/Amsterdam")).date()
 
 
 def run_git(args: list[str], cwd: Path) -> subprocess.CompletedProcess:
