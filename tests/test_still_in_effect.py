@@ -56,7 +56,12 @@ def news(summary, headline="Invented headline", source="Invented source", place=
 def test_the_look_back_is_the_14_days_before_today():
     days = sorted({day for day, _ in ongoing.previous_items(DEC2, BRIEFS)})
     assert days == ["2026-11-23", "2026-11-25", "2026-12-01"]
-    assert ongoing.previous_items(date(2026, 12, 9), BRIEFS) and not ongoing.previous_items(date(2026, 12, 17), BRIEFS)
+    # Both edges, on days that later daily briefs can never change (#207 follow-up, 3 Dec 2026: the
+    # 3 Dec brief broke "nothing from 17 Dec"): 9 Dec still sees 1 Dec but no longer 23 Nov (16 days
+    # back); 17 Dec sees nothing from 2 Dec or before, whatever has been published since.
+    dec9 = {day for day, _ in ongoing.previous_items(date(2026, 12, 9), BRIEFS)}
+    assert "2026-12-01" in dec9 and "2026-11-23" not in dec9
+    assert all(day >= "2026-12-03" for day, _ in ongoing.previous_items(date(2026, 12, 17), BRIEFS))
 
 
 def test_on_2_december_the_roadworks_are_still_in_effect_and_the_rest_has_ended():
