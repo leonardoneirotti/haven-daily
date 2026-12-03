@@ -119,3 +119,9 @@ def test_no_other_brief_shows_ships_from_another_day():
         ships = json.loads(path.read_text(encoding="utf-8")).get("ships")
         if ships and path.stem != "2026-12-03":
             assert ships["snapshot_start"][:10] == path.stem, path.name
+
+
+def test_the_snapshot_times_keep_their_space(page):
+    # "Snapshot 09:19–09:29", not "Snapshot09:19" (a slip in this change, caught by the screenshots).
+    assert '<span>Snapshot <time datetime="2026-12-02T09:19:40+01:00">' in page
+    assert "Snapshot<time" not in page
