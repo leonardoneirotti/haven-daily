@@ -8,8 +8,12 @@ three files. It:
 2. stages **only `data/`** (`git add --all -- data`), so the job can never commit code;
 3. checks what is staged: **only new files under `data/`** (the runner writes each day once and
    never edits an earlier one, §6.1) and **exactly one new brief**, whose date names the commit.
-   Anything else, even something staged by an earlier step, stops it before committing;
-4. commits as `github-actions[bot]`, message `Brief YYYY-MM-DD (automatic)`;
+   Anything else, even something staged by an earlier step, stops it before committing.
+   **One exception** (#207): the last trigger's ships retry (haven/ships_now.py) changes today's
+   published brief, and only this change is accepted: `"ships"` from null to a snapshot plus exactly
+   one new correction, everything else identical, today's brief (Amsterdam date) and no other file;
+4. commits as `github-actions[bot]`, message `Brief YYYY-MM-DD (automatic)` (the ships retry:
+   `Brief YYYY-MM-DD: ships added (automatic)`);
 5. `git pull --rebase --autostash origin main` (the owner may have pushed a correction at the
    same moment; `--autostash` so a stray change outside `data/` can't block it), then
    `git push origin HEAD:main`; if either fails, once more. A second failure fails the job:
@@ -27,12 +31,15 @@ Git's own messages go to the job log only; nothing here reaches the public page.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
 from dataclasses import dataclass
+from datetime import date, datetime
 from pathlib import Path, PurePosixPath
 from typing import Callable
+from zoneinfo import ZoneInfo
 
 __all__ = ["BOT_EMAIL", "BOT_NAME", "PublishError", "Published", "main", "publish"]
 
@@ -58,6 +65,11 @@ class Published:
     day: str
     files: tuple[str, ...]
     attempts: int
+
+
+def _today() -> date:
+    """Today in Amsterdam (as haven.clock, kept here so the publish job needs only the standard library)."""
+    return datetime.now(ZoneInfo("Europe/Amsterdam")).date()
 
 
 def run_git(args: list[str], cwd: Path) -> subprocess.CompletedProcess:
@@ -92,17 +104,20 @@ def publish(repo: Path = PROJECT_DIR, git: Git = run_git, dry_run_branch: str | 
         raise PublishError("nothing new in data/ to commit (no data/ folder)")
     _git(git, repo, "add", "--all", "--", "data")
     try:
-        day, files = _check_staged(_git(git, repo, "diff", "--cached", "--name-status", "--no-renames"))
+        staged = _git(git, repo, "diff", "--cached", "--name-status", "--no-renames")
+        ships_added = _ships_added(git, repo, staged)
+        day, files = ships_added or _check_staged(staged)
     except PublishError:
         git(["reset", "-q", "--", "data"], repo)  # unstage again; the files stay on disk for the log
         raise
+    what = f"Brief {day}: ships added" if ships_added else f"Brief {day}"
 
     if dry_run_branch is not None:
-        _git(git, repo, *AS_BOT, "commit", "-q", "-m", f"Brief {day} (dry run, not published)")
+        _git(git, repo, *AS_BOT, "commit", "-q", "-m", f"{what} (dry run, not published)")
         _git(git, repo, "push", "origin", f"HEAD:refs/heads/{dry_run_branch}")
         return Published(day=day, files=files, attempts=1)
 
-    _git(git, repo, *AS_BOT, "commit", "-q", "-m", f"Brief {day} (automatic)")
+    _git(git, repo, *AS_BOT, "commit", "-q", "-m", f"{what} (automatic)")
 
     problem = ""
     for attempt in range(1, ATTEMPTS + 1):
@@ -116,6 +131,45 @@ def publish(repo: Path = PROJECT_DIR, git: Git = run_git, dry_run_branch: str | 
             return Published(day=day, files=files, attempts=attempt)
         problem = f"git push failed: {_last_line(pushed.stderr)}"
     raise PublishError(f"tried twice, the brief is not on {BRANCH}: {problem}")
+
+
+def _ships_added(git: Git, repo: Path, name_status: str) -> tuple[str, tuple[str, ...]] | None:
+    """(the day, the one path) if the only staged change is the ships retry's (#207) on today's brief,
+    None if the change is not an edited brief at all (the normal checks then decide). An edited brief
+    that is anything more than ships added plus one correction is refused."""
+    staged = [line.split("\t", 1) for line in name_status.splitlines() if line.strip()]
+    if len(staged) != 1 or staged[0][0] != "M":
+        return None
+    path = PurePosixPath(staged[0][1])
+    if path.parent != PurePosixPath("data/briefs") or path.suffix != ".json":
+        return None
+    day = path.stem
+
+    def refuse(why: str) -> PublishError:
+        return PublishError(f"data/briefs/{day}.json was changed, and {why}: the morning job only adds ships "
+                            "to today's brief after a failed ship read; nothing committed")
+
+    if day != _today().isoformat():
+        raise refuse(f"it is not today's brief ({_today().isoformat()})")
+    try:
+        old = json.loads(_git(git, repo, "show", f"HEAD:{path}"))
+        new = json.loads(_git(git, repo, "show", f":{path}"))
+    except ValueError:
+        raise refuse("it is not valid JSON") from None
+    if not (isinstance(old, dict) and isinstance(new, dict)):
+        raise refuse("it is not a brief")
+    if "ships" not in old or old["ships"] is not None:
+        raise refuse("it had ships already")
+    if not isinstance(new.get("ships"), dict) or not new["ships"].get("vessels"):
+        raise refuse("it has no ship snapshot now")
+    before, after = old.get("corrections") or [], new.get("corrections") or []
+    if len(after) != len(before) + 1 or after[:-1] != before or not isinstance(after[-1], dict) \
+            or set(after[-1]) != {"at", "note"}:
+        raise refuse("it does not add exactly one correction")
+    rest = {"ships", "corrections"}
+    if {k: v for k, v in old.items() if k not in rest} != {k: v for k, v in new.items() if k not in rest}:
+        raise refuse("more than its ships changed")
+    return day, (str(path),)
 
 
 def _check_staged(name_status: str) -> tuple[str, tuple[str, ...]]:

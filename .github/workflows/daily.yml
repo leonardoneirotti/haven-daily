@@ -109,10 +109,13 @@ jobs:
           AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
           LAST_TRIGGER: ${{ steps.guard.outputs.last_trigger }}
           SHIPS_PREVIEW: ${{ inputs.dry_run && inputs.ships_preview }}
+          # The last trigger's retry when today's brief has no ships after a failed ship read (#207).
+          SHIPS_ONLY: ${{ steps.guard.outputs.ships_only }}
         run: |
           ARGS=""
           if [ "$LAST_TRIGGER" = "true" ]; then ARGS="--last-trigger"; fi
           if [ "$SHIPS_PREVIEW" = "true" ]; then ARGS="$ARGS --ships-preview"; fi
+          if [ "$SHIPS_ONLY" = "true" ]; then ARGS="--ships-only"; fi
           python -m haven.run $ARGS
 
       # Only today's files (data/briefs, data/items, data/status), kept for a day.

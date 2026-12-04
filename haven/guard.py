@@ -10,6 +10,11 @@ run:
    file that says "today is done", §5.13 point 7).
 3. Otherwise → build.
 
+**Ships only** (#207, owner 3 Dec 2026): on the day's last scheduled trigger (06:45 UTC, 07:45 in
+Amsterdam in winter), a brief that exists with `"ships": null` and a failure line from the ship step
+(the morning read failed) gives `build` and `ships_only`, if the ships switch is on: the run reads
+ships only and adds them to that brief (haven/ships_now.py). Any other run stops, as in rule 2.
+
 "Today" is the Amsterdam date (`haven.clock`), so the summer/winter time change needs no code.
 A stop is **not** an error: the run ends green, so GitHub sends no failure notification.
 
@@ -19,7 +24,7 @@ run counts as the last trigger only when the owner ticks the box when starting i
 
 `python -m haven.guard --event <schedule|workflow_dispatch> [--schedule CRON]
 [--manual-last-trigger true|false] [--data-dir DIR]` prints the decision and writes `build`,
-`last_trigger` and `day` to `$GITHUB_OUTPUT` for the next steps. Refused input (an unknown event
+`last_trigger`, `day` and `ships_only` to `$GITHUB_OUTPUT` for the next steps. Refused input (an unknown event
 or cron) exits 1, so a typo in the workflow fails loudly instead of quietly skipping the reduced
 brief.
 """
@@ -27,6 +32,7 @@ brief.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from dataclasses import dataclass
@@ -34,6 +40,7 @@ from datetime import date, time
 from pathlib import Path
 
 from haven import clock, storage
+from haven.ais import FAILURE_SOURCE as SHIPS_FAILURE_SOURCE
 
 __all__ = ["EARLIEST", "LAST_TRIGGER_CRON", "SCHEDULE_CRONS", "Decision", "GuardError", "decide", "main"]
 
@@ -56,11 +63,33 @@ class Decision:
     last_trigger: bool  # only meaningful when build is True
     day: date  # today in Amsterdam: the brief this run would write
     reason: str
+    ships_only: bool = False  # add ships to today's existing brief, nothing else (#207)
+
+
+def _ships_on() -> bool:
+    """The ships switch (config/site.toml)."""
+    from haven.config import load_site
+
+    return load_site().ships
+
+
+def _ships_failed(brief: Path) -> bool:
+    """Today's brief has no ships because the morning ship read failed (not: ships were never read)."""
+    try:
+        data = json.loads(brief.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    if not isinstance(data, dict) or "ships" not in data or data["ships"] is not None:
+        return False
+    failures = (data.get("build") or {}).get("failures") or []
+    return any(isinstance(f, dict) and f.get("source") == SHIPS_FAILURE_SOURCE for f in failures)
 
 
 def decide(event: str, *, schedule: str | None = None, manual_last_trigger: bool = False,
-           data_dir: Path = storage.DATA_DIR, utc_now: clock.Clock = clock.system_clock) -> Decision:
-    """Whether this run builds today's brief, and whether it is the day's last trigger."""
+           data_dir: Path = storage.DATA_DIR, utc_now: clock.Clock = clock.system_clock,
+           ships_on: bool | None = None) -> Decision:
+    """Whether this run builds today's brief, and whether it is the day's last trigger.
+    `ships_on`: the ships switch (None: read from config/site.toml, only when it matters)."""
     if event == SCHEDULE:
         if schedule not in SCHEDULE_CRONS:
             raise GuardError(f"scheduled run with cron {schedule!r}, expected one of {', '.join(SCHEDULE_CRONS)} "
@@ -78,6 +107,11 @@ def decide(event: str, *, schedule: str | None = None, manual_last_trigger: bool
                         f"it is {now:%H:%M} in Amsterdam, before {EARLIEST:%H:%M}: too early for a scheduled run")
     brief = storage.path("briefs", today, data_dir)
     if brief.exists():
+        if event == SCHEDULE and last_trigger and _ships_failed(brief) and (
+                _ships_on() if ships_on is None else ships_on):
+            return Decision(True, False, today, f"the brief for {today.isoformat()} is there but has no ships "
+                                                "(the morning ship read failed): this run reads ships only",
+                            ships_only=True)
         return Decision(False, False, today, f"the brief for {today.isoformat()} is already there")
     which = "the last trigger" if last_trigger else "not the last trigger"
     return Decision(True, last_trigger, today,
@@ -111,6 +145,7 @@ def main(argv=None, utc_now: clock.Clock = clock.system_clock) -> int:
             file.write(f"build={str(decision.build).lower()}\n")
             file.write(f"last_trigger={str(decision.last_trigger).lower()}\n")
             file.write(f"day={decision.day.isoformat()}\n")
+            file.write(f"ships_only={str(decision.ships_only).lower()}\n")
     return 0
 
 
