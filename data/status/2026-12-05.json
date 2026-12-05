@@ -1,0 +1,57 @@
+[
+  {
+    "hazards": [],
+    "icon": "wind",
+    "issued_at": null,
+    "key": "weather",
+    "knmi_level": "green",
+    "label": "Weather warnings",
+    "level": "green",
+    "note": "Warnings at 06:26 · not live",
+    "observed_at": "2026-12-05T06:26:41+01:00",
+    "place": "Port of Rotterdam area",
+    "source_name": "KNMI via MeteoAlarm",
+    "source_url": "https://www.meteoalarm.org",
+    "value": "No warnings",
+    "warnings": []
+  },
+  {
+    "gauge_max": 700,
+    "icon": "waves",
+    "key": "rhine",
+    "label": "Rhine water level",
+    "level": "amber",
+    "note": null,
+    "observed_at": "2026-12-05T06:15:00+01:00",
+    "place": "Kaub gauge",
+    "source_name": "WSV via PEGELONLINE",
+    "source_url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+    "unit": "cm",
+    "value": 99
+  },
+  {
+    "icon": "waves",
+    "key": "rhine-lobith",
+    "label": "Rhine water level, Lobith",
+    "note": null,
+    "observed_at": "2026-12-05T06:10:00+01:00",
+    "place": "Lobith gauge (Tolkamer)",
+    "source_name": "Rijkswaterstaat",
+    "source_url": "https://rijkswaterstaatdata.nl/waterdata/",
+    "unit": "cm NAP",
+    "value": 765
+  },
+  {
+    "icon": "megaphone",
+    "items": [],
+    "key": "strike",
+    "label": "Strike flag",
+    "level": "green",
+    "note": null,
+    "observed_at": "2026-12-05T06:25:39+01:00",
+    "place": "From the news of the last 14 days",
+    "source_name": "Haven Daily's news sources",
+    "source_url": null,
+    "value": "No active strike"
+  }
+]
