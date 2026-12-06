@@ -31,8 +31,15 @@ def test_on_7_december_nothing_from_the_stored_briefs_is_new_and_the_pilot_arran
     assert items == []
     titles = [entry["title"] for entry in still]
     assert "Capacity Arrangement Pilots - Activate" not in titles
-    # Known gap, #217: Hinterland was ended under another title (pin-16898); the 3-day rule drops it on 8 Dec.
-    assert titles == ["Visibility Arrangement Hinterland - Activate"]
+    # #217: Hinterland was ended under another title (pin-16898, 4 Dec 08:24, on the corrected 5 Dec brief).
+    assert titles == []
+
+
+def test_the_end_of_the_visibility_arrangement_is_on_the_5_december_brief():
+    # pin-16898 was dropped as a repeat of pin-16896 (same title, #210); restored from its stored summary.
+    restored = next(item for item in stored("2026-12-05")["items"] if item["url"] == PIN + "16898")
+    assert restored["headline"] == "Visibility Arrangement - De-activate" and restored["severity"] == "low"
+    assert "Hinterland" in restored["summary"]
 
 
 def test_each_corrected_brief_has_one_visible_note():

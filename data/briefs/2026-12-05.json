@@ -35,8 +35,8 @@
   "built_at": "2026-12-05T06:36:59+01:00",
   "corrections": [
     {
-      "at": "2026-12-06T14:10:44+01:00",
-      "note": "Added the High pilot notice 'Capacity Arrangement Pilots - Activate' (4 Dec 22:47), wrongly left out as a repeat of an older notice with the same title. 'Visibility Arrangement Hinterland' was removed from Still in effect: the port ended it on 4 Dec at 08:24."
+      "at": "2026-12-06T14:52:30+01:00",
+      "note": "Added the High pilot notice 'Capacity Arrangement Pilots - Activate' (4 Dec 22:47) and the end of the visibility arrangement in all areas, 'Visibility Arrangement - De-activate' (4 Dec 08:24), both wrongly left out as repeats of older notices with the same title. 'Visibility Arrangement Hinterland' was removed from Still in effect: the port ended it on 4 Dec at 08:24."
     }
   ],
   "date": "2026-12-05",
@@ -61,6 +61,35 @@
       "written_by": {
         "api": "batch",
         "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Sea access",
+        "Maasvlakte"
+      ],
+      "headline": "Visibility Arrangement - De-activate",
+      "impact": "The measure is over, so any restrictions it placed on vessel movements in those areas no longer apply. Planners could see normal sea and river traffic flow resume, though checking with the Harbour Coordination Center may help confirm schedules.",
+      "language": "en",
+      "map": {
+        "label": "Maasvlakte",
+        "lat": 51.9544,
+        "lon": 4.0198,
+        "side": "right"
+      },
+      "permission": null,
+      "place_named": "Maasvlakte",
+      "published": "2026-12-04T08:24:08+01:00",
+      "severity": "low",
+      "source": "PIN notices to shipping",
+      "strike": null,
+      "summary": "Port of Rotterdam's Harbour Coordination Center announced on 4 December that the reduced-visibility measure has been lifted across all listed zones, from Maasvlakte 1 and 2 through Europoort and Botlek to the City and Hinterland areas.",
+      "url": "https://pin.portofrotterdam.com/pin-16898",
+      "written_by": {
+        "api": "standard",
+        "model": "claude-sonnet-5-5",
+        "why": "rephrase retry: summary copies the article (10+ words in a row)"
       }
     },
     {

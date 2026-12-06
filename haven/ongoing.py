@@ -14,10 +14,14 @@ lasting. An event ends:
 
 **One event:** the same named structures (tunnel, bridge, lock: exactly the same set, so a reopening of one
 tunnel doesn't end works on two), or the same source and title stem (a PIN notice's "… - Activate" and
-"… - De-activate"). Events still in effect go into the brief's `still_in_effect`, shown in a compact
-section below the numbered news: never numbered and never "new". A later article about the same event
-updates the event's "latest report" link and is not shown as a new item, and neither is a **repeat**: a
-story re-published under a new link (stories.repeats, like RTV Rijnmond's 112 roundup on 2 Dec).
+"… - De-activate"). **An end under another title** (#217): a PIN De-activate whose title is the start of
+the event's title ("Visibility Arrangement - De-activate" for "Visibility Arrangement Hinterland - Activate")
+ends it too. **Only the areas an end names are over:** when the event names any of PIN's areas (Maasvlakte,
+Europoort, Botlek, City, Hinterland), an end must name every one of them, and not say that one stays on; if it
+is unclear, the event stays (4 Dec: 05:38 ended only City, 08:24 every area). Events still in effect go into
+the brief's `still_in_effect`, shown in a compact section below the numbered news: never numbered and never
+"new". A later article about the same event updates the event's "latest report" link and is not shown as a
+new item, and neither is a **repeat**: a story re-published under a new link (stories.repeats, like RTV Rijnmond's 112 roundup on 2 Dec).
 Published briefs don't change; no map markers (owner, 2 Dec 2026).
 """
 
@@ -40,6 +44,9 @@ _SHORT = re.compile(r"\b(accident|crash\w*|collision|collided|hits?|broke down|b
                     r"stuck|jam|tailback|queue|loses|lost (?:part of )?its load)\b", re.I)
 _OVER = re.compile(r"\b(reopen\w*|re-open\w*|lifted|ended|is over|cleared|resumed|de-activat\w*|deactivat\w*|"
                    r"no longer|completed|finished)\b", re.I)
+# PIN's areas (#217): titles don't always name them, the notice text does (our summary says it in our words).
+_PIN_AREAS = re.compile(r"\b(Maasvlakte|Europoort|Botlek|City|Hinterland)\b")
+_STAYS_ON = re.compile(r"\b(remain\w*|still|stays?|staying|continu\w*|except|apart from|not)\b", re.I)
 repeats = stories.repeats  # the same headline part from the same source: one story (#199)
 
 
@@ -86,6 +93,23 @@ def same_event(a: dict, b: dict) -> bool:
     return bool(stem_a) and stem_a == stem_b and a.get("source") == b.get("source")
 
 
+def _areas(item: dict) -> set[str]:
+    return set(_PIN_AREAS.findall(_words(item)))
+
+
+def ends_event(event: dict, item: dict) -> bool:
+    """Does `item`, which says something is over, end `event`? (#199, #217)"""
+    own, stem = _stem(event["first"]), _stem(item)
+    if own and stem and item.get("source") == event["first"].get("source") and (
+            own == stem or own.startswith(stem + " ")):
+        areas = set().union(*map(_areas, event["items"]))
+        if not areas:  # no area named: only the same title ends it, as before
+            return own == stem
+        return areas <= _areas(item) and not _STAYS_ON.search(_words(item))
+    return (any(same_event(x, item) for x in event["items"])
+            and (_kind(item) == event["kind"] or bool(stem)))
+
+
 def _when(item: dict, day: str) -> datetime:
     try:
         moment = datetime.fromisoformat(item["published"]) if item.get("published") else None
@@ -115,12 +139,17 @@ def apply(today: date, todays: list[dict], previous: list[tuple[str, dict]]) -> 
         return next((e for e in reversed(events) if not e["ended"]
                      and any(same_event(x, item) for x in e["items"])), None)
 
+    def end_events(item):  # one end can end several events: 4 Dec 08:24 ended Europoort and Hinterland
+        for event in events:
+            if not event["ended"] and ends_event(event, item):
+                event["ended"] = True
+
     for day, item in sorted(previous, key=lambda pair: _when(pair[1], pair[0])):
+        if _over(item):
+            end_events(item)
+            continue
         event = open_event(item)
         if event is not None:
-            if _over(item):
-                event["ended"] = _kind(item) == event["kind"] or bool(_stem(item))
-                continue
             event["items"].append(item)
             event["latest"] = item
             continue
@@ -137,14 +166,15 @@ def apply(today: date, todays: list[dict], previous: list[tuple[str, dict]]) -> 
             if event is not None:
                 event["latest"] = item
             continue
-        event = open_event(item)
-        if event is not None and not _over(item):
-            event["items"].append(item)
-            event["latest"] = item
-            counts["updates"] += 1
-            continue
-        if event is not None and (_kind(item) == event["kind"] or _stem(item)):
-            event["ended"] = True
+        if _over(item):
+            end_events(item)
+        else:
+            event = open_event(item)
+            if event is not None:
+                event["items"].append(item)
+                event["latest"] = item
+                counts["updates"] += 1
+                continue
         kept.append(item)
 
     still = []
