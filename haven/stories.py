@@ -18,8 +18,11 @@ by …", so both sources stay linked (hard rule 1). Published briefs don't chang
 
 from __future__ import annotations
 
+import copy
 import re
 from datetime import datetime, timedelta
+
+from haven.clock import AMSTERDAM
 
 SAME_DAY = timedelta(hours=24)
 _STRUCTURE = r"tunnels?|verbinding|brug|bridges?|sluis|locks?|viaduct|aquaduct"
@@ -38,6 +41,10 @@ _SEVERITY = {"high": 3, "medium": 2, "low": 1}
 # Any form of the same link is the same notice (as the collect step's url_key: http/https, www., host case,
 # default port, trailing /, query and #fragment), so an old notice can never come back as new.
 _NOTICE = re.compile(r"^https?://(?:www\.)?pin\.portofrotterdam\.com(?::(?:80|443))?/pin-(\d+)/?(?:[?#].*)?$", re.I)
+# A PIN title's "… - Activate" / "… - De-activate" ending (#199, #211); what is left is the title stem.
+_SWITCH = re.compile(r"\s*[-–—]\s*(?:de-?)?activate[sd]?\s*$", re.I)
+_SWITCH_OFF = re.compile(r"[-–—]\s*de-?activate[sd]?\s*$", re.I)
+_MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
 def _words(item: dict) -> str:
@@ -97,6 +104,65 @@ def same_story(a: dict, b: dict) -> bool:
         if not _INCIDENT.search(text) or _PLANNED.search(text) or _REOPENED.search(text):
             return False
     return True
+
+
+def title_stem(headline: str | None) -> str | None:
+    """A title without its "- Activate" / "- De-activate" ending, lower case; None for any other title."""
+    headline = (headline or "").strip()
+    stem = _SWITCH.sub("", headline).strip()
+    return stem.casefold() if stem != headline and len(stem.split()) >= 2 else None
+
+
+def _moment(item: dict) -> datetime | None:
+    """The item's publication time in Amsterdam time (a time without a zone is Amsterdam time)."""
+    moment = _published(item)
+    if moment is None:
+        return None
+    return moment.astimezone(AMSTERDAM) if moment.utcoffset() is not None else moment.replace(tzinfo=AMSTERDAM)
+
+
+def _ended(item: dict) -> str | None:
+    """ "Ended 5 Dec 10:43." from a De-activate's publication time; "Ended 5 Dec." for a date only."""
+    moment = _moment(item)
+    if moment is None:
+        return None
+    when = f"{moment.day} {_MONTHS[moment.month - 1]}"
+    return f"Ended {when} {moment:%H:%M}." if "T" in (item.get("published") or "") else f"Ended {when}."
+
+
+def merge_notices(items: list[dict]) -> tuple[list[dict], int]:
+    """One card per PIN story (#211, owner 6 Dec 2026): notices with the same source, title stem and map
+    place (the map place stands in for the area, which titles don't name) become the latest notice, in the
+    first one's place. Latest a De-activate: its summary starts "Ended 5 Dec 10:43." and it keeps its own
+    rating, the situation at brief time. Latest an Activate: still ongoing. The notices it replaces go to
+    `earlier_notices` (data only, not the "Also reported by" line). Returns the items and how many merged."""
+    groups: dict[tuple, list[int]] = {}
+    for n, item in enumerate(items):
+        stem = title_stem(item.get("headline"))
+        if stem and item.get("source"):
+            groups.setdefault((item["source"], stem, (item.get("map") or {}).get("label")), []).append(n)
+    cards: dict[int, dict] = {}
+    gone: set[int] = set()
+    for members in groups.values():
+        if len(members) < 2:
+            continue
+        group = sorted((items[n] for n in members), key=lambda item: _moment(item) or datetime.min.replace(tzinfo=AMSTERDAM))
+        latest = group[-1]
+        card = copy.deepcopy(latest)
+        earlier = {}
+        for item in group:
+            for old in item.get("earlier_notices") or []:
+                earlier[old["url"]] = old
+            if item is not latest:
+                earlier[item["url"]] = {key: item.get(key) for key in ("headline", "url", "published", "severity")}
+        earlier.pop(card["url"], None)
+        card["earlier_notices"] = sorted(earlier.values(), key=lambda old: _moment(old) or datetime.min.replace(tzinfo=AMSTERDAM))
+        ended = _ended(latest) if _SWITCH_OFF.search(latest.get("headline") or "") else None
+        if ended and card.get("summary") and not card["summary"].startswith("Ended "):
+            card["summary"] = f"{ended} {card['summary']}"
+        cards[members[0]] = card
+        gone.update(members[1:])
+    return [cards.get(n, item) for n, item in enumerate(items) if n not in gone], len(gone)
 
 
 def _rank(item: dict) -> tuple[int, int]:
