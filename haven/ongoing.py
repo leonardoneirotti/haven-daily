@@ -40,7 +40,6 @@ _SHORT = re.compile(r"\b(accident|crash\w*|collision|collided|hits?|broke down|b
                     r"stuck|jam|tailback|queue|loses|lost (?:part of )?its load)\b", re.I)
 _OVER = re.compile(r"\b(reopen\w*|re-open\w*|lifted|ended|is over|cleared|resumed|de-activat\w*|deactivat\w*|"
                    r"no longer|completed|finished)\b", re.I)
-_STEM = re.compile(r"\s*[-–—]\s*(?:de-?)?activate[sd]?\s*$", re.I)
 repeats = stories.repeats  # the same headline part from the same source: one story (#199)
 
 
@@ -76,9 +75,7 @@ def lasting(item: dict) -> bool:
 
 
 def _stem(item: dict) -> str | None:
-    headline = item.get("headline") or ""
-    stem = _STEM.sub("", headline).strip()
-    return stem.casefold() if stem != headline.strip() and len(stem.split()) >= 2 else None
+    return stories.title_stem(item.get("headline"))  # shared with the one-card rule (#211)
 
 
 def same_event(a: dict, b: dict) -> bool:
