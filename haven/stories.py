@@ -33,6 +33,11 @@ _INCIDENT = re.compile(r"\b(faults?|malfunction\w*|failures?|breakdown|broke dow
 _PLANNED = re.compile(r"\b(planned|scheduled|maintenance|roadworks|road works|works?|renovation|onderhoud|werkzaamheden)\b", re.I)
 _REOPENED = re.compile(r"\b(reopen\w*|re-open\w*|open again|lifted|cleared|resumed)\b", re.I)
 _SEVERITY = {"high": 3, "medium": 2, "low": 1}
+# PIN notices to shipping (#210): each notice has its own number in its link, and the port reuses titles
+# ("Capacity Arrangement Pilots - Activate" on 1 Dec, pin-16885, and 4 Dec, pin-16899: two notices).
+# Any form of the same link is the same notice (as the collect step's url_key: http/https, www., host case,
+# default port, trailing /, query and #fragment), so an old notice can never come back as new.
+_NOTICE = re.compile(r"^https?://(?:www\.)?pin\.portofrotterdam\.com(?::(?:80|443))?/pin-(\d+)/?(?:[?#].*)?$", re.I)
 
 
 def _words(item: dict) -> str:
@@ -60,9 +65,18 @@ def _segments(headline: str | None) -> set[str]:
     return {part for part in words if len(part.split()) >= 4}
 
 
+def notice_number(item: dict) -> str | None:
+    """A PIN notice's number, from its link (pin-16899); None for any other item."""
+    match = _NOTICE.match(item.get("url") or "")
+    return match.group(1) if match else None
+
+
 def repeats(a: dict, b: dict) -> bool:
     """The same story re-published under a new link (#199): the same headline part from the same source,
-    like RTV Rijnmond's 112 roundup repeating "13 kilo cocaïne onderschept in Rotterdamse haven"."""
+    like RTV Rijnmond's 112 roundup repeating "13 kilo cocaïne onderschept in Rotterdamse haven".
+    A PIN notice is matched on its number, never its title (#210): the port reuses titles."""
+    if notice_number(a) or notice_number(b):
+        return notice_number(a) == notice_number(b)
     return bool(a.get("source")) and a.get("source") == b.get("source") and bool(
         _segments(a.get("headline")) & _segments(b.get("headline")))
 
