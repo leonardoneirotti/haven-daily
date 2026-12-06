@@ -33,7 +33,12 @@
     }
   },
   "built_at": "2026-12-04T06:37:25+01:00",
-  "corrections": [],
+  "corrections": [
+    {
+      "at": "2026-12-06T14:01:10+01:00",
+      "note": "The Europoort visibility arrangement was listed three times and the Caland Bridge disruption twice; each is now one item, and the Caland Bridge item says it ended on 4 Dec at 05:45."
+    }
+  ],
   "date": "2026-12-04",
   "items": [
     {
@@ -42,6 +47,14 @@
         "Sea access",
         "Truck pickups",
         "Calandbrug"
+      ],
+      "earlier_notices": [
+        {
+          "headline": "Navigational information – Caland Bridge Disruption - Activate",
+          "published": "2026-12-04T04:01:15+01:00",
+          "severity": "low",
+          "url": "https://pin.portofrotterdam.com/pin-16895"
+        }
       ],
       "headline": "Navigational information – Caland Bridge Disruption - De-activate",
       "impact": "The disruption is over, so the bridge may no longer hold up road or rail traffic or shipping that passes it. No action seems needed beyond checking with the Harbour Coordination Center if questions remain.",
@@ -57,7 +70,7 @@
       "severity": "low",
       "source": "PIN notices to shipping",
       "strike": null,
-      "summary": "The Caland Bridge is working again after a disruption, according to a notice published on 4 December. The Harbour Coordination Center is the contact point for further information.",
+      "summary": "Ended 4 Dec 05:45. The Caland Bridge is working again after a disruption, according to a notice published on 4 December. The Harbour Coordination Center is the contact point for further information.",
       "url": "https://pin.portofrotterdam.com/pin-16897",
       "written_by": {
         "api": "batch",
@@ -95,35 +108,21 @@
       "access": "full",
       "affects": [
         "Sea access",
-        "Maasvlakte",
-        "Calandbrug"
-      ],
-      "headline": "Navigational information – Caland Bridge Disruption - Activate",
-      "impact": "Vessel traffic that needs to pass the Calandbrug could be held up while it is out of order. Planners may want to check with the Harbour Coordination Center for affected sailings.",
-      "language": "en",
-      "map": {
-        "label": "Calandbrug",
-        "lat": 51.9012,
-        "lon": 4.2268,
-        "side": "left"
-      },
-      "permission": null,
-      "published": "2026-12-04T04:01:15+01:00",
-      "severity": "low",
-      "source": "PIN notices to shipping",
-      "strike": null,
-      "summary": "The Calandbrug is out of service because of poor visibility, according to a notice published early on 4 December. The Harbour Coordination Center can be contacted for more details.",
-      "url": "https://pin.portofrotterdam.com/pin-16895",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
-      }
-    },
-    {
-      "access": "full",
-      "affects": [
-        "Sea access",
         "Europoort"
+      ],
+      "earlier_notices": [
+        {
+          "headline": "Visibility Arrangement - Activate",
+          "published": "2026-12-04T02:30:29+01:00",
+          "severity": "high",
+          "url": "https://pin.portofrotterdam.com/pin-16891"
+        },
+        {
+          "headline": "Visibility Arrangement - Activate",
+          "published": "2026-12-04T03:23:03+01:00",
+          "severity": "low",
+          "url": "https://pin.portofrotterdam.com/pin-16893"
+        }
       ],
       "headline": "Visibility Arrangement - Activate",
       "impact": "Vessel movements in these areas could be delayed while safe manoeuvring is assessed case by case, and arrivals or departures needing tugs may be affected. Planners may want to check with the Harbour Coordination Center for specific vessels.",
@@ -141,33 +140,6 @@
       "strike": null,
       "summary": "The Visibility Arrangement was activated on 4 December for Europoort West, Europoort East and City, where visibility is or is expected to be below 500 meters. Vessels needing tugs are discussed with the Port Authority, pilots and tugs; below 200 meters, all vessels are.",
       "url": "https://pin.portofrotterdam.com/pin-16894",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
-      }
-    },
-    {
-      "access": "full",
-      "affects": [
-        "Sea access",
-        "Europoort"
-      ],
-      "headline": "Visibility Arrangement - Activate",
-      "impact": "Vessels needing tugs may only move once the Port Authority, pilots and tugs agree it is safe, which could delay arrivals and departures. If visibility drops below 200 meters, all vessels may face this check.",
-      "language": "en",
-      "map": {
-        "label": "Europoort",
-        "lat": 51.9329,
-        "lon": 4.1736,
-        "side": "right"
-      },
-      "permission": null,
-      "published": "2026-12-04T03:23:03+01:00",
-      "severity": "low",
-      "source": "PIN notices to shipping",
-      "strike": null,
-      "summary": "A visibility arrangement has been activated for Europoort, East and City because visibility there is, or is expected to be, below 500 meters. The notice itself stays valid until 05:41 on 4 December 2026.",
-      "url": "https://pin.portofrotterdam.com/pin-16893",
       "written_by": {
         "api": "batch",
         "model": "claude-sonnet-5-5"
@@ -197,33 +169,6 @@
       "strike": null,
       "summary": "A visibility arrangement has been activated for the Hinterland area because visibility is, or may become, below 1000 metres. Measures are staged by visibility level, with closer attention on the Oude Maas, Dordrecht and Moerdijk.",
       "url": "https://pin.portofrotterdam.com/pin-16892",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
-      }
-    },
-    {
-      "access": "full",
-      "affects": [
-        "Sea access",
-        "Europoort"
-      ],
-      "headline": "Visibility Arrangement - Activate",
-      "impact": "Vessels at Europoort East could face delays or restricted manoeuvring while visibility stays low. Planners may want to allow extra time for arrivals and departures and check with the Harbour Coordination Center.",
-      "language": "en",
-      "map": {
-        "label": "Europoort",
-        "lat": 51.9329,
-        "lon": 4.1736,
-        "side": "right"
-      },
-      "permission": null,
-      "published": "2026-12-04T02:30:29+01:00",
-      "severity": "high",
-      "source": "PIN notices to shipping",
-      "strike": null,
-      "summary": "The Visibility Arrangement was activated on 4 December for Europoort East, where visibility is or is expected to be under 500 meters. Vessels needing tugs are discussed with the Port Authority, pilots and tugs; below 200 meters, all vessels are assessed.",
-      "url": "https://pin.portofrotterdam.com/pin-16891",
       "written_by": {
         "api": "batch",
         "model": "claude-sonnet-5-5"
