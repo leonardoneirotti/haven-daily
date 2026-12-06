@@ -89,3 +89,15 @@ def test_on_6_december_the_pilot_de_activate_is_shown():
 
 def test_the_spec_records_it():
     assert "#210" in SPEC and "notice number" in SPEC
+
+
+def test_an_old_pin_notice_is_never_new_again_whatever_the_form_of_its_link():
+    # Owner's question, 6 Dec: matched on the number, can an older notice come back as new? The collect
+    # step drops links seen in the last 14 days (url_key); this is the second guard, on the briefs.
+    old = notice(16899, "Capacity Arrangement Pilots - Activate", "2026-12-04T22:47:03+01:00")
+    for link in ("http://pin.portofrotterdam.com/pin-16899", "https://www.pin.portofrotterdam.com/pin-16899/",
+                 "https://PIN.portofrotterdam.com/pin-16899?utm_source=rss", "https://pin.portofrotterdam.com/pin-16899#top"):
+        again = {**old, "url": link, "headline": "Capacity Arrangement Pilots - Activate (update)"}
+        assert stories.notice_number(again) == "16899", link
+        kept, _, counts = ongoing.apply(date(2026, 12, 7), [again], [("2026-12-05", old)])
+        assert kept == [] and counts["repeats"] == 1, link
