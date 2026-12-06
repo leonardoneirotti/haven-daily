@@ -33,7 +33,12 @@
     }
   },
   "built_at": "2026-12-06T06:37:13+01:00",
-  "corrections": [],
+  "corrections": [
+    {
+      "at": "2026-12-06T14:10:44+01:00",
+      "note": "The Rozenburg Lock disruption was listed twice, once as High and still out of order; it ended on 5 Dec at 10:43, so it is now one Low item that says so. Added the end of the pilot arrangement (5 Dec 07:02), wrongly left out as a repeat. 'Visibility Arrangement Hinterland' was removed from Still in effect: the port ended it on 4 Dec at 08:24."
+    }
+  ],
   "date": "2026-12-06",
   "items": [
     {
@@ -41,6 +46,14 @@
       "affects": [
         "Sea access",
         "Rozenburgsesluis"
+      ],
+      "earlier_notices": [
+        {
+          "headline": "Navigational information – Rozenburg Lock Disruption - Activate",
+          "published": "2026-12-05T09:14:06+01:00",
+          "severity": "high",
+          "url": "https://pin.portofrotterdam.com/pin-16901"
+        }
       ],
       "headline": "Navigational information – Rozenburg Lock Disruption - De-activate",
       "impact": "The disruption is over, so vessels could use the lock normally again. Planners may not need to adjust schedules for it, though they could check with the Harbour Coordination Center if in doubt.",
@@ -56,7 +69,7 @@
       "severity": "low",
       "source": "PIN notices to shipping",
       "strike": null,
-      "summary": "A notice from 5 December says the Rozenburg Lock is operating again after a disruption. The Harbour Coordination Center is the contact point for further information.",
+      "summary": "Ended 5 Dec 10:43. A notice from 5 December says the Rozenburg Lock is operating again after a disruption. The Harbour Coordination Center is the contact point for further information.",
       "url": "https://pin.portofrotterdam.com/pin-16902",
       "written_by": {
         "api": "batch",
@@ -66,27 +79,19 @@
     {
       "access": "full",
       "affects": [
-        "Sea access",
-        "Barge",
-        "Shortsea",
-        "Rozenburgsesluis"
+        "Sea access"
       ],
-      "headline": "Navigational information – Rozenburg Lock Disruption - Activate",
-      "impact": "Vessels that normally use the Rozenburg Lock could face delays or need to be rerouted while repairs continue. Planners may want to contact the Harbour Coordination Center for details, as no end time is given.",
+      "headline": "Capacity Arrangement Pilots - De-activate",
+      "impact": "The pilot service restriction is over, so pilot availability may no longer be a cause of vessel delays. Planners could treat it as back to normal.",
       "language": "en",
-      "map": {
-        "label": "Rozenburgsesluis",
-        "lat": 51.8929,
-        "lon": 4.2288,
-        "side": "left"
-      },
+      "map": null,
       "permission": null,
-      "published": "2026-12-05T09:14:06+01:00",
-      "severity": "high",
+      "published": "2026-12-05T07:02:21+01:00",
+      "severity": "low",
       "source": "PIN notices to shipping",
       "strike": null,
-      "summary": "The Port of Rotterdam has issued a notice that the Rozenburg Lock is out of order and repairs are underway. The notice was published on 5 December, and the Harbour Coordination Center is the contact point.",
-      "url": "https://pin.portofrotterdam.com/pin-16901",
+      "summary": "The Port of Rotterdam has switched off the capacity arrangement for pilot services. Pilotage for all vessels in every area is operating normally again, according to a notice published on Saturday 5 December.",
+      "url": "https://pin.portofrotterdam.com/pin-16900",
       "written_by": {
         "api": "batch",
         "model": "claude-sonnet-5-5"
@@ -2088,16 +2093,6 @@
     }
   ],
   "still_in_effect": [
-    {
-      "day": "2026-12-04",
-      "latest": null,
-      "place": "Oude Maas",
-      "since": "2026-12-04",
-      "source": "PIN notices to shipping",
-      "title": "Visibility Arrangement Hinterland - Activate",
-      "until": null,
-      "url": "https://pin.portofrotterdam.com/pin-16892"
-    },
     {
       "day": "2026-12-04",
       "latest": null,

@@ -33,9 +33,36 @@
     }
   },
   "built_at": "2026-12-05T06:36:59+01:00",
-  "corrections": [],
+  "corrections": [
+    {
+      "at": "2026-12-06T14:10:44+01:00",
+      "note": "Added the High pilot notice 'Capacity Arrangement Pilots - Activate' (4 Dec 22:47), wrongly left out as a repeat of an older notice with the same title. 'Visibility Arrangement Hinterland' was removed from Still in effect: the port ended it on 4 Dec at 08:24."
+    }
+  ],
   "date": "2026-12-05",
   "items": [
+    {
+      "access": "full",
+      "affects": [
+        "Sea access",
+        "Containers"
+      ],
+      "headline": "Capacity Arrangement Pilots - Activate",
+      "impact": "Ships arriving or leaving Rotterdam could wait up to 3 hours or longer for a pilot, which may delay berthing and sailings and shift terminal and barge planning. Planners could check with agents and the Harbour Coordination Center.",
+      "language": "en",
+      "map": null,
+      "permission": null,
+      "published": "2026-12-04T22:47:03+01:00",
+      "severity": "high",
+      "source": "PIN notices to shipping",
+      "strike": null,
+      "summary": "The pilot capacity arrangement at Rotterdam has been activated because demand for pilots has surged. Boarding a vessel may take up to 3 hours or more, and agents are told if an earlier slot becomes possible.",
+      "url": "https://pin.portofrotterdam.com/pin-16899",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
     {
       "access": "headline-only",
       "affects": [],
@@ -2121,16 +2148,6 @@
     }
   ],
   "still_in_effect": [
-    {
-      "day": "2026-12-04",
-      "latest": null,
-      "place": "Oude Maas",
-      "since": "2026-12-04",
-      "source": "PIN notices to shipping",
-      "title": "Visibility Arrangement Hinterland - Activate",
-      "until": null,
-      "url": "https://pin.portofrotterdam.com/pin-16892"
-    },
     {
       "day": "2026-12-04",
       "latest": null,
