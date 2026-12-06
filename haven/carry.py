@@ -7,8 +7,8 @@ day's news, and the collect step keeps only links it hasn't seen. So, when a bri
 - **the window** is the 24 hours before the run's read time (when the sources were read);
 - items from earlier briefs published in that window are **carried** into today's brief with the
   summaries and ratings stored then: no new AI call. Each keeps `carried_from`, the brief it came from;
-- **one item per story** (#193, #199): the same-story and repeat rules apply to today's items and the
-  carried ones together;
+- **one item per story** (#193, #199, #211): the PIN one-card, same-story and repeat rules apply to
+  today's items and the carried ones together;
 - **outside the window** "new since the last brief" stays: ongoing.apply (#199) gets the items from before
   the window, so a repeat of one of them is not new, and events from before the window are Still in effect.
 """
@@ -53,6 +53,7 @@ def combine(today: date, read_at: datetime, todays: list[dict], previous: list[t
             continue
         seen.add(item.get("url"))
         carried.append({**copy.deepcopy(item), "carried_from": day})
-    items, merged = stories.merge_same_stories(list(todays) + carried)
+    items, notices = stories.merge_notices(list(todays) + carried)  # one card per PIN story (#211)
+    items, merged = stories.merge_same_stories(items)
     items, still, counts = ongoing.apply(today, items, outside)
-    return items, still, {"carried_over": len(carried), "same_story_merged": merged, **counts}
+    return items, still, {"carried_over": len(carried), "same_story_merged": notices + merged, **counts}
