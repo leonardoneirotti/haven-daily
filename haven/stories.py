@@ -35,7 +35,9 @@ _REOPENED = re.compile(r"\b(reopen\w*|re-open\w*|open again|lifted|cleared|resum
 _SEVERITY = {"high": 3, "medium": 2, "low": 1}
 # PIN notices to shipping (#210): each notice has its own number in its link, and the port reuses titles
 # ("Capacity Arrangement Pilots - Activate" on 1 Dec, pin-16885, and 4 Dec, pin-16899: two notices).
-_NOTICE = re.compile(r"^https://pin\.portofrotterdam\.com/pin-(\d+)/?$")
+# Any form of the same link is the same notice (as the collect step's url_key: http/https, www., host case,
+# default port, trailing /, query and #fragment), so an old notice can never come back as new.
+_NOTICE = re.compile(r"^https?://(?:www\.)?pin\.portofrotterdam\.com(?::(?:80|443))?/pin-(\d+)/?(?:[?#].*)?$", re.I)
 
 
 def _words(item: dict) -> str:
