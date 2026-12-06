@@ -152,6 +152,65 @@ def test_a_pin_de_activate_ends_its_activate():
     assert ongoing.apply(DEC2, [], [("2026-12-01", on), ("2026-12-01", off)])[1] == []
 
 
+# --- #217: the port ends an event under another title; only the areas the end names are over ---------------
+# Our own summaries of the 4 Dec notices (pin-16892, 16894, 16896, 16898), cut short.
+
+DEC5 = date(2026, 12, 5)
+
+
+def pin(headline, summary, published, severity="low"):
+    return news(summary, headline=headline, source="PIN notices to shipping", published=published, severity=severity)
+
+
+HINTERLAND_ON = pin("Visibility Arrangement Hinterland - Activate",
+                    "A visibility arrangement has been activated for the Hinterland area because visibility is, "
+                    "or may become, below 1000 metres.", "2026-12-04T02:43:43+01:00", "high")
+EUROPOORT_ON = pin("Visibility Arrangement - Activate",
+                   "The Visibility Arrangement was activated on 4 December for Europoort West, Europoort East and "
+                   "City, where visibility is or is expected to be below 500 meters.", "2026-12-04T03:48:43+01:00", "high")
+CITY_OFF = pin("Visibility Arrangement - De-activate",
+               "The Harbour Coordination Center has ended the Visibility Arrangement for the City area, effective "
+               "from the notice published on Friday 4 December at 05:38.", "2026-12-04T05:38:04+01:00")
+ALL_OFF = pin("Visibility Arrangement - De-activate",
+              "The reduced-visibility measure has been lifted across all listed zones, from Maasvlakte 1 and 2 "
+              "through Europoort and Botlek to the City and Hinterland areas.", "2026-12-04T08:24:08+01:00")
+
+
+def still_on(today, *items):
+    return [entry["title"] for entry in ongoing.apply(today, [], [(item["published"][:10], item) for item in items])[1]]
+
+
+def test_an_end_under_a_shorter_title_ends_the_areas_it_names():
+    # pin-16898 "Visibility Arrangement - De-activate" names Hinterland: it ends "… Hinterland - Activate".
+    assert still_on(DEC5, HINTERLAND_ON) == ["Visibility Arrangement Hinterland - Activate"]
+    assert still_on(DEC5, HINTERLAND_ON, ALL_OFF) == []
+    assert still_on(DEC5, HINTERLAND_ON, EUROPOORT_ON, CITY_OFF, ALL_OFF) == []  # one end, two events
+
+
+def test_a_de_activate_for_another_area_does_not_end_the_event():
+    # 4 Dec 05:38: the same title ended only City; Europoort and Hinterland stayed under the arrangement.
+    assert still_on(DEC5, EUROPOORT_ON, CITY_OFF) == ["Visibility Arrangement - Activate"]
+    assert still_on(DEC5, HINTERLAND_ON, CITY_OFF) == ["Visibility Arrangement Hinterland - Activate"]
+    # Today's item ends events the same way.
+    assert [e["title"] for e in ongoing.apply(DEC5, [CITY_OFF], [("2026-12-04", EUROPOORT_ON)])[1]] == [
+        "Visibility Arrangement - Activate"]
+    assert ongoing.apply(DEC5, [ALL_OFF], [("2026-12-04", EUROPOORT_ON), ("2026-12-04", HINTERLAND_ON)])[1] == []
+
+
+def test_an_end_that_is_unclear_about_the_area_ends_nothing():
+    no_area = {**ALL_OFF, "summary": "The reduced-visibility measure has been lifted."}
+    some_stay = {**ALL_OFF, "summary": "The measure was lifted for City, while Europoort and Hinterland remain "
+                                       "under the arrangement."}
+    for end in (no_area, some_stay):
+        assert still_on(DEC5, HINTERLAND_ON, EUROPOORT_ON, end) == [
+            "Visibility Arrangement - Activate", "Visibility Arrangement Hinterland - Activate"]
+    # A longer title never ends a shorter one, and another source's title never ends a PIN notice.
+    longer = pin("Visibility Arrangement Hinterland - De-activate", ALL_OFF["summary"], "2026-12-04T08:24:08+01:00")
+    other = {**ALL_OFF, "source": "Another source"}
+    assert still_on(DEC5, EUROPOORT_ON, longer) == ["Visibility Arrangement - Activate"]
+    assert still_on(DEC5, HINTERLAND_ON, other) == ["Visibility Arrangement Hinterland - Activate"]
+
+
 def test_different_structures_are_different_events():
     a = news("Maintenance closes the Botlektunnel (A15).")
     b = news("Maintenance closes the Thomassentunnel (A15).")
