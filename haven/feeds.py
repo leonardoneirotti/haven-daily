@@ -48,6 +48,7 @@ from urllib.parse import urldefrag, urljoin
 from haven.clock import AMSTERDAM
 from haven.config import Source
 from haven.fetch import Fetcher, FetchError
+from haven.language import item_language
 
 PIN_SOURCE_ID = "pin-notices"
 GAP_MESSAGE = ("some notices may have been missed: the feed keeps only the latest notices, "
@@ -193,7 +194,8 @@ def collect_feed(source: Source, fetcher: Fetcher, previous_run: datetime | None
                     headline=entry.headline,
                     url=entry.url,
                     published=entry.published,
-                    language=source.language,
+                    # Its own words when they are read (#222): a Dutch notice of an English source is Dutch.
+                    language=item_language(source.language, entry.headline, (entry.text or entry.snippet) if full else None),
                     access="full" if full else "headline-only",
                     snippet=entry.snippet if full else None,
                     article_text=entry.text if full and source.id in _TEXT_FROM_FEED else None,

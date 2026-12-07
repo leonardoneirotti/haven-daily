@@ -45,6 +45,7 @@ from haven.clock import AMSTERDAM
 from haven.config import Source
 from haven.feeds import ARTICLE_TEXT_MAX, SNIPPET_MAX, FeedResult, Item
 from haven.fetch import Fetcher, FetchError
+from haven.language import item_language
 
 KN_SOURCE_ID = "kn-seanews"
 KN_WEEKLY_PREFIX = "port operational updates"  # headline of K+N's weekly roundup, lower case
@@ -232,7 +233,7 @@ def collect_page(source: Source, fetcher: Fetcher) -> FeedResult:
             headline=card.headline,
             url=card.url,
             published=card.published,
-            language=source.language,
+            language=item_language(source.language, card.headline, (card.article_text or card.snippet) if full else None),  # #222
             access="full" if full else "headline-only",
             snippet=card.snippet if full else None,
             article_text=card.article_text if full else None,
