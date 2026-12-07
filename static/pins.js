@@ -150,6 +150,102 @@
     return hidden;
   }
 
+  // A number under a bar over the chart (#220: Anchorage 5 East's number sat under the ship filter
+  // bar, so it couldn't be clicked) moves down just below it, `margin` pixels clear. Like nudgeInside,
+  // only for a place on the chart. box: the marker's box after nudgeInside; bars: their boxes on the
+  // chart. Returns how far down to move it (0 when it is clear).
+  function clearOfBars(box, point, chart, bars, margin) {
+    if (!onChart(point, chart)) return 0;
+    var dy = 0;
+    (bars || []).slice().sort(function (a, b) { return a.top - b.top; }).forEach(function (bar) {
+      var moved = { left: box.left, right: box.right, top: box.top + dy, bottom: box.bottom + dy };
+      if (overlaps(moved, bar, margin)) dy = bar.bottom + margin - box.top;
+    });
+    return dy;
+  }
+
+  // Where an info box (a ship's popup or an item's card) opens next to the ship or number it is about
+  // (#220, owner 6 Dec 2026). Above, centred, stays the default whenever it fits; else below, right of
+  // it, left of it: the first that fits. Along its side the box slides to stay inside the room and clear
+  // of the obstacles, but its tip always points at the anchor, TIP_INSET px or more from its corners.
+  // The chart never moves for it (before, Leaflet moved the chart, which can't move past the sheet's edge).
+  //   anchor: {x, y} on the chart; size: {w, h} of the box; gap: px from the anchor to the box (tip
+  //   included); room: the free area {left, top, right, bottom} (right of the panel); obstacles: boxes
+  //   drawn over the chart (bars, buttons, legend); margin: px kept from the room's edges and obstacles.
+  //   minor (optional): what a box may cover when nothing else has room (the attribution, the scale bar):
+  //   first every side clear of obstacles and minor alike, then every side clear of the obstacles only.
+  // Returns {side, left, top, tip, fits, overMinor}: the box's top-left corner and the tip's place along
+  // its edge (x for above and below, y for right and left); overMinor when it covers a minor one. If no
+  // side fits, the side with the most room, kept inside the room as far as it goes, and fits: false (an
+  // item's card then scrolls inside itself).
+  var TIP_INSET = 16;
+  var BOX_SIDES = ["above", "below", "right", "left"];
+  function placeBox(anchor, size, gap, room, obstacles, margin, minor) {
+    obstacles = obstacles || [];
+    minor = minor || [];
+    var found = firstSideThatFits(anchor, size, gap, room, obstacles.concat(minor), margin);
+    if (found) return found;
+    found = minor.length ? firstSideThatFits(anchor, size, gap, room, obstacles, margin) : null;
+    if (found) {
+      found.overMinor = true;
+      return found;
+    }
+    return mostRoom(anchor, size, gap, room, margin);
+  }
+  // The first side, in BOX_SIDES' order, where the box fits inside the room and clear of the obstacles.
+  function firstSideThatFits(anchor, size, gap, room, obstacles, margin) {
+    var minX = room.left + margin, maxX = room.right - margin - size.w;
+    var minY = room.top + margin, maxY = room.bottom - margin - size.h;
+    var clearOf = function (box) {
+      return (obstacles || []).every(function (o) {
+        return box.right + margin <= o.left || o.right + margin <= box.left ||
+          box.bottom + margin <= o.top || o.bottom + margin <= box.top;
+      });
+    };
+    for (var i = 0; i < BOX_SIDES.length; i++) {
+      var side = BOX_SIDES[i], across = side === "above" || side === "below";
+      var fixed = Math.round(side === "above" ? anchor.y - gap - size.h : side === "below" ? anchor.y + gap :
+        side === "right" ? anchor.x + gap : anchor.x - gap - size.w);
+      if (across ? fixed < minY || fixed > maxY : fixed < minX || fixed > maxX) continue;
+      var at = across ? anchor.x : anchor.y, length = across ? size.w : size.h;
+      var lo = Math.max(across ? minX : minY, at - length + TIP_INSET);
+      var hi = Math.min(across ? maxX : maxY, at - TIP_INSET);
+      if (lo > hi) continue;
+      var centred = at - length / 2, tries = [centred];
+      (obstacles || []).forEach(function (o) {
+        if (across) tries.push(o.left - margin - size.w, o.right + margin);
+        else tries.push(o.top - margin - size.h, o.bottom + margin);
+      });
+      tries = tries.map(function (v) { return Math.round(Math.min(Math.max(v, lo), hi)); })
+        .sort(function (a, b) { return Math.abs(a - centred) - Math.abs(b - centred); });
+      for (var j = 0; j < tries.length; j++) {
+        var v = tries[j];
+        var box = across ? { left: v, top: fixed, right: v + size.w, bottom: fixed + size.h } :
+          { left: fixed, top: v, right: fixed + size.w, bottom: v + size.h };
+        if (clearOf(box)) return { side: side, left: box.left, top: box.top, tip: at - v, fits: true, overMinor: false };
+      }
+    }
+    return null;
+  }
+  // Nothing fits: the side with the most room for the box, inside the room as far as it goes.
+  function mostRoom(anchor, size, gap, room, margin) {
+    var minX = room.left + margin, maxX = room.right - margin - size.w;
+    var minY = room.top + margin, maxY = room.bottom - margin - size.h;
+    var space = {
+      above: (anchor.y - gap - room.top) / size.h, below: (room.bottom - anchor.y - gap) / size.h,
+      right: (room.right - anchor.x - gap) / size.w, left: (anchor.x - gap - room.left) / size.w,
+    };
+    var most = BOX_SIDES.reduce(function (a, b) { return space[b] > space[a] ? b : a; });
+    var wide = most === "above" || most === "below";
+    var left = wide ? anchor.x - size.w / 2 : most === "right" ? anchor.x + gap : anchor.x - gap - size.w;
+    var top = !wide ? anchor.y - size.h / 2 : most === "below" ? anchor.y + gap : anchor.y - gap - size.h;
+    left = Math.round(Math.max(minX, Math.min(left, maxX)));
+    top = Math.round(Math.max(minY, Math.min(top, maxY)));
+    var along = wide ? anchor.x - left : anchor.y - top, edge = wide ? size.w : size.h;
+    return { side: most, left: left, top: top, tip: Math.max(TIP_INSET, Math.min(along, edge - TIP_INSET)), fits: false,
+      overMinor: false };
+  }
+
   // A ship's popup on the chart (#185): only what the snapshot knows. An empty field is left out (no
   // "null", no "Unknown"); with no readable destination there is no destination line.
   function shipPopupHtml(ship) {
@@ -178,6 +274,6 @@
   root.HavenPins = { boxAt: boxAt, shipPopupHtml: shipPopupHtml, overlaps: overlaps, separateSides: separateSides, glideEase: glideEase,
     coveredBoxes: coveredBoxes,
     glideDuration: glideDuration, onChart: onChart, shipScale: shipScale,
-    nudgeInside: nudgeInside, swipeTaker: swipeTaker,
+    nudgeInside: nudgeInside, swipeTaker: swipeTaker, clearOfBars: clearOfBars, placeBox: placeBox,
     cardHtml: cardHtml };
 })(typeof window !== "undefined" ? window : globalThis);

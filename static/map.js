@@ -46,7 +46,7 @@
   // on the chart (#81) gets a short strip below the panel; panelCover() is 0 there, so the
   // strip simply fits the same views. Wide screens look the same on every day (#138).
   var bbox = basemap.bbox; // south, west, north, east
-  var sheet = L.latLngBounds([bbox[0], bbox[1]], [bbox[2], bbox[3]]);
+  var sheetBounds = L.latLngBounds([bbox[0], bbox[1]], [bbox[2], bbox[3]]);
   var panel = document.querySelector(".panel");
   var frame = el.parentNode; // .chart-frame: what goes full screen (#134)
   // A phone, at the same width as style.css's phone rules: the bottom item card and the controls kept
@@ -69,6 +69,31 @@
     var width = column ? column.getBoundingClientRect().width : 0;
     return Math.max(56, Math.round(width) + 8);
   }
+  // The boxes of what is drawn over the chart (bars, buttons, legend) that match `selector` and show,
+  // in chart pixels (#220).
+  function chartBoxes(selector) {
+    var box = el.getBoundingClientRect(), found = [];
+    Array.prototype.forEach.call(frame.querySelectorAll(selector), function (node) {
+      if (node.hidden || !node.offsetParent) return;
+      var r = node.getBoundingClientRect();
+      if (r.width && r.height) found.push({ left: r.left - box.left, top: r.top - box.top, right: r.right - box.left, bottom: r.bottom - box.top });
+    });
+    return found;
+  }
+  // How far the bars on top (ship filter, item line), the buttons on the right and the attribution at
+  // the bottom reach into the chart, in pixels from each edge (the pin card's room, #134).
+  function chartInsets() {
+    var box = el.getBoundingClientRect(), top = 0, right = 0, bottom = 0;
+    [".chart-filter", ".chart-focus"].forEach(function (selector) {
+      var bar = frame.querySelector(selector);
+      if (bar && !bar.hidden && bar.offsetParent) top = Math.max(top, bar.getBoundingClientRect().bottom - box.top);
+    });
+    var zoom = el.querySelector(".leaflet-control-zoom");
+    if (zoom) right = box.right - zoom.getBoundingClientRect().left;
+    var attribution = el.querySelector(".leaflet-control-attribution");
+    if (attribution) bottom = box.bottom - attribution.getBoundingClientRect().top;
+    return { top: top, right: right, bottom: bottom };
+  }
   function boundsOf(view) {
     return L.latLngBounds([view.south, view.west], [view.north, view.east]);
   }
@@ -89,12 +114,12 @@
     zoomSnap: 0, // flying to an item lands exactly
     zoomDelta: 1, // buttons, double-click and keys: one level a step (#111; was 0.5)
     maxZoom: 15,
-    maxBounds: sheet,
+    maxBounds: sheetBounds,
     // The edges give a little while dragging and spring back on release, so the chart shows it
     // is at an edge instead of seeming stuck (#111; was 1, a hard stop).
     maxBoundsViscosity: 0.8,
   });
-  map.setMinZoom(map.getBoundsZoom(sheet, true)); // smallest zoom that stays inside the sheet
+  map.setMinZoom(map.getBoundsZoom(sheetBounds, true)); // smallest zoom that stays inside the sheet
 
   // West of the sheet there is only open sea. On wide screens the chart may move past the
   // sheet's western edge by the width of the panel, so a pin at the outer anchorages can sit
@@ -109,6 +134,10 @@
   var NUM_HALF = 18; // half a number square (2.25rem): room kept around the pins when the view can move
 
   function homeView() {
+    if (isFull()) {
+      var full = fullView();
+      if (full) return full;
+    }
     var port = boundsOf(el.clientWidth < 640 ? data.view_compact : data.view_home);
     var pins = data.callouts.slice().sort(function (a, b) { return a.rank - b.rank; })
       .map(function (callout) { return L.latLng(callout.lat, callout.lon); });
@@ -146,9 +175,38 @@
       return pinGeometry.onChart(map.project(pin, view.zoom).subtract(middle).add(size.divideBy(2)), chart);
     });
   }
+  // Full screen's own opening view (#220, owner 6 Dec 2026): the port, every ship and every number,
+  // with room around them (half a ship or a number, and 8 px) and clear of the bars on top, the buttons
+  // on the right and the attribution. Never past the sheet: a ship at its very edge stays at the edge
+  // (the listen area keeps 1.5 km from it since #220). Where they can't all be on the chart (a phone's
+  // narrow chart), null: the normal rule, pins first.
+  var FULL_PAD = 28;
+  function fullView() {
+    var inset = chartInsets(), size = map.getSize();
+    var bounds = boundsOf(el.clientWidth < 640 ? data.view_compact : data.view_home), points = [];
+    ships.forEach(function (s) { points.push(s.marker.getLatLng()); });
+    data.callouts.forEach(function (callout) { points.push(L.latLng(callout.lat, callout.lon)); });
+    points.forEach(function (point) { bounds.extend(point); });
+    var fit = map._getBoundsCenterZoom(bounds, { paddingTopLeft: [FULL_PAD, inset.top + FULL_PAD],
+      paddingBottomRight: [inset.right + FULL_PAD, inset.bottom + FULL_PAD] });
+    var view = { center: map._limitCenter(fit.center, fit.zoom, map.options.maxBounds), zoom: fit.zoom };
+    var middle = map.project(view.center, view.zoom);
+    var onIt = points.every(function (point) {
+      var p = map.project(point, view.zoom).subtract(middle).add(size.divideBy(2));
+      return p.x >= 0 && p.x <= size.x && p.y >= 0 && p.y <= size.y;
+    });
+    return onIt ? view : null;
+  }
+  var lastHome = null; // the opening view the chart was last set to
   function goHome(animate) {
     var view = homeView();
     map.setView(view.center, view.zoom, { animate: animate });
+    lastHome = view;
+  }
+  // The chart still shows its opening view: nobody moved or zoomed it since (#220).
+  function atHome() {
+    if (!lastHome || Math.abs(map.getZoom() - lastHome.zoom) > 0.01) return false;
+    return map.project(map.getCenter(), lastHome.zoom).distanceTo(map.project(lastHome.center, lastHome.zoom)) < 2;
   }
   goHome(false);
 
@@ -206,6 +264,7 @@
     return fullscreenElement() === frame || frame.classList.contains("is-expanded");
   }
   function afterResize() {
+    var home = atHome(); // the opening view: the new size gets its own (#220); a moved chart keeps its centre
     var full = isFull();
     frame.classList.toggle("is-full", full);
     document.documentElement.classList.toggle("chart-expanded", frame.classList.contains("is-expanded"));
@@ -215,6 +274,9 @@
       fullButton.title = full ? "Leave full screen" : "Full screen";
     }
     map.invalidateSize(); // keeps the centre where it was
+    // The smallest zoom that stays inside the sheet, for this size: no empty bands past the sheet (#220).
+    map.setMinZoom(map.getBoundsZoom(sheetBounds, true));
+    if (home) goHome(false);
   }
   function expand() {
     frame.classList.add("is-expanded");
@@ -360,7 +422,7 @@
     ty += tankNumbers[t + 1];
     tanks.push({ x: columnX0 + tx * columnStep, y: rowY[ty], r: tankNumbers[t + 2] });
   }
-  var worldPerMetre = 256 / (2 * Math.PI * 6378137 * Math.cos((sheet.getCenter().lat * Math.PI) / 180));
+  var worldPerMetre = 256 / (2 * Math.PI * 6378137 * Math.cos((sheetBounds.getCenter().lat * Math.PI) / 180));
 
   var WATER_MARGIN = 0.25; // worked out for the view plus this much of its size on each side
 
@@ -606,7 +668,7 @@
   // Hulls seen from above (shapes from haven/render.py), turned to the heading and
   // drawn at the ship's real length (see .ship svg in style.css). The deck shows the
   // type. Ships under way trail a wake that grows with speed; anchored ships are hollow.
-  var shapes = data.ship_shapes;
+  var shipShapes = data.ship_shapes;
   function shipIcon(ship) {
     var classes = "ship ship-" + ship.status;
     if (ship.news_severity) classes += " is-linked sev-" + ship.news_severity;
@@ -621,7 +683,7 @@
       html:
         '<svg viewBox="-6 -12 12 24" style="--heading:' + ship.heading + "deg;--length-m:" + ship.length_m +
         '" aria-hidden="true"><circle class="ring" r="15"/>' + wake +
-        '<path class="hull" d="' + shapes.hull + '"/><path class="deck" d="' + shapes.decks[ship.type] + '"/></svg>',
+        '<path class="hull" d="' + shipShapes.hull + '"/><path class="deck" d="' + shipShapes.decks[ship.type] + '"/></svg>',
     });
   }
 
@@ -641,7 +703,7 @@
   var SHIP_LAPTOP_NEAR = 39, SHIP_LAPTOP_FAR = 28, SHIP_PHONE_NEAR = 32, SHIP_PHONE_FAR = 24;
   var SHIP_FILL_OPACITY = 0.6; // the numbers are solid: a ship never competes with them
   var phoneShips = window.matchMedia && window.matchMedia("(max-width: 40rem)").matches;
-  var hullPath = layerView && window.Path2D ? new Path2D(shapes.hull) : null;
+  var hullPath = layerView && window.Path2D ? new Path2D(shipShapes.hull) : null;
   var shipColours = null;
   function shipColour(type) {
     shipColours = shipColours || { container: token("--ship-container"), tanker: token("--ship-tanker"),
@@ -691,7 +753,7 @@
       marker = L.marker([ship.lat, ship.lon], { icon: shipIcon(ship),
         title: ship.name + ", " + ship.type_label + ", " + ship.status_label, riseOnHover: true });
     }
-    marker.bindPopup(shipPopup(ship), { className: "chart-popup", maxWidth: 280, offset: [0, -6] });
+    marker.bindPopup(shipPopup(ship), { className: "chart-popup", maxWidth: 280, offset: [0, -6], autoPan: false });
     marker.addTo(shipLayer);
     return { ship: ship, marker: marker, hot: false, covered: false };
   });
@@ -846,10 +908,11 @@
   // the chart's edge moves inward just enough that no number is cut (owner, PR #91).
   // `forced`: a side chosen to keep two close markers apart (planMarkers), tried alone.
   // Measured once per plan (#150): panelCover() reads the panel's layout, and every marker asked.
+  // `bars`: the ship filter bar on top of the chart; a number never sits under it (#220).
   var planChart = null;
   function freeChart() {
     var size = map.getSize();
-    return planChart || { left: panelCover(), top: 0, right: size.x, bottom: size.y };
+    return planChart || { left: panelCover(), top: 0, right: size.x, bottom: size.y, bars: chartBoxes(".chart-filter") };
   }
   // Where a place is on the chart: now, or, while planView is set, once the chart stands at that view
   // (a glide's landing, #161), with Leaflet's own sums after a move: the projected place rounded, less
@@ -880,6 +943,9 @@
       }
     });
     var nudge = pinGeometry.nudgeInside(best.box, point, chart, MARKER_GAP);
+    // Then down below the filter bar if it is under it (#220: Anchorage 5 East couldn't be clicked).
+    nudge.y += pinGeometry.clearOfBars({ left: best.box.left + nudge.x, right: best.box.right + nudge.x,
+      top: best.box.top + nudge.y, bottom: best.box.bottom + nudge.y }, point, chart, chart.bars, MARKER_GAP);
     marker.side = best.side;
     marker.rows = best.rows;
     marker.nudge = { x: Math.round(nudge.x), y: Math.round(nudge.y) };
@@ -1179,6 +1245,44 @@
     timer = setTimeout(once, 1500);
   }
 
+  // ---------- Where an info box opens (#220) ----------
+  // A ship's popup and an item's card open above their ship or number when they fit there (as
+  // before), else below, right or left: the first side that fits in the chart's free room, clear of
+  // the panel, the bars, the buttons and the legend, slid sideways if needed (pins.js placeBox, tested in
+  // Node). Where no side has room (a phone's short chart), it may cover the attribution or the scale bar,
+  // never a button or a bar. The chart never moves for them. Before, Leaflet moved the chart to make room above, which it
+  // can't past the sheet's edge, so a box there stayed cut (owner, 6 Dec 2026).
+  var BOX_MARGIN = 8; // pixels kept from the room's edges and from everything over the chart
+  var SHIP_GAP = 26, CARD_GAP = 40; // anchor to box: the popup's offset (6 px, 20 px) and its tip (20 px)
+  function boxRoom() {
+    var size = map.getSize();
+    return {
+      room: { left: panelCover(), top: 0, right: size.x, bottom: size.y },
+      obstacles: chartBoxes(".chart-filter, .chart-focus, .chart-close, .chart-legend, " +
+        ".leaflet-control:not(.leaflet-control-attribution):not(.leaflet-control-scale)"),
+      // Only when no side has room clear of them (a phone's short chart): a box may cover these lines.
+      minor: chartBoxes(".leaflet-control-attribution, .leaflet-control-scale"),
+    };
+  }
+  // Leaflet has drawn the box above its anchor; move it where placeBox says, through the popup's own
+  // offset option and update() (public API), and point its tip at the anchor (style.css, --tip).
+  function placePopup(popup) {
+    var node = popup.getElement(), wrapper = node && node.querySelector(".leaflet-popup-content-wrapper");
+    if (!wrapper) return;
+    var chartBox = el.getBoundingClientRect(), shown = wrapper.getBoundingClientRect(), free = boxRoom();
+    var gap = node.classList.contains("chart-card") ? CARD_GAP : SHIP_GAP;
+    var spot = pinGeometry.placeBox(map.latLngToContainerPoint(popup.getLatLng()), { w: shown.width, h: shown.height },
+      gap, free.room, free.obstacles, BOX_MARGIN, free.minor);
+    node.classList.remove("is-below", "is-right", "is-left");
+    if (spot.side !== "above") node.classList.add("is-" + spot.side);
+    node.style.setProperty("--tip", Math.round(spot.tip) + "px");
+    var dx = Math.round(spot.left - (shown.left - chartBox.left)), dy = Math.round(spot.top - (shown.top - chartBox.top));
+    if (!dx && !dy) return; // above, where Leaflet put it: as before
+    popup.options.offset = L.point(popup.options.offset).add([dx, dy]);
+    popup.update();
+  }
+  map.on("popupopen", function (event) { placePopup(event.popup); });
+
   // ---------- Pin card ----------
   // A number clicked or tapped on the chart opens a small card next to it (#134): number,
   // severity, headline (always English; a Dutch item's source credited below it, #153), summary
@@ -1190,15 +1294,7 @@
   // left, the ship filter and the item line on top, the buttons on the right and the attribution
   // at the bottom. On a phone the bars on top hid the card's first lines (PR #136 screenshot).
   function cardRoom() {
-    var box = el.getBoundingClientRect(), top = 0, right = 0, bottom = 0;
-    [".chart-filter", ".chart-focus"].forEach(function (selector) {
-      var bar = frame.querySelector(selector);
-      if (bar && !bar.hidden && bar.offsetParent) top = Math.max(top, bar.getBoundingClientRect().bottom - box.top);
-    });
-    var zoom = el.querySelector(".leaflet-control-zoom");
-    if (zoom) right = box.right - zoom.getBoundingClientRect().left;
-    var attribution = el.querySelector(".leaflet-control-attribution");
-    if (attribution) bottom = box.bottom - attribution.getBoundingClientRect().top;
+    var box = el.getBoundingClientRect(), inset = chartInsets(), top = inset.top, right = inset.right, bottom = inset.bottom;
     // Below the card: its tip, the gap and the number itself (the card opens above the number).
     var room = { left: panelCover() + 12, top: top + 12, right: right + 8, bottom: bottom + 8 + 2 * NUM_HALF + 24 };
     room.height = Math.max(120, box.height - room.top - room.bottom - 30); // 30: the card's own margins and border
@@ -1242,8 +1338,7 @@
       minWidth: Math.min(220, room.width),
       maxHeight: room.height, // a taller card scrolls inside itself
       offset: [0, -20],
-      autoPanPaddingTopLeft: [room.left, room.top],
-      autoPanPaddingBottomRight: [room.right, room.bottom],
+      autoPan: false, // placed on the side that fits instead (placePopup, #220): the chart doesn't move
     }).setLatLng([callout.data.lat, callout.data.lon]).setContent(pinGeometry.cardHtml(callout.data, rank));
     cardRank = rank;
     card.on("remove", function () { card = null; frame.classList.remove("has-card"); });
@@ -1365,7 +1460,7 @@
     if (!shipLayer.hasLayer(found.marker)) found.marker.addTo(shipLayer); // even if filtered out
     revealChart();
     map.setView([found.ship.lat, found.ship.lon], 13.5, { animate: !reduceMotion });
-    found.marker.openPopup();
+    whenStill(function () { found.marker.openPopup(); }); // placed where the chart lands (#220)
     setHash("");
   }
 

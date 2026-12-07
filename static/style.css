@@ -1573,6 +1573,29 @@ html.chart-expanded {
   border-radius: var(--radius);
 }
 
+/* The tip points at the ship or number on whichever side the box opened (#220, map.js placePopup):
+   --tip is its place along that edge. Above (the default) it is Leaflet's own tip, slid to --tip. */
+.chart-popup .leaflet-popup-tip-container {
+  left: var(--tip, 50%);
+}
+
+.leaflet-popup.is-below .leaflet-popup-tip-container {
+  top: -20px;
+  transform: rotate(180deg);
+}
+
+.leaflet-popup.is-right .leaflet-popup-tip-container {
+  left: -10px;
+  top: calc(var(--tip) - 9px);
+  transform: rotate(90deg);
+}
+
+.leaflet-popup.is-left .leaflet-popup-tip-container {
+  left: calc(100% + 10px);
+  top: calc(var(--tip) - 9px);
+  transform: rotate(-90deg);
+}
+
 .chart-popup .leaflet-popup-content {
   margin: 0.9rem 1.1rem;
   font-size: 0.875rem;

@@ -1,7 +1,8 @@
 """The aisstream.io adapter (#156): about 10 minutes of AIS each morning, the Rotterdam area only.
 
 Permission: aisstream.io, 29 Nov 2026 (docs/permissions/2026-11-29-aisstream.md), with the owner's
-conditions: one connection of about 10 minutes each morning; the chart sheet only (SHEET_BBOX); a
+conditions: one connection of about 10 minutes each morning; the chart sheet only (LISTEN_BBOX: the
+sheet less 1.5 km on every side since #220); a
 non-commercial project; credit and a link to aisstream.io; **no ship ids shown or stored** (an MMSI is
 used only in memory, to join a ship's position and its static data); stop if aisstream objects.
 
@@ -69,6 +70,26 @@ NO_HEADING = 511
 CONNECT_TIMEOUT = 60.0  # seconds for TCP, TLS and the WebSocket upgrade answer (was 30 s, #207)
 RETRY_PAUSES = (30, 60)  # seconds before the 2nd and the 3rd try, after a failed connection (#207)
 
+# The area listened to (#220, owner's option (b), 6 Dec 2026): the chart's sheet less 1.5 km on every
+# side. A ship at the very edge of the sheet could never be shown whole, because the chart ends there.
+LISTEN_MARGIN_KM = 1.5
+_KM_PER_DEGREE = 111.32
+
+
+def _listen_bbox(margin_km: float) -> tuple[float, float, float, float]:
+    south, west, north, east = SHEET_BBOX
+    lat = margin_km / _KM_PER_DEGREE
+    lon = margin_km / (_KM_PER_DEGREE * math.cos(math.radians((south + north) / 2)))
+    return (round(south + lat, 4), round(west + lon, 4), round(north - lat, 4), round(east - lon, 4))
+
+
+LISTEN_BBOX = _listen_bbox(LISTEN_MARGIN_KM)  # (51.7535, 3.4219, 52.1465, 4.5981)
+
+
+def _listened(lat: float, lon: float) -> bool:
+    south, west, north, east = LISTEN_BBOX
+    return south <= lat <= north and west <= lon <= east
+
 
 class AisError(Exception):
     """aisstream refused or broke the connection (the message is aisstream's own, never the key)."""
@@ -78,7 +99,7 @@ class AisError(Exception):
 
 
 def subscription(key: str) -> dict:
-    south, west, north, east = SHEET_BBOX
+    south, west, north, east = LISTEN_BBOX
     return {"APIKey": key, "BoundingBoxes": [[[south, west], [north, east]]], "FilterMessageTypes": MESSAGE_TYPES}
 
 
@@ -259,7 +280,7 @@ def snapshot(seen: Ships, start: datetime, end: datetime, places) -> dict:
     vessels = []
     for ship in seen.by_id.values():
         kind = _kept(ship)
-        if kind is None:
+        if kind is None or not _listened(ship["lat"], ship["lon"]):
             continue
         place_id = place_for(ship["lat"], ship["lon"], places)
         vessels.append({

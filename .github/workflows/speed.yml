@@ -23,6 +23,7 @@ on:
       - tools/speed_compare.mjs
       - tools/check_map_input.mjs
       - tools/check_map_pins.py
+      - tools/check_info_boxes.mjs
       - tools/compare_screenshots.mjs
       - tools/compare_screenshots.py
       - tools/build_basemap.py
@@ -109,6 +110,41 @@ jobs:
       - name: Map input
         timeout-minutes: 15
         run: node tools/check_map_input.mjs "$RUNNER_TEMP/before" "$RUNNER_TEMP/after" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # Info boxes and full screen (#220), before and after: every ship and number clicked at the opening
+  # view, as it opens and in full screen, laptop (1440, 1280) and phone (390), on the sample day with
+  # the ship layer. tools/check_info_boxes.mjs, this branch's copy for both sites.
+  boxes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HAVEN_BROWSER: google-chrome
+      HAVEN_BROWSER_ARGS: --no-sandbox
+      BEFORE: origin/main
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # main too, for the "before" site
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install --require-hashes -r requirements.txt
+
+      - name: Build main and this branch, with the ship layer
+        run: |
+          python -m haven.render --briefs data/sample/briefs --out "$RUNNER_TEMP/after" --preview-ships
+          git worktree add "$RUNNER_TEMP/main" "$BEFORE"
+          (cd "$RUNNER_TEMP/main" && python -m haven.render --briefs data/sample/briefs --out "$RUNNER_TEMP/before" --preview-ships)
+          node -e "process.exit(globalThis.WebSocket ? 0 : 1)" || npm install --no-save ws@8.18.0
+          google-chrome --version
+
+      - name: Click every ship and number
+        timeout-minutes: 45
+        run: node tools/check_info_boxes.mjs "$RUNNER_TEMP/before" "$RUNNER_TEMP/after" | tee -a "$GITHUB_STEP_SUMMARY"
 
   # Which numbered pins fit at the opening view (#85), before and after, at both laptop sizes
   # (owner, PR #136): tools/check_map_pins.py, this branch's copy for both sites, every place
