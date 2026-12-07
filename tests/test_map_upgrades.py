@@ -175,11 +175,13 @@ def test_the_card_keeps_clear_of_the_bars_on_top_and_the_buttons_on_the_right():
     # close button and the start of its headline were hidden (screenshot on PR #136, 24 Nov 2026).
     pick = block("Pin card")
     room = pick[pick.index("function cardRoom()"):pick.index("function openCard(")]
-    assert ".chart-filter" in room and ".chart-focus" in room  # the bars on top of the chart
-    assert ".leaflet-control-zoom" in room                     # the buttons on the right
-    assert "maxHeight: room.height" in pick                    # never taller than the room left
-    assert "autoPanPaddingTopLeft: [room.left, room.top]" in pick
-    assert "autoPanPaddingBottomRight: [room.right, room.bottom]" in pick
+    assert "chartInsets()" in room  # the bars and buttons, measured in one place since #220
+    insets = MAP_JS[MAP_JS.index("function chartInsets()"):MAP_JS.index("function boundsOf(")]
+    assert ".chart-filter" in insets and ".chart-focus" in insets  # the bars on top of the chart
+    assert ".leaflet-control-zoom" in insets                       # the buttons on the right
+    assert "maxHeight: room.height" in pick                        # never taller than the room left
+    # Since #220 the card opens on the side that fits (placePopup) instead of moving the chart.
+    assert "autoPan: false" in pick and "placePopup(" in MAP_JS
 
 
 def test_on_a_phone_the_card_summary_is_cut_to_three_lines():

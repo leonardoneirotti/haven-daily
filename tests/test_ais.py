@@ -10,6 +10,7 @@ test touches the network: the WebSocket is a fake socket.
 """
 
 import json
+import math
 import struct
 from datetime import datetime, timezone
 from pathlib import Path
@@ -79,11 +80,35 @@ def snapshot_of(messages=MESSAGES):
 # --- the subscription -----------------------------------------------------------------------------
 
 
-def test_the_subscription_asks_for_the_chart_sheet_and_two_message_types_only():
+def test_the_subscription_asks_for_the_listen_area_and_two_message_types_only():
     sub = ais.subscription("invented-key")
-    south, west, north, east = SHEET_BBOX
+    south, west, north, east = ais.LISTEN_BBOX
     assert sub == {"APIKey": "invented-key", "BoundingBoxes": [[[south, west], [north, east]]],
                    "FilterMessageTypes": ["PositionReport", "ShipStaticData"]}
+
+
+def test_the_listen_area_is_the_chart_sheet_less_1_5_km_on_every_side():
+    # #220, owner's option (b), 6 Dec 2026: a ship at the very edge of the sheet could never be shown
+    # whole (the chart ends there), so ships are collected 1.5 km inside it, from the next morning on.
+    assert ais.LISTEN_MARGIN_KM == 1.5
+    south, west, north, east = SHEET_BBOX
+    lat_km = 111.32
+    lon_km = 111.32 * math.cos(math.radians((south + north) / 2))
+    expected = (round(south + 1.5 / lat_km, 4), round(west + 1.5 / lon_km, 4),
+                round(north - 1.5 / lat_km, 4), round(east - 1.5 / lon_km, 4))
+    assert ais.LISTEN_BBOX == expected
+    assert ais.LISTEN_BBOX == (51.7535, 3.4219, 52.1465, 4.5981)
+
+
+def test_a_ship_outside_the_listen_area_is_left_out():
+    # aisstream sends only positions inside the box; a ship whose position is outside it anyway (6 Dec:
+    # FLAG FILIA at 4.6166 E, 230 m from the sheet's east edge) is not kept.
+    edge = [position(244000008, 51.80188, 4.61664, nav=0), static(244000008, 71, name="INVENTED EDGE")]
+    _, snap = snapshot_of(MESSAGES + edge)
+    assert "INVENTED EDGE" not in [v["name"] for v in snap["vessels"]]
+    _, inner = snapshot_of(MESSAGES + [position(244000008, 51.80188, 4.59, nav=0),
+                                       static(244000008, 71, name="INVENTED EDGE")])
+    assert "INVENTED EDGE" in [v["name"] for v in inner["vessels"]]
 
 
 def test_about_ten_minutes_each_morning():
