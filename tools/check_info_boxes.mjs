@@ -69,8 +69,14 @@ await new Promise((ok) => ws.addEventListener("open", ok));
 let nextId = 1;
 const pending = new Map();
 const pauses = new Map(); // sessionId -> waiting for Debugger.paused
+const pageErrors = new Map(); // sessionId -> the page's uncaught script errors
 ws.addEventListener("message", (event) => {
   const msg = JSON.parse(event.data);
+  if (msg.method === "Runtime.exceptionThrown" && msg.sessionId) {
+    const d = msg.params.exceptionDetails, where = d.url ? ` (${d.url.split("/").pop()}:${d.lineNumber + 1})` : "";
+    if (!pageErrors.has(msg.sessionId)) pageErrors.set(msg.sessionId, []);
+    pageErrors.get(msg.sessionId).push(((d.exception && d.exception.description) || d.text).split(/\r?\n/)[0] + where);
+  }
   if (msg.method === "Debugger.paused" && pauses.has(msg.sessionId)) pauses.get(msg.sessionId)(msg.params.callFrames);
   if (msg.id && pending.has(msg.id)) {
     const { ok, fail } = pending.get(msg.id);
@@ -181,7 +187,11 @@ async function open(which, device, mode) {
     await click(Math.round(b.x), Math.round(b.y));
     await sleep(1500);
   }
-  return { s, ev, click, close: () => send("Target.closeTarget", { targetId }) };
+  // Where the page is: in full screen or not, the chart's size, the zoom and the smallest zoom.
+  const state = await ev(`(() => { const f = document.querySelector(".chart-frame"), m = document.getElementById("port-map");
+    return { full: !!document.fullscreenElement, expanded: f.classList.contains("is-expanded"), w: m.clientWidth, h: m.clientHeight,
+      zoom: +__map.getZoom().toFixed(2), min: +__map.getMinZoom().toFixed(2) }; })()`);
+  return { s, ev, click, state, errors: () => pageErrors.get(sessionId) || [], close: () => send("Target.closeTarget", { targetId }) };
 }
 
 // The ships at the opening view: where they are, whether a click reaches them, how close to the edge.
@@ -201,10 +211,13 @@ const SHEET_ON_SCREEN = `(() => { const a = __map.latLngToContainerPoint([${SHEE
 async function check(which, device, mode) {
   console.error(`${which}, ${device}, ${mode}: opening`); // progress, to the log only
   const tab = await open(which, device, mode);
+  console.error(`  page: ${JSON.stringify(tab.state)}`); // in full screen or not, size, zoom, smallest zoom
+  const fullNow = tab.state.full || tab.state.expanded;
   const home = await tab.ev(`({ c: __map.getCenter(), z: __map.getZoom() })`);
   const reset = `(() => { __map.closePopup(); __map.setView([${home.c.lat}, ${home.c.lng}], ${home.z}, { animate: false }); return 1; })()`;
   const result = { which, device, mode, zoom: +home.z.toFixed(2), ships: 0, shipsCut: 0, shipsCovered: 0, numbers: 0, cardsCut: 0,
-    cardsCovered: 0, cardsNotOpened: 0, shipsNotWhole: 0, shipsOff: 0, emptyBandsPx: 0, problems: [] };
+    cardsCovered: 0, cardsNotOpened: 0, shipsNotWhole: 0, shipsOff: 0, emptyBandsPx: 0, problems: [],
+    minZoom: tab.state.min, full: fullNow, errors: [] };
   const ships = await tab.ev(SHIPS);
   result.shipsNotWhole = ships.filter((x) => x.edge >= 0 && x.edge < x.half).length;
   result.shipsOff = ships.filter((x) => x.edge < 0).length;
@@ -246,6 +259,9 @@ async function check(which, device, mode) {
     if (m.covered) result.cardsCovered++;
     if (m.cut || m.covered) result.problems.push(`card ${rank}: ${m.cut ? `cut ${m.cutPx} px` : ""} ${m.under.join(", ")}`.trim());
   }
+  result.errors = tab.errors(); // a script error on the page is a problem whatever the counts say
+  for (const error of result.errors) result.problems.push(`page error: ${error}`);
+  if (result.errors.length) console.error(`  page errors: ${result.errors.join(" | ")}`);
   await tab.close();
   return result;
 }
@@ -272,6 +288,9 @@ const rows = [
   ["Ships off the chart at the opening view", (r) => r.shipsOff],
   ["Empty bands past the sheet (px)", (r) => r.emptyBandsPx],
   ["Opening zoom", (r) => r.zoom],
+  ["Smallest zoom", (r) => r.minZoom],
+  ["In full screen (or expanded)", (r) => (r.full ? "yes" : "no")],
+  ["Script errors on the page", (r) => r.errors.length],
 ];
 const lines = ["### Info boxes and full screen (#220): main → this branch", ""];
 for (const device of Object.keys(DEVICES).filter((x) => !only[0] || x === only[0])) {
@@ -280,6 +299,7 @@ for (const device of Object.keys(DEVICES).filter((x) => !only[0] || x === only[0
     lines.push(`**${device}, ${mode}**`, "", "| | main | branch |", "|---|---|---|");
     for (const [label, get] of rows) lines.push(`| ${label} | ${get(before)} | ${get(after)} |`);
     if (after.problems.length) lines.push("", "Branch: " + after.problems.join("; "));
+    if (before.errors.length) lines.push("", "Main: " + before.errors.map((e) => `page error: ${e}`).join("; "));
     lines.push("");
   }
 }
