@@ -80,7 +80,7 @@ def clear(box, other, margin=MARGIN):
 @needs_node
 def test_above_stays_the_default_and_is_unchanged_when_it_fits():
     placed = place({"x": 900, "y": 500})
-    assert placed == {"side": "above", "left": 780, "top": 304, "tip": 120, "fits": True}
+    assert placed == {"side": "above", "left": 780, "top": 304, "tip": 120, "fits": True, "overMinor": False}
 
 
 @needs_node
@@ -151,6 +151,58 @@ def test_when_nothing_fits_the_box_still_starts_inside_the_room():
     placed = place({"x": 100, "y": 75}, room=tiny)
     assert placed["fits"] is False
     assert placed["left"] >= MARGIN and placed["top"] >= MARGIN
+
+
+# A phone's chart (390 x 549 in the Map view): the filter bar on top, the attribution and the scale bar
+# along the bottom, the buttons on the right. The box check in Actions (7 Dec 2026) found 5 ship popups
+# where no side had room clear of all of them: 4 covered the attribution or the scale bar and 1 the
+# zoom buttons. The attribution and the scale bar may be covered while a box is open; the buttons and
+# the bars never.
+PHONE_ROOM = {"left": 0, "top": 0, "right": 390, "bottom": 549}
+PHONE_BAR = {"left": 8, "top": 8, "right": 382, "bottom": 52}
+PHONE_BUTTONS = {"left": 346, "top": 372, "right": 382, "bottom": 500}
+PHONE_ATTRIBUTION = {"left": 110, "top": 531, "right": 390, "bottom": 549}
+PHONE_SCALE = {"left": 8, "top": 515, "right": 90, "bottom": 541}
+PHONE_BOX = {"w": 240, "h": 250}
+
+
+def place_phone(anchor):
+    args = ", ".join(json.dumps(a) for a in (anchor, PHONE_BOX, GAP, PHONE_ROOM, [PHONE_BAR, PHONE_BUTTONS], MARGIN,
+                                              [PHONE_ATTRIBUTION, PHONE_SCALE]))
+    return js(f"P.placeBox({args})")
+
+
+@needs_node
+def test_on_a_phone_a_box_may_cover_the_attribution_when_nothing_else_has_room():
+    placed = place_phone({"x": 190, "y": 262})  # above: under the filter bar; below: over the attribution
+    box = box_of(placed, PHONE_BOX)
+    assert placed["fits"] and placed["side"] == "below" and placed["overMinor"] is True
+    assert inside(box, PHONE_ROOM) and clear(box, PHONE_BAR) and clear(box, PHONE_BUTTONS)
+
+
+@needs_node
+def test_a_box_that_fits_clear_of_everything_is_placed_as_before():
+    placed = place_phone({"x": 190, "y": 345})  # above fits clear of the bar and of the bottom strip
+    assert placed["side"] == "above" and placed["fits"] and placed["overMinor"] is False
+    assert placed == dict(place({"x": 190, "y": 345}, size=PHONE_BOX, room=PHONE_ROOM,
+                                obstacles=[PHONE_BAR, PHONE_BUTTONS, PHONE_ATTRIBUTION, PHONE_SCALE]), overMinor=False)
+
+
+@needs_node
+def test_a_box_never_covers_the_buttons_even_on_the_second_try():
+    for x in range(30, 345, 15):
+        for y in range(70, 510, 15):
+            placed = place_phone({"x": x, "y": y})
+            if placed["fits"]:
+                box = box_of(placed, PHONE_BOX)
+                assert clear(box, PHONE_BAR) and clear(box, PHONE_BUTTONS), (x, y, placed)
+
+
+def test_map_js_lets_boxes_cover_only_the_attribution_and_the_scale_bar():
+    room = map_function("boxRoom")
+    assert "minor: chartBoxes(\".leaflet-control-attribution, .leaflet-control-scale\")" in room
+    assert ".leaflet-control:not(.leaflet-control-attribution):not(.leaflet-control-scale)" in room
+    assert "free.obstacles, BOX_MARGIN, free.minor)" in map_function("placePopup")
 
 
 @needs_node

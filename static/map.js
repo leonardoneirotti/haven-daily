@@ -1249,7 +1249,8 @@
   // A ship's popup and an item's card open above their ship or number when they fit there (as
   // before), else below, right or left: the first side that fits in the chart's free room, clear of
   // the panel, the bars, the buttons and the legend, slid sideways if needed (pins.js placeBox, tested in
-  // Node). The chart never moves for them. Before, Leaflet moved the chart to make room above, which it
+  // Node). Where no side has room (a phone's short chart), it may cover the attribution or the scale bar,
+  // never a button or a bar. The chart never moves for them. Before, Leaflet moved the chart to make room above, which it
   // can't past the sheet's edge, so a box there stayed cut (owner, 6 Dec 2026).
   var BOX_MARGIN = 8; // pixels kept from the room's edges and from everything over the chart
   var SHIP_GAP = 26, CARD_GAP = 40; // anchor to box: the popup's offset (6 px, 20 px) and its tip (20 px)
@@ -1257,7 +1258,10 @@
     var size = map.getSize();
     return {
       room: { left: panelCover(), top: 0, right: size.x, bottom: size.y },
-      obstacles: chartBoxes(".chart-filter, .chart-focus, .chart-close, .chart-legend, .leaflet-control"),
+      obstacles: chartBoxes(".chart-filter, .chart-focus, .chart-close, .chart-legend, " +
+        ".leaflet-control:not(.leaflet-control-attribution):not(.leaflet-control-scale)"),
+      // Only when no side has room clear of them (a phone's short chart): a box may cover these lines.
+      minor: chartBoxes(".leaflet-control-attribution, .leaflet-control-scale"),
     };
   }
   // Leaflet has drawn the box above its anchor; move it where placeBox says, through the popup's own
@@ -1268,7 +1272,7 @@
     var chartBox = el.getBoundingClientRect(), shown = wrapper.getBoundingClientRect(), free = boxRoom();
     var gap = node.classList.contains("chart-card") ? CARD_GAP : SHIP_GAP;
     var spot = pinGeometry.placeBox(map.latLngToContainerPoint(popup.getLatLng()), { w: shown.width, h: shown.height },
-      gap, free.room, free.obstacles, BOX_MARGIN);
+      gap, free.room, free.obstacles, BOX_MARGIN, free.minor);
     node.classList.remove("is-below", "is-right", "is-left");
     if (spot.side !== "above") node.classList.add("is-" + spot.side);
     node.style.setProperty("--tip", Math.round(spot.tip) + "px");

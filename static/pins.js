@@ -172,12 +172,28 @@
   //   anchor: {x, y} on the chart; size: {w, h} of the box; gap: px from the anchor to the box (tip
   //   included); room: the free area {left, top, right, bottom} (right of the panel); obstacles: boxes
   //   drawn over the chart (bars, buttons, legend); margin: px kept from the room's edges and obstacles.
-  // Returns {side, left, top, tip, fits}: the box's top-left corner and the tip's place along its edge
-  // (x for above and below, y for right and left). If no side fits, the side with the most room, kept
-  // inside the room as far as it goes, and fits: false (an item's card then scrolls inside itself).
+  //   minor (optional): what a box may cover when nothing else has room (the attribution, the scale bar):
+  //   first every side clear of obstacles and minor alike, then every side clear of the obstacles only.
+  // Returns {side, left, top, tip, fits, overMinor}: the box's top-left corner and the tip's place along
+  // its edge (x for above and below, y for right and left); overMinor when it covers a minor one. If no
+  // side fits, the side with the most room, kept inside the room as far as it goes, and fits: false (an
+  // item's card then scrolls inside itself).
   var TIP_INSET = 16;
   var BOX_SIDES = ["above", "below", "right", "left"];
-  function placeBox(anchor, size, gap, room, obstacles, margin) {
+  function placeBox(anchor, size, gap, room, obstacles, margin, minor) {
+    obstacles = obstacles || [];
+    minor = minor || [];
+    var found = firstSideThatFits(anchor, size, gap, room, obstacles.concat(minor), margin);
+    if (found) return found;
+    found = minor.length ? firstSideThatFits(anchor, size, gap, room, obstacles, margin) : null;
+    if (found) {
+      found.overMinor = true;
+      return found;
+    }
+    return mostRoom(anchor, size, gap, room, margin);
+  }
+  // The first side, in BOX_SIDES' order, where the box fits inside the room and clear of the obstacles.
+  function firstSideThatFits(anchor, size, gap, room, obstacles, margin) {
     var minX = room.left + margin, maxX = room.right - margin - size.w;
     var minY = room.top + margin, maxY = room.bottom - margin - size.h;
     var clearOf = function (box) {
@@ -206,10 +222,15 @@
         var v = tries[j];
         var box = across ? { left: v, top: fixed, right: v + size.w, bottom: fixed + size.h } :
           { left: fixed, top: v, right: fixed + size.w, bottom: v + size.h };
-        if (clearOf(box)) return { side: side, left: box.left, top: box.top, tip: at - v, fits: true };
+        if (clearOf(box)) return { side: side, left: box.left, top: box.top, tip: at - v, fits: true, overMinor: false };
       }
     }
-    // Nothing fits: the side with the most room for the box, inside the room as far as it goes.
+    return null;
+  }
+  // Nothing fits: the side with the most room for the box, inside the room as far as it goes.
+  function mostRoom(anchor, size, gap, room, margin) {
+    var minX = room.left + margin, maxX = room.right - margin - size.w;
+    var minY = room.top + margin, maxY = room.bottom - margin - size.h;
     var space = {
       above: (anchor.y - gap - room.top) / size.h, below: (room.bottom - anchor.y - gap) / size.h,
       right: (room.right - anchor.x - gap) / size.w, left: (anchor.x - gap - room.left) / size.w,
@@ -221,7 +242,8 @@
     left = Math.round(Math.max(minX, Math.min(left, maxX)));
     top = Math.round(Math.max(minY, Math.min(top, maxY)));
     var along = wide ? anchor.x - left : anchor.y - top, edge = wide ? size.w : size.h;
-    return { side: most, left: left, top: top, tip: Math.max(TIP_INSET, Math.min(along, edge - TIP_INSET)), fits: false };
+    return { side: most, left: left, top: top, tip: Math.max(TIP_INSET, Math.min(along, edge - TIP_INSET)), fits: false,
+      overMinor: false };
   }
 
   // A ship's popup on the chart (#185): only what the snapshot knows. An empty field is left out (no
