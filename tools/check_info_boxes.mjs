@@ -131,7 +131,9 @@ const GEOMETRY = `(() => {
     frame.querySelectorAll(sel).forEach((e) => {
       if (!shown(e)) return;
       const b = box(e); // only what is over the chart
-      if (b.r > c.left && b.l < c.right && b.b > c.top && b.t < c.bottom) over.push([sel, b]);
+      // A Leaflet control by its own name (zoom buttons, attribution, scale bar, "whole port", full screen).
+      const name = sel === ".leaflet-control" ? "." + ([...e.classList].find((k) => k !== "leaflet-control" && k !== "leaflet-bar") || "leaflet-control") : sel;
+      if (b.r > c.left && b.l < c.right && b.b > c.top && b.t < c.bottom) over.push([name, b]);
     });
   }
   return { vis, over };
@@ -215,7 +217,7 @@ async function check(which, device, mode) {
   const fullNow = tab.state.full || tab.state.expanded;
   const home = await tab.ev(`({ c: __map.getCenter(), z: __map.getZoom() })`);
   const reset = `(() => { __map.closePopup(); __map.setView([${home.c.lat}, ${home.c.lng}], ${home.z}, { animate: false }); return 1; })()`;
-  const result = { which, device, mode, zoom: +home.z.toFixed(2), ships: 0, shipsCut: 0, shipsCovered: 0, numbers: 0, cardsCut: 0,
+  const result = { which, device, mode, zoom: +home.z.toFixed(2), tapped: 0, noBox: 0, ships: 0, shipsCut: 0, shipsCovered: 0, numbers: 0, cardsCut: 0,
     cardsCovered: 0, cardsNotOpened: 0, shipsNotWhole: 0, shipsOff: 0, emptyBandsPx: 0, problems: [],
     minZoom: tab.state.min, full: fullNow, errors: [] };
   const ships = await tab.ev(SHIPS);
@@ -232,7 +234,8 @@ async function check(which, device, mode) {
     const pop = await tab.ev(`(() => { const p = document.querySelector(".leaflet-popup:not(.chart-card)"); if (!p) return null;
       const w = p.querySelector(".leaflet-popup-content-wrapper").getBoundingClientRect();
       return { l: w.left, t: w.top, r: w.right, b: w.bottom }; })()`);
-    if (!pop) continue;
+    result.tapped++;
+    if (!pop) { result.noBox++; continue; }
     result.ships++;
     const m = measure(pop, await tab.ev(GEOMETRY));
     if (m.cut) result.shipsCut++;
@@ -277,7 +280,9 @@ for (const device of Object.keys(DEVICES).filter((x) => !only[0] || x === only[0
 }
 
 const rows = [
-  ["Ship popups clicked", (r) => r.ships],
+  ["Ships clicked", (r) => r.tapped],
+  ["… no box opened", (r) => r.noBox],
+  ["Ship popups measured", (r) => r.ships],
   ["… cut by the chart's edge", (r) => r.shipsCut],
   ["… under the panel, a bar or a button", (r) => r.shipsCovered],
   ["Numbers clicked", (r) => r.numbers],

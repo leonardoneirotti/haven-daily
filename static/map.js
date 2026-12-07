@@ -46,7 +46,7 @@
   // on the chart (#81) gets a short strip below the panel; panelCover() is 0 there, so the
   // strip simply fits the same views. Wide screens look the same on every day (#138).
   var bbox = basemap.bbox; // south, west, north, east
-  var sheet = L.latLngBounds([bbox[0], bbox[1]], [bbox[2], bbox[3]]);
+  var sheetBounds = L.latLngBounds([bbox[0], bbox[1]], [bbox[2], bbox[3]]);
   var panel = document.querySelector(".panel");
   var frame = el.parentNode; // .chart-frame: what goes full screen (#134)
   // A phone, at the same width as style.css's phone rules: the bottom item card and the controls kept
@@ -114,12 +114,12 @@
     zoomSnap: 0, // flying to an item lands exactly
     zoomDelta: 1, // buttons, double-click and keys: one level a step (#111; was 0.5)
     maxZoom: 15,
-    maxBounds: sheet,
+    maxBounds: sheetBounds,
     // The edges give a little while dragging and spring back on release, so the chart shows it
     // is at an edge instead of seeming stuck (#111; was 1, a hard stop).
     maxBoundsViscosity: 0.8,
   });
-  map.setMinZoom(map.getBoundsZoom(sheet, true)); // smallest zoom that stays inside the sheet
+  map.setMinZoom(map.getBoundsZoom(sheetBounds, true)); // smallest zoom that stays inside the sheet
 
   // West of the sheet there is only open sea. On wide screens the chart may move past the
   // sheet's western edge by the width of the panel, so a pin at the outer anchorages can sit
@@ -275,7 +275,7 @@
     }
     map.invalidateSize(); // keeps the centre where it was
     // The smallest zoom that stays inside the sheet, for this size: no empty bands past the sheet (#220).
-    map.setMinZoom(map.getBoundsZoom(sheet, true));
+    map.setMinZoom(map.getBoundsZoom(sheetBounds, true));
     if (home) goHome(false);
   }
   function expand() {
@@ -422,7 +422,7 @@
     ty += tankNumbers[t + 1];
     tanks.push({ x: columnX0 + tx * columnStep, y: rowY[ty], r: tankNumbers[t + 2] });
   }
-  var worldPerMetre = 256 / (2 * Math.PI * 6378137 * Math.cos((sheet.getCenter().lat * Math.PI) / 180));
+  var worldPerMetre = 256 / (2 * Math.PI * 6378137 * Math.cos((sheetBounds.getCenter().lat * Math.PI) / 180));
 
   var WATER_MARGIN = 0.25; // worked out for the view plus this much of its size on each side
 
@@ -668,7 +668,7 @@
   // Hulls seen from above (shapes from haven/render.py), turned to the heading and
   // drawn at the ship's real length (see .ship svg in style.css). The deck shows the
   // type. Ships under way trail a wake that grows with speed; anchored ships are hollow.
-  var shapes = data.ship_shapes;
+  var shipShapes = data.ship_shapes;
   function shipIcon(ship) {
     var classes = "ship ship-" + ship.status;
     if (ship.news_severity) classes += " is-linked sev-" + ship.news_severity;
@@ -683,7 +683,7 @@
       html:
         '<svg viewBox="-6 -12 12 24" style="--heading:' + ship.heading + "deg;--length-m:" + ship.length_m +
         '" aria-hidden="true"><circle class="ring" r="15"/>' + wake +
-        '<path class="hull" d="' + shapes.hull + '"/><path class="deck" d="' + shapes.decks[ship.type] + '"/></svg>',
+        '<path class="hull" d="' + shipShapes.hull + '"/><path class="deck" d="' + shipShapes.decks[ship.type] + '"/></svg>',
     });
   }
 
@@ -703,7 +703,7 @@
   var SHIP_LAPTOP_NEAR = 39, SHIP_LAPTOP_FAR = 28, SHIP_PHONE_NEAR = 32, SHIP_PHONE_FAR = 24;
   var SHIP_FILL_OPACITY = 0.6; // the numbers are solid: a ship never competes with them
   var phoneShips = window.matchMedia && window.matchMedia("(max-width: 40rem)").matches;
-  var hullPath = layerView && window.Path2D ? new Path2D(shapes.hull) : null;
+  var hullPath = layerView && window.Path2D ? new Path2D(shipShapes.hull) : null;
   var shipColours = null;
   function shipColour(type) {
     shipColours = shipColours || { container: token("--ship-container"), tanker: token("--ship-tanker"),

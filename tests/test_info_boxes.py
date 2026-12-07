@@ -242,6 +242,17 @@ def test_placing_a_box_can_not_set_off_another_placement():
     assert leaflet.count('fire("popupopen"') == add.count('fire("popupopen"') == 2
 
 
+def test_no_name_is_declared_twice_at_the_top_of_map_js():
+    # The bug the box check found in Actions (7 Dec 2026): `var sheet` was the chart's bounds (top of
+    # map.js) and again the phone's bottom card (null until a card opens). One function, one variable:
+    # by the time full screen opened, `sheet` was null, afterResize threw in getBoundsZoom(null) and
+    # full screen kept the old zoom, with empty bands. Each top-level name must mean one thing.
+    names = re.findall(r"(?m)^  (?:var|function) ([A-Za-z_$][\w$]*)", MAP_JS)
+    twice = sorted({name for name in names if names.count(name) > 1})
+    assert twice == []
+    assert "map.setMinZoom(map.getBoundsZoom(sheetBounds, true));" in MAP_JS  # in afterResize too
+
+
 @needs_node
 def test_when_no_side_fits_the_choice_is_made_once_and_never_flips():
     # placeBox tries each side once, in a fixed order, and returns: the same question gives the same
