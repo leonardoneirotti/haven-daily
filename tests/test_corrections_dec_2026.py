@@ -53,3 +53,17 @@ def test_the_restored_and_merged_pin_notices():
     assert not {PIN + "16891", PIN + "16893", PIN + "16895"} & set(urls("2026-12-04"))
     for day in ("2026-12-05", "2026-12-06"):
         assert PIN + "16892" not in [entry["url"] for entry in stored(day)["still_in_effect"]]
+
+
+def test_the_dutch_hydrogen_fire_notice_of_7_december_has_an_english_title():
+    # #222: pin-16904 is in Dutch but came in as English (PIN's source language), so it had no English
+    # title and no "Read in English" link. Corrected with the fallback title (#155): no AI call.
+    from haven import render
+    from haven.summarise import title_from_summary
+
+    brief = stored("2026-12-07")
+    fire = next(item for item in brief["items"] if item["url"] == PIN + "16904")
+    assert fire["language"] == "nl" and fire["headline"] == "Waterstofbrand leidingstraat Maasvlakte 2"
+    assert fire["headline_en"] == title_from_summary(fire["summary"])
+    assert render.has_english_title(fire)
+    assert len(brief["corrections"]) == 1 and "marked English" in brief["corrections"][0]["note"]

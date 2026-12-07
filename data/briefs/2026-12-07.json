@@ -33,7 +33,12 @@
     }
   },
   "built_at": "2026-12-07T06:36:57+01:00",
-  "corrections": [],
+  "corrections": [
+    {
+      "at": "2026-12-07T13:43:05+01:00",
+      "note": "The Maasvlakte hydrogen fire notice is in Dutch but was marked English, so it showed its Dutch title and no English link; it now has an English title (the first sentence of our summary) and a 'Read in English' link."
+    }
+  ],
   "date": "2026-12-07",
   "items": [
     {
@@ -45,8 +50,9 @@
         "Maasvlakte II"
       ],
       "headline": "Waterstofbrand leidingstraat Maasvlakte 2",
+      "headline_en": "A hydrogen pipeline leak at Maasvlakte 2 has caused an invisible but very hot fire that cannot be shut off",
       "impact": "Truck access to and from Maasvlakte could be fully blocked, so pickups, deliveries and staff changes may be disrupted until the pipeline is made safe. Planners could expect lasting access problems and may need to inform drivers and suppliers.",
-      "language": "en",
+      "language": "nl",
       "map": {
         "label": "Maasvlakte II",
         "lat": 51.9552,
