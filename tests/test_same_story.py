@@ -84,6 +84,21 @@ def test_the_same_tunnel_on_other_days_or_at_other_places_stays_apart():
                                           place=None))
 
 
+def test_a_date_without_a_time_is_amsterdam_and_never_stops_the_run():
+    # 8 Dec 2026: the morning run stopped ("can't subtract offset-naive and offset-aware datetimes"). A page
+    # source gives a date alone (Contargo: "2026-12-03", the 4 Dec item at ECT Delta), which has no time
+    # zone; an item at the same place with a full time made same_story subtract the two. No time zone means
+    # Amsterdam time, as in carry.py and the relevance filter.
+    dated = item("A fault has closed the Botlektunnel (A15).", published="2026-12-01", url="https://example.com/a")
+    timed = item("The Botlektunnel (A15) is closed by a malfunction.", published="2026-12-01T07:00:00+01:00",
+                 url="https://example.com/b", source="Another source")
+    assert stories.same_story(dated, timed) and stories.same_story(timed, dated)
+    later = dict(timed, published="2026-12-03T07:00:00+01:00")
+    assert not stories.same_story(dated, later)
+    merged, count = stories.merge_same_stories([timed, dated, later])
+    assert count == 1 and len(merged) == 2
+
+
 def test_the_same_closure_twice_is_one_story_and_the_more_severe_is_kept():
     a = item("A fault has closed the Botlektunnel (A15).", severity="medium", url="https://example.com/a")
     b = item("The Botlektunnel (A15) is closed by a malfunction; traffic is gridlocked.", severity="high",
