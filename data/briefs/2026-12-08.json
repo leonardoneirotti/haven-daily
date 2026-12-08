@@ -42,6 +42,10 @@
     {
       "at": "2026-12-08T10:43:39+01:00",
       "note": "Published late: the morning run at 06:25 stopped on a program error (a date without a time from one source), so this brief was built at 10:41, after the fix."
+    },
+    {
+      "at": "2026-12-08T18:15:30+01:00",
+      "note": "Reports that said the same thing are now one card, and each effect of the Maasvlakte hydrogen fire shows its latest state (terminals working again, roads open except the Prinses Máximaweg); the Hinterland visibility notice now shows that it ended at 20:13 on 7 December. Still in effect no longer says the hydrogen fire cannot be shut off: it was reported out at 07:52 on 8 December, the pipeline is expected to be hydrogen-free today (Tue 8 Dec) and the Prinses Máximaweg is still closed; the pipeline card's title now says the same."
     }
   ],
   "date": "2026-12-08",
@@ -53,6 +57,44 @@
         "Truck pickups",
         "Rail",
         "Maasvlakte"
+      ],
+      "also": [
+        {
+          "source": "RTV Rijnmond",
+          "url": "https://www.rijnmond.nl/nieuws/2293735/maasvlakte-volledig-dicht-na-brand-in-gasleiding-bedrijven-urenlang-niet-bereikbaar"
+        },
+        {
+          "source": "RTV Rijnmond",
+          "url": "https://www.rijnmond.nl/nieuws/2293765/onzichtbare-vlammen-tot-2000-graden-zo-pakt-de-brandweer-een-waterstofbrand-aan"
+        },
+        {
+          "source": "RTV Rijnmond",
+          "url": "https://www.rijnmond.nl/nieuws/2293761/maasvlakte-nog-lang-dicht-dit-zijn-de-gevolgen-voor-het-verkeer"
+        },
+        {
+          "source": "RTV Rijnmond",
+          "url": "https://www.rijnmond.nl/nieuws/2293772/lees-terug-n15-na-uren-open-voor-verkeer-maasvlakte-weer-bereikbaar"
+        },
+        {
+          "source": "RTV Rijnmond",
+          "url": "https://www.rijnmond.nl/nieuws/2293906/waterstofbrand-maasvlakte-veroorzaakt-door-graafwerkzaamheden"
+        },
+        {
+          "source": "PortsEurope",
+          "url": "https://www.portseurope.com/hydrogen-pipeline-fire-shuts-rotterdams-maasvlakte/"
+        },
+        {
+          "source": "RTV Rijnmond",
+          "url": "https://www.rijnmond.nl/nieuws/2293942/geen-luchtalarm-vanwege-waterstofbrand-wel-nl-alert"
+        },
+        {
+          "source": "RTV Rijnmond",
+          "url": "https://www.rijnmond.nl/nieuws/2293960/lees-terug-wegen-weer-open-op-maasvlakte-brand-gaat-komende-nacht-pas-uit"
+        },
+        {
+          "source": "RTV Rijnmond",
+          "url": "https://www.rijnmond.nl/nieuws/2293887/waarom-duurt-een-waterstofbrand-zo-lang-vijf-vragen-na-de-afsluiting-van-de-maasvlakte"
+        }
       ],
       "headline": "Update: Maasvlakte accessible to traffic again",
       "impact": "Delays that built up in container handling and maritime traffic could clear gradually as terminals restart. Truck pickups may still be affected by the closed Prinses Máximaweg, so planners could check the latest road status before dispatching.",
@@ -136,6 +178,14 @@
         "Sea access",
         "Maasvlakte"
       ],
+      "earlier_notices": [
+        {
+          "headline": "Visibility Arrangement Hinterland - Activate",
+          "published": "2026-12-07T16:59:42+01:00",
+          "severity": "high",
+          "url": "https://pin.portofrotterdam.com/pin-16909"
+        }
+      ],
       "headline": "Visibility Arrangement - De-activate",
       "impact": "The visibility measure is over, so any limits on vessel movements it caused may no longer apply. Planners could check with the Harbour Coordination Center before relying on revised schedules.",
       "language": "en",
@@ -151,41 +201,12 @@
       "severity": "low",
       "source": "PIN notices to shipping",
       "strike": null,
-      "summary": "Port authorities ended the reduced-visibility arrangement on the evening of 7 December. The end covers Maasvlakte 1 and 2, both Europoort sections, Botlek, City and Hinterland. The Harbour Coordination Center can answer questions.",
+      "summary": "Ended 7 Dec 20:13. Port authorities ended the reduced-visibility arrangement on the evening of 7 December. The end covers Maasvlakte 1 and 2, both Europoort sections, Botlek, City and Hinterland. The Harbour Coordination Center can answer questions.",
       "url": "https://pin.portofrotterdam.com/pin-16911",
       "written_by": {
         "api": "standard",
         "model": "claude-sonnet-5-5",
         "why": "rephrase retry: summary copies the article (10+ words in a row)"
-      }
-    },
-    {
-      "access": "full",
-      "affects": [
-        "Sea access",
-        "Barge",
-        "Hinterland",
-        "Oude Maas"
-      ],
-      "headline": "Visibility Arrangement Hinterland - Activate",
-      "impact": "Vessels needing tugs could face delays or be held if visibility falls below 500 meters, and all vessels could be affected below 200 meters. Barge and sea traffic on the Oude Maas towards Dordrecht and Moerdijk may be slowed.",
-      "language": "en",
-      "map": {
-        "label": "Oude Maas",
-        "lat": 51.8474,
-        "lon": 4.4957,
-        "side": "right"
-      },
-      "permission": null,
-      "published": "2026-12-07T16:59:42+01:00",
-      "severity": "high",
-      "source": "PIN notices to shipping",
-      "strike": null,
-      "summary": "A visibility arrangement was activated for the Hinterland area because visibility is, or is expected to be, below 1000 meters. Extra attention applies on the Oude Maas, Dordrecht and Moerdijk, with case-by-case checks on vessel manoeuvring if visibility drops further.",
-      "url": "https://pin.portofrotterdam.com/pin-16909",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
       }
     },
     {
@@ -225,6 +246,16 @@
         "Barge",
         "Truck pickups",
         "Maasvlakte"
+      ],
+      "also": [
+        {
+          "source": "Contargo business news",
+          "url": "https://www.contargo.net/en/business/business-news/detail-business/rotterdam-terminals-on-the-maasvlakte-temporarily-suspend-operations/"
+        },
+        {
+          "source": "The Loadstar",
+          "url": "https://theloadstar.com/hydrogen-pipeline-fire-shuts-down-port-activity-at-maasvlakte/"
+        }
       ],
       "headline": "Update: Terminals on the Maasvlakte have resumed operations",
       "impact": "Container handling at Maasvlakte terminals could still run slower for a while, so barge and truck planners may want to allow extra time for pickups and deliveries.",
@@ -266,91 +297,6 @@
       "strike": null,
       "summary": "Contargo reports low Rhine water levels at Emmerich, Ruhrort, Cologne and Kaub. It applies low-water surcharges below set gauge levels until further notice and says it may change them daily.",
       "url": "https://www.contargo.net/en/business/business-news/detail-business/current-low-water-levels-important-information-for-our-customers-1/",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
-      }
-    },
-    {
-      "access": "full",
-      "affects": [
-        "Containers",
-        "Truck pickups",
-        "Rail",
-        "Barge",
-        "Hinterland"
-      ],
-      "headline": "Rotterdam: Terminals on the Maasvlakte temporarily suspend operations",
-      "impact": "Cargo moving via the affected Maasvlakte terminals by truck, rail or barge could face significant delays along the chain. Pernis/CTT and the eastern terminals are not restricted, so rerouting may be possible. Planners may want to await updates, as no end time is given.",
-      "language": "en",
-      "map": {
-        "label": "Maasvlakte",
-        "lat": 51.9544,
-        "lon": 4.0198,
-        "side": "right"
-      },
-      "permission": null,
-      "published": "2026-12-07",
-      "severity": "high",
-      "source": "Contargo business news",
-      "strike": null,
-      "summary": "A leak in a hydrogen pipeline on the Maasvlakte caused a fire on Sunday evening that is still not under control. All road, rail and barge traffic to and from the area is halted, and terminals from Europoort onwards have paused operations.",
-      "url": "https://www.contargo.net/en/business/business-news/detail-business/rotterdam-terminals-on-the-maasvlakte-temporarily-suspend-operations/",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
-      }
-    },
-    {
-      "access": "headline-only",
-      "affects": [
-        "Liquid bulk",
-        "Maasvlakte"
-      ],
-      "headline": "Hydrogen pipeline fire shuts Rotterdam’s Maasvlakte",
-      "impact": null,
-      "language": "en",
-      "map": {
-        "label": "Maasvlakte",
-        "lat": 51.9544,
-        "lon": 4.0198,
-        "side": "right"
-      },
-      "permission": null,
-      "published": "2026-12-07T11:26:24+01:00",
-      "severity": "high",
-      "source": "PortsEurope",
-      "strike": null,
-      "summary": null,
-      "url": "https://www.portseurope.com/hydrogen-pipeline-fire-shuts-rotterdams-maasvlakte/",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
-      }
-    },
-    {
-      "access": "headline-only",
-      "affects": [
-        "Liquid bulk",
-        "Sea access",
-        "Maasvlakte"
-      ],
-      "headline": "Hydrogen pipeline fire shuts down port activity at Maasvlakte",
-      "impact": null,
-      "language": "en",
-      "map": {
-        "label": "Maasvlakte",
-        "lat": 51.9544,
-        "lon": 4.0198,
-        "side": "right"
-      },
-      "permission": null,
-      "published": "2026-12-07T12:11:50+01:00",
-      "severity": "high",
-      "source": "The Loadstar",
-      "strike": null,
-      "summary": null,
-      "url": "https://theloadstar.com/hydrogen-pipeline-fire-shuts-down-port-activity-at-maasvlakte/",
       "written_by": {
         "api": "batch",
         "model": "claude-sonnet-5-5"
@@ -428,8 +374,14 @@
         "Liquid bulk",
         "Maasvlakte"
       ],
+      "also": [
+        {
+          "source": "RTV Rijnmond",
+          "url": "https://www.rijnmond.nl/nieuws/2294056/enorme-economische-schade-door-waterstofbrand-loopt-in-de-miljoenen"
+        }
+      ],
       "headline": "LEES TERUG: Pas dinsdag geen waterstof meer in leiding | Schade brand loopt in de miljoenen",
-      "headline_en": "Hydrogen pipeline fire on Maasvlakte: damage in the millions, pipeline not hydrogen-free until Tuesday",
+      "headline_en": "Hydrogen pipeline fire on Maasvlakte: damage in the millions, pipeline expected to be hydrogen-free today (Tue 8 Dec)",
       "impact": "The item gives too little detail on terminals, cargo or road and fairway restrictions to judge the effect on logistics planning. Planners may want to follow the live blog for updates.",
       "language": "nl",
       "map": {
@@ -449,38 +401,6 @@
       "strike": null,
       "summary": "A live blog follows a fire in a hydrogen pipeline on the Maasvlakte. The headline says the pipeline will only be free of hydrogen on Tuesday and that the damage runs into the millions.",
       "url": "https://www.rijnmond.nl/nieuws/2294112/lees-terug-pas-dinsdag-geen-waterstof-meer-in-leiding-schade-brand-loopt-in-de-miljoenen",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
-      }
-    },
-    {
-      "access": "full",
-      "affects": [
-        "Liquid bulk",
-        "Maasvlakte"
-      ],
-      "headline": "Enorme economische schade door waterstofbrand: 'Loopt in de miljoenen'",
-      "headline_en": "Hydrogen pipeline fire on the Maasvlakte causes damage in the millions",
-      "impact": null,
-      "language": "nl",
-      "map": {
-        "label": "Maasvlakte",
-        "lat": 51.9544,
-        "lon": 4.0198,
-        "side": "right"
-      },
-      "permission": {
-        "granted": "2026-11-19",
-        "impact": true,
-        "max_sentences": 2
-      },
-      "published": "2026-12-07T17:24:41+01:00",
-      "severity": "low",
-      "source": "RTV Rijnmond",
-      "strike": null,
-      "summary": "A fire in a hydrogen pipeline on the Maasvlakte is causing major financial damage, according to a port economist and a Deltalinqs representative. Whether insurance covers the losses is not yet certain.",
-      "url": "https://www.rijnmond.nl/nieuws/2294056/enorme-economische-schade-door-waterstofbrand-loopt-in-de-miljoenen",
       "written_by": {
         "api": "batch",
         "model": "claude-sonnet-5-5"
@@ -514,264 +434,6 @@
       "strike": null,
       "summary": "Contractors are starting a busy week of Rijkswaterstaat roadworks on the A4, A13, A20, A27, A29 and N59. The Botlekbrug and the Heinenoordtunnel are also due for maintenance this week.",
       "url": "https://www.rijnmond.nl/nieuws/2293937/let-op-deze-wegen-tunnels-en-brug-gaan-dicht-voor-werkzaamheden",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
-      }
-    },
-    {
-      "access": "full",
-      "affects": [
-        "Truck pickups",
-        "Liquid bulk",
-        "Maasvlakte"
-      ],
-      "headline": "Waarom duurt een waterstofbrand zo lang? Vijf vragen na de afsluiting van de Maasvlakte",
-      "headline_en": "Maasvlakte closed for hours after hydrogen pipeline fire; Rijnmond explains",
-      "impact": "The closure could have disrupted truck pickups and deliveries on the Maasvlakte. The item does not say whether the area has reopened or which terminals were affected, so planners may want to check current status.",
-      "language": "nl",
-      "map": {
-        "label": "Maasvlakte",
-        "lat": 51.9544,
-        "lon": 4.0198,
-        "side": "right"
-      },
-      "permission": {
-        "granted": "2026-11-19",
-        "impact": true,
-        "max_sentences": 2
-      },
-      "published": "2026-12-07T12:18:02+01:00",
-      "severity": "low",
-      "source": "RTV Rijnmond",
-      "strike": null,
-      "summary": "The Maasvlakte was closed for hours, today and overnight, because of a fire in a hydrogen pipeline. Rijnmond published an explainer answering five questions about hydrogen and how such a fire can start.",
-      "url": "https://www.rijnmond.nl/nieuws/2293887/waarom-duurt-een-waterstofbrand-zo-lang-vijf-vragen-na-de-afsluiting-van-de-maasvlakte",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
-      }
-    },
-    {
-      "access": "full",
-      "affects": [
-        "Truck pickups",
-        "Liquid bulk",
-        "Maasvlakte"
-      ],
-      "headline": "LEES TERUG: Wegen weer open op Maasvlakte | 'Brand gaat komende nacht pas uit'",
-      "headline_en": "Roads reopen on Maasvlakte; hydrogen pipeline fire still burning",
-      "impact": "Reopened roads could ease truck access to Maasvlakte terminals, but the fire still burning may mean renewed restrictions or disruption. Planners may want to check current access and terminal advice before dispatching trucks.",
-      "language": "nl",
-      "map": {
-        "label": "Maasvlakte",
-        "lat": 51.9544,
-        "lon": 4.0198,
-        "side": "right"
-      },
-      "permission": {
-        "granted": "2026-11-19",
-        "impact": true,
-        "max_sentences": 2
-      },
-      "published": "2026-12-07T12:04:28+01:00",
-      "severity": "medium",
-      "source": "RTV Rijnmond",
-      "strike": null,
-      "summary": "A fire in a hydrogen pipeline on the Maasvlakte was followed in a live blog on Monday. The headline says roads there have reopened and that the fire is only due to burn out during the coming night.",
-      "url": "https://www.rijnmond.nl/nieuws/2293960/lees-terug-wegen-weer-open-op-maasvlakte-brand-gaat-komende-nacht-pas-uit",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
-      }
-    },
-    {
-      "access": "full",
-      "affects": [
-        "Maasvlakte II"
-      ],
-      "headline": "Geen luchtalarm vanwege waterstofbrand, wel NL-Alert",
-      "headline_en": "Monthly siren test cancelled in Rotterdam region due to hydrogen fire on Tweede Maasvlakte",
-      "impact": "The item does not say whether port operations are affected by the fire, so planners may want to check with terminals on Tweede Maasvlakte directly. Not enough detail to judge cargo or route effects.",
-      "language": "nl",
-      "map": {
-        "label": "Maasvlakte II",
-        "lat": 51.9552,
-        "lon": 3.9837,
-        "side": "left"
-      },
-      "permission": {
-        "granted": "2026-11-19",
-        "impact": true,
-        "max_sentences": 2
-      },
-      "published": "2026-12-07T11:39:25+01:00",
-      "severity": "medium",
-      "source": "RTV Rijnmond",
-      "strike": null,
-      "summary": "The monthly air-raid siren test in the Rotterdam-Rijnmond and Zuid-Holland Zuid safety regions was skipped. Sirens stay silent to avoid unrest and confusion over the hydrogen fire on Tweede Maasvlakte, and an NL-Alert was used instead.",
-      "url": "https://www.rijnmond.nl/nieuws/2293942/geen-luchtalarm-vanwege-waterstofbrand-wel-nl-alert",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
-      }
-    },
-    {
-      "access": "full",
-      "affects": [
-        "Truck pickups",
-        "Containers",
-        "Maasvlakte"
-      ],
-      "headline": "'Waterstofbrand Maasvlakte veroorzaakt door graafwerkzaamheden'",
-      "headline_en": "Maasvlakte hydrogen pipeline leak possibly caused by digging work",
-      "impact": "The closure of the Maasvlakte could disrupt truck access and cargo handling there. The text gives no details on duration or affected terminals, so planners may want to check with their terminals.",
-      "language": "nl",
-      "map": {
-        "label": "Maasvlakte",
-        "lat": 51.9544,
-        "lon": 4.0198,
-        "side": "right"
-      },
-      "permission": {
-        "granted": "2026-11-19",
-        "impact": true,
-        "max_sentences": 2
-      },
-      "published": "2026-12-07T11:06:37+01:00",
-      "severity": "medium",
-      "source": "RTV Rijnmond",
-      "strike": null,
-      "summary": "A leak in a hydrogen pipeline on the Maasvlakte, which led to the area being closed off, may have been caused by digging work. This is the possible cause given in the report.",
-      "url": "https://www.rijnmond.nl/nieuws/2293906/waterstofbrand-maasvlakte-veroorzaakt-door-graafwerkzaamheden",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
-      }
-    },
-    {
-      "access": "full",
-      "affects": [
-        "Truck pickups",
-        "Maasvlakte"
-      ],
-      "headline": "LEES TERUG: N15 na uren open voor verkeer, Maasvlakte weer bereikbaar",
-      "headline_en": "N15 reopens after hydrogen pipeline fire; Maasvlakte reachable again",
-      "impact": null,
-      "language": "nl",
-      "map": {
-        "label": "Maasvlakte",
-        "lat": 51.9544,
-        "lon": 4.0198,
-        "side": "right"
-      },
-      "permission": {
-        "granted": "2026-11-19",
-        "impact": true,
-        "max_sentences": 2
-      },
-      "published": "2026-12-07T08:49:07+01:00",
-      "severity": "low",
-      "source": "RTV Rijnmond",
-      "strike": null,
-      "summary": "A live blog covered Monday's fire in a hydrogen pipeline on the Maasvlakte. According to the headline, the N15 reopened after several hours and the Maasvlakte is reachable again.",
-      "url": "https://www.rijnmond.nl/nieuws/2293772/lees-terug-n15-na-uren-open-voor-verkeer-maasvlakte-weer-bereikbaar",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
-      }
-    },
-    {
-      "access": "full",
-      "affects": [
-        "Truck pickups",
-        "Containers",
-        "Hinterland",
-        "Maasvlakte",
-        "A15"
-      ],
-      "headline": "Maasvlakte nog lang dicht: dit zijn de gevolgen voor het verkeer",
-      "headline_en": "Hydrogen pipeline leak and fire close N15 and A15, cutting off Maasvlakte",
-      "impact": "Trucks heading to or from Maasvlakte terminals could face long delays or be unable to get through while the roads stay closed. Planners may want to postpone pickups and deliveries and check for an alternative route.",
-      "language": "nl",
-      "map": {
-        "label": "Maasvlakte",
-        "lat": 51.9544,
-        "lon": 4.0198,
-        "side": "right"
-      },
-      "permission": {
-        "granted": "2026-11-19",
-        "impact": true,
-        "max_sentences": 2
-      },
-      "published": "2026-12-07T08:00:48+01:00",
-      "severity": "high",
-      "source": "RTV Rijnmond",
-      "strike": null,
-      "summary": "A hydrogen pipeline leak followed by a fire has cut off Maasvlakte to traffic for now. The N15 and A15 are closed, Rijkswaterstaat warns of major congestion, and people are advised to postpone travel.",
-      "url": "https://www.rijnmond.nl/nieuws/2293761/maasvlakte-nog-lang-dicht-dit-zijn-de-gevolgen-voor-het-verkeer",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
-      }
-    },
-    {
-      "access": "full",
-      "affects": [
-        "Liquid bulk"
-      ],
-      "headline": "Onzichtbare vlammen, tot 2000 graden: zo pakt de brandweer een waterstofbrand aan",
-      "headline_en": "Fire brigade tackles hard-to-see hydrogen fire in the Port of Rotterdam",
-      "impact": null,
-      "language": "nl",
-      "map": null,
-      "permission": {
-        "granted": "2026-11-19",
-        "impact": true,
-        "max_sentences": 2
-      },
-      "published": "2026-12-07T07:39:46+01:00",
-      "severity": "low",
-      "source": "RTV Rijnmond",
-      "strike": null,
-      "summary": "The fire brigade is dealing with a hydrogen fire in the Rotterdam port. Such a fire is invisible to the eye, can get extremely hot, and cannot be put out with water, which makes fighting it difficult.",
-      "url": "https://www.rijnmond.nl/nieuws/2293765/onzichtbare-vlammen-tot-2000-graden-zo-pakt-de-brandweer-een-waterstofbrand-aan",
-      "written_by": {
-        "api": "standard",
-        "model": "claude-sonnet-5-5",
-        "why": "rephrase retry: impact states consequences as certain (no \"could\", \"may\" or \"might\")"
-      }
-    },
-    {
-      "access": "full",
-      "affects": [
-        "Truck pickups",
-        "Containers",
-        "Hinterland",
-        "Maasvlakte"
-      ],
-      "headline": "Maasvlakte volledig dicht na brand in gasleiding, 'bedrijven urenlang niet bereikbaar'",
-      "headline_en": "Maasvlakte access road N15 closed after hydrogen pipeline fire",
-      "impact": "Truck pickups and deliveries to and from Maasvlakte could be blocked or delayed while the N15 stays closed. Planners may want to check with terminals and hauliers about rescheduling.",
-      "language": "nl",
-      "map": {
-        "label": "Maasvlakte",
-        "lat": 51.9544,
-        "lon": 4.0198,
-        "side": "right"
-      },
-      "permission": {
-        "granted": "2026-11-19",
-        "impact": true,
-        "max_sentences": 2
-      },
-      "published": "2026-12-07T05:37:46+01:00",
-      "severity": "high",
-      "source": "RTV Rijnmond",
-      "strike": null,
-      "summary": "The access road to Maasvlakte was closed on Monday after a hydrogen pipeline leak caused a fire. The N15 is shut near Oostvoorne, so trucks cannot enter or leave the industrial area.",
-      "url": "https://www.rijnmond.nl/nieuws/2293735/maasvlakte-volledig-dicht-na-brand-in-gasleiding-bedrijven-urenlang-niet-bereikbaar",
       "written_by": {
         "api": "batch",
         "model": "claude-sonnet-5-5"
@@ -2690,11 +2352,15 @@
   "still_in_effect": [
     {
       "day": "2026-12-07",
-      "latest": null,
+      "latest": {
+        "published": "2026-12-08T07:52:46+01:00",
+        "source": "RTV Rijnmond",
+        "url": "https://www.rijnmond.nl/nieuws/2294469/brand-in-waterstofleiding-op-de-maasvlakte-na-ruim-een-dag-uit"
+      },
       "place": "Maasvlakte II",
       "since": "2026-12-07",
       "source": "PIN notices to shipping",
-      "title": "A hydrogen pipeline leak at Maasvlakte 2 has caused an invisible but very hot fire that cannot be shut off",
+      "title": "Hydrogen pipeline leak at Maasvlakte 2: fire reported out at 07:52 on 8 Dec; pipeline expected to be hydrogen-free today (Tue 8 Dec); Prinses Máximaweg still closed",
       "until": null,
       "url": "https://pin.portofrotterdam.com/pin-16904"
     },
