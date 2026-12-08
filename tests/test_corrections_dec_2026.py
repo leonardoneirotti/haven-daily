@@ -74,5 +74,39 @@ def test_the_8_december_brief_says_it_was_published_late():
     # built by hand at 10:41. One visible note says so (owner, 8 Dec 2026).
     brief = stored("2026-12-08")
     assert brief["built_at"].startswith("2026-12-08T10:41")
-    [note] = brief["corrections"]
+    note = brief["corrections"][0]  # the first of two (the second: one card per effect, below)
     assert note["note"].startswith("Published late: the morning run at 06:25 stopped")
+
+
+def test_the_8_december_brief_has_one_card_per_effect_with_the_newest_state():
+    # Option B (owner, 8 Dec 2026; #230, closes #213): the hydrogen fire's 17 items and the Hinterland
+    # visibility pair became 10 cards in all; every report is still listed under its card.
+    brief = stored("2026-12-08")
+    cards = {(item.get("headline_en") or item["headline"]): item for item in brief["items"]}
+    assert len(brief["items"]) == 10
+    roads = cards["Update: Maasvlakte accessible to traffic again"]          # reopened, Prinses Maximaweg closed
+    terminals = cards["Update: Terminals on the Maasvlakte have resumed operations"]
+    assert len(roads["also"]) == 9 and len(terminals["also"]) == 2
+    assert not any("suspend" in title or "close N15" in title for title in cards)  # old states are not cards
+    assert "Visibility Arrangement Hinterland - Activate" not in cards
+    ended = cards["Visibility Arrangement - De-activate"]
+    assert ended["summary"].startswith("Ended 7 Dec 20:13.")
+    assert ended["earlier_notices"][0]["url"] == PIN + "16909"
+    shown = {item["url"] for item in brief["items"]}
+    listed = {a["url"] for item in brief["items"] for a in item.get("also", [])}
+    assert not shown & listed  # a report is a card or listed under one, never both
+
+
+def test_the_8_december_hydrogen_entry_in_still_in_effect_is_no_longer_false():
+    brief = stored("2026-12-08")
+    entry = next(e for e in brief["still_in_effect"] if e["url"] == PIN + "16904")
+    assert "cannot be shut off" not in entry["title"]
+    assert "fire reported out at 07:52 on 8 Dec" in entry["title"] and "Prinses Máximaweg still closed" in entry["title"]
+    # 8 Dec is the Tuesday itself: "until Tuesday" read as a week away (owner, 8 Dec 2026).
+    today = "expected to be hydrogen-free today (Tue 8 Dec)"
+    pipeline = next(i for i in brief["items"] if "damage in the millions" in (i.get("headline_en") or ""))
+    assert today in entry["title"] and today in pipeline["headline_en"] and today in brief["corrections"][-1]["note"]
+    assert "until Tuesday" not in entry["title"] + pipeline["headline_en"] + brief["corrections"][-1]["note"]
+    assert entry["latest"]["source"] == "RTV Rijnmond"  # the source of "fire out"
+    note = brief["corrections"][-1]["note"]
+    assert note.startswith("Reports that said the same thing are now one card") and "07:52 on 8 December" in note
