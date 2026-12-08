@@ -401,6 +401,18 @@ FAILURE_SENTENCES = {
 }
 
 
+# A fault in a part of the merge step (#229) reads nothing, so "could not be read" is wrong for it: the
+# reader is told what is left out instead (the sources are carry.EARLIER_BRIEFS, SAME_STORY, STILL_IN_EFFECT).
+STEP_FAULTS = {
+    "Same-story merge": "Merging reports of the same story did not work today because of a fault in Haven Daily, "
+                        "so a story may appear more than once.",
+    "Still in effect": "Still in effect could not be worked out today because of a fault in Haven Daily, "
+                       "so Still in effect may be incomplete and an earlier story may show again as new.",
+    "Earlier briefs": "Earlier briefs could not be read today because of a fault in Haven Daily, "
+                      "so items from the last 24 hours and Still in effect may be missing.",
+}
+
+
 def _source_reads() -> dict[str, tuple[tuple[str, ...], str | None]]:
     """{source name: (the addresses the job reads, access)} from config/sources.toml."""
     return {source.name: (source.urls, source.access) for source in load_sources()}
@@ -415,6 +427,8 @@ def plain_failure(failure: dict, reads: dict | None = None) -> str:
     url, problem = (match.group(1), match.group(2).strip()) if match else (None, error)
     urls, access = reads.get(name, ((), None))
     article = bool(url and urls and url not in urls)  # an article page, not the list or feed itself
+    if _FAULT.match(problem) and name in STEP_FAULTS:
+        return STEP_FAULTS[name]
     if _FAULT.match(problem):
         kind = "fault"
     elif _ROBOTS_BLOCK.match(problem):
