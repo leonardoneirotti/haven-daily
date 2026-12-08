@@ -38,7 +38,12 @@
     }
   },
   "built_at": "2026-12-08T10:41:49+01:00",
-  "corrections": [],
+  "corrections": [
+    {
+      "at": "2026-12-08T10:43:39+01:00",
+      "note": "Published late: the morning run at 06:25 stopped on a program error (a date without a time from one source), so this brief was built at 10:41, after the fix."
+    }
+  ],
   "date": "2026-12-08",
   "items": [
     {
