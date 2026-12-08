@@ -60,9 +60,14 @@ def structures(text: str) -> set[str]:
 
 def _published(item: dict) -> datetime | None:
     try:
-        return datetime.fromisoformat(item["published"]) if item.get("published") else None
+        moment = datetime.fromisoformat(item["published"]) if item.get("published") else None
     except ValueError:
         return None
+    if moment is not None and (moment.tzinfo is None or moment.utcoffset() is None):
+        # A date alone (a page source, e.g. Contargo "2026-12-03") has no time zone: Amsterdam time, as in
+        # carry.py. Without it, comparing it with a full time stopped the 8 Dec morning run.
+        moment = moment.replace(tzinfo=AMSTERDAM)
+    return moment
 
 
 def _segments(headline: str | None) -> set[str]:
