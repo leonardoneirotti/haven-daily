@@ -67,3 +67,12 @@ def test_the_dutch_hydrogen_fire_notice_of_7_december_has_an_english_title():
     assert fire["headline_en"] == title_from_summary(fire["summary"])
     assert render.has_english_title(fire)
     assert len(brief["corrections"]) == 1 and "marked English" in brief["corrections"][0]["note"]
+
+
+def test_the_8_december_brief_says_it_was_published_late():
+    # The 06:25 run stopped in same_story (a Contargo date without a time, fixed in #226); the brief was
+    # built by hand at 10:41. One visible note says so (owner, 8 Dec 2026).
+    brief = stored("2026-12-08")
+    assert brief["built_at"].startswith("2026-12-08T10:41")
+    [note] = brief["corrections"]
+    assert note["note"].startswith("Published late: the morning run at 06:25 stopped")
