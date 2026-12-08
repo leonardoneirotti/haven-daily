@@ -118,15 +118,24 @@ def _when(item: dict, day: str) -> datetime:
     return moment.replace(tzinfo=None) if moment else datetime.fromisoformat(day)
 
 
-def previous_items(today: date, briefs_dir: Path) -> list[tuple[str, dict]]:
-    """(brief date, item) for every item in the briefs of the 14 days before today."""
+def previous_items(today: date, briefs_dir: Path, failures: list[dict] | None = None) -> list[tuple[str, dict]]:
+    """(brief date, item) for every item in the briefs of the 14 days before today. With a failure list, a
+    brief that can't be read is skipped with one failure line and the other days still count (#229);
+    without one, the error is raised."""
     found = []
     for offset in range(LOOK_BACK_DAYS, 0, -1):
         day = (today - timedelta(days=offset)).isoformat()
         path = Path(briefs_dir) / f"{day}.json"
-        if path.exists():
-            brief = json.loads(path.read_text(encoding="utf-8"))
-            found += [(day, item) for item in brief.get("items", [])]
+        if not path.exists():
+            continue
+        try:
+            items = json.loads(path.read_text(encoding="utf-8")).get("items") or []
+            found += [(day, item) for item in items if isinstance(item, dict)]
+        except Exception as error:
+            if failures is None:
+                raise
+            failures.append({"source": "Earlier briefs",  # carry.EARLIER_BRIEFS (carry imports this module)
+                             "error": f"unexpected error ({type(error).__name__}) in the {day} brief"})
     return found
 
 

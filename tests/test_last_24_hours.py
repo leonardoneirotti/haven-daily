@@ -125,7 +125,8 @@ def test_the_stored_2_december_brief_is_rebuilt_with_a_note():
 
 
 def test_the_run_combines_today_with_the_last_24_hours():
-    assert 'carry.combine(today, read_at, shown, ongoing.previous_items(today, data_dir / "briefs"))' in RUN
+    assert 'ongoing.previous_items(today, data_dir / "briefs", failures)' in RUN  # guarded since #229
+    assert "carry.combine(today, read_at, shown, previous, failures)" in RUN
     assert '"carried_over": counts["carried_over"],' in RUN
     assert "stories.merge_same_stories(shown)" not in RUN          # now inside carry.combine
 

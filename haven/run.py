@@ -282,7 +282,10 @@ def run(*, last_trigger: bool = False, data_dir: Path = storage.DATA_DIR, utc_no
     # The last 24 hours (#201): today's items with every item an earlier brief showed from the 24 hours
     # before the read time (stored summaries and ratings, no new AI); one item per story (#193, #199);
     # before the window, repeats are not new and lasting events are Still in effect (#199).
-    shown, still, counts = carry.combine(today, read_at, shown, ongoing.previous_items(today, data_dir / "briefs"))
+    # No part of this stops the brief (#229, hard rule 9): a crash is a failure line, that part left out.
+    previous = carry.guarded(carry.EARLIER_BRIEFS, failures,
+                             lambda: ongoing.previous_items(today, data_dir / "briefs", failures), [])
+    shown, still, counts = carry.combine(today, read_at, shown, previous, failures)
     brief = {
         "date": today.isoformat(),
         "sample": False,
