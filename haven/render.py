@@ -410,6 +410,9 @@ STEP_FAULTS = {
                        "so Still in effect may be incomplete and an earlier story may show again as new.",
     "Earlier briefs": "Earlier briefs could not be read today because of a fault in Haven Daily, "
                       "so items from the last 24 hours and Still in effect may be missing.",
+    # #230: a crash in the step; the AI not answering is its own line (haven.grouping.NO_ANSWER).
+    "Same-news grouping": "Putting reports of the same news on one card did not work today because of a fault in "
+                          "Haven Daily, so reports of the same news may show on separate cards.",
 }
 
 

@@ -19,6 +19,7 @@ from haven.collect import ArticleResult, CollectResult
 from haven.config import RhineThresholds, Source
 from haven.feeds import Item
 from haven.filter import FilterResult
+from haven.grouping import GroupResult
 from haven.rhine import RhineResult, kaub_from_answer, lobith_no_data
 from haven.strike import NO_AI_NOTE
 from haven.summarise import SummaryResult, unrated
@@ -156,10 +157,15 @@ class Fake:
         lobith.update(value=669, observed_at="2026-11-20T03:50:00+01:00")
         return RhineResult(kaub=kaub, lobith=lobith)
 
+    def group(self, items, client):  # same news, one card (#230): nothing merged here (tests/test_grouping.py)
+        self._maybe_crash("group")
+        self.seen["group"] = [i["url"] for i in items]
+        return GroupResult(items=list(items))
+
     def steps(self):
         return runner.Steps(collect=self.collect, filter=self.filter, article_text=self.article_text,
                             start_summary=self.start_summary, finish_summary=self.finish_summary,
-                            weather=self.weather, rhine=self.rhine)
+                            weather=self.weather, rhine=self.rhine, group=self.group)
 
 
 def go(tmp_path, fake=None, last_trigger=False, start=START):
@@ -279,7 +285,7 @@ def test_filter_and_summariser_count_from_when_the_sources_were_read(tmp_path):
 def test_weather_and_rhine_are_read_while_the_batch_runs(tmp_path):
     _, fake = go(tmp_path)
     assert fake.calls == ["collect", "filter", "article_text", "start_summary", "weather", "rhine",
-                          "finish_summary"]
+                          "finish_summary", "group"]  # same news, one card (#230) last, on the brief's items
 
 
 def test_weather_is_read_at_its_own_time_not_the_feed_time(tmp_path):
