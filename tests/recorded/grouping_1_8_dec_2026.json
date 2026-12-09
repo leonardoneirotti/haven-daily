@@ -1,0 +1,2859 @@
+{
+ "about": "Same news, one card (#230): Claude Haiku 5.5's answers of 8 Dec 2026 (runs 2 and 3, the same request twice) for the stored briefs of 1-8 Dec 2026, with each day's items as they were sent (8 Dec: as the run built it, before the hand correction). Haven Daily's own brief data: titles, summaries and links, no article text (hard rule 13).",
+ "days": {
+  "2026-12-01": {
+   "items": [
+    {
+     "access": "full",
+     "affects": [
+      "IT systems"
+     ],
+     "headline": "The Port of Rotterdam Authority investigates cyber incident",
+     "impact": "Shipping traffic in the port is reported unaffected, and no customer or supplier data is reported to be involved, so planners may need no operational changes. Staff-related phishing attempts could be possible, so extra caution with emails purporting to come from the Authority may be sensible.",
+     "language": "en",
+     "map": null,
+     "permission": null,
+     "published": "2026-11-30T14:33:19+01:00",
+     "severity": "low",
+     "source": "Port of Rotterdam Authority news & press releases",
+     "strike": null,
+     "summary": "The Port of Rotterdam Authority is investigating a cyber incident in which employee contact details such as names, job titles, work phone numbers and email addresses were accessed. Internal systems were secured and staff informed.",
+     "url": "https://www.portofrotterdam.com/en/news-and-press-releases/port-rotterdam-authority-investigates-cyber-incident",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Sea access"
+     ],
+     "headline": "Capacity Arrangement Pilots - De-activate",
+     "impact": "Pilot-related restrictions have been lifted, so vessel arrivals and departures could no longer be held up by the arrangement. Planners may not need to adjust schedules for it, though the Harbour Coordination Center can answer questions.",
+     "language": "en",
+     "map": null,
+     "permission": null,
+     "published": "2026-12-01T13:16:40+01:00",
+     "severity": "low",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "The Port of Rotterdam has ended its pilot service capacity arrangement for all areas. Pilotage for all vessels is operating normally again, according to the notice published on 1 December.",
+     "url": "https://pin.portofrotterdam.com/pin-16887",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Sea access"
+     ],
+     "headline": "Capacity Arrangement Pilots - Activate",
+     "impact": "Vessels needing a pilot could face boarding waits of three hours or longer, which may delay arrivals and departures and push back terminal and barge planning. Planners could check with agents and the Harbour Coordination Center for updates.",
+     "language": "en",
+     "map": null,
+     "permission": null,
+     "published": "2026-12-01T01:14:53+01:00",
+     "severity": "low",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "The pilot capacity arrangement at Rotterdam was switched on early on 1 December because pilot demand surged. Boarding can take up to three hours or more, and agents are told if an earlier slot opens.",
+     "url": "https://pin.portofrotterdam.com/pin-16885",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Barge",
+      "Containers",
+      "Hinterland"
+     ],
+     "headline": "UPDATE: Congestion in Antwerp and Rotterdam",
+     "impact": "Barge handling at Rotterdam could take longer than planned, so inland container transport may be delayed. Planners may want to allow extra time for barge legs and check with Contargo for current waiting times.",
+     "language": "en",
+     "map": null,
+     "permission": null,
+     "published": "2026-11-30",
+     "severity": "medium",
+     "source": "Contargo business news",
+     "strike": null,
+     "summary": "Contargo reports current average waiting times for its barges at the seaports: 44 hours in Antwerp and 54 hours in Rotterdam.",
+     "url": "https://www.contargo.net/en/business/business-news/detail-business/update-congestion-in-antwerp-and-rotterdam-f9640d711b07b068d65817bcd5849f6e/",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Customs",
+      "Containers"
+     ],
+     "headline": "13 kilo cocaïne onderschept in Rotterdamse haven",
+     "headline_en": "13 kilos of cocaine found on a ship from Ecuador in Rotterdam port",
+     "impact": "Ships on the Ecuador–Panama–Antwerp–Rotterdam route may draw extra customs attention, which could mean closer inspections of cargo from that route. Planners may want to allow for possible checks, though the item gives no sign of delays.",
+     "language": "nl",
+     "map": null,
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-01T15:09:06+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "Customs officers found 13 kilos of cocaine on a ship last Thursday in the Port of Rotterdam. The vessel had sailed from Ecuador, calling at Panama and Antwerp before reaching Rotterdam.",
+     "url": "https://www.rijnmond.nl/nieuws/2290999/13-kilo-cocaine-onderschept-in-rotterdamse-haven",
+     "written_by": {
+      "api": "standard",
+      "model": "claude-sonnet-5-5",
+      "why": "rephrase retry: impact states consequences as certain (no \"could\", \"may\" or \"might\")"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups"
+     ],
+     "headline": "Na urenlange storing en verschrikkelijke ochtendspits is tunnel weer vrij",
+     "headline_en": "A24 Blankenburg tunnels reopen after hours-long software outage",
+     "impact": "The closure is over, so it should no longer affect today's plans. Trucks that were held up in the morning could still be running late on pickups and deliveries around the port.",
+     "language": "nl",
+     "map": null,
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-01T09:58:44+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "The Blankenburgverbinding (A24) tunnels reopened around 10:00 on Tuesday morning. A software fault had kept them closed for hours, causing a severe morning rush hour.",
+     "url": "https://www.rijnmond.nl/nieuws/2290836/na-urenlange-storing-en-verschrikkelijke-ochtendspits-is-tunnel-weer-vrij",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Heinenoordtunnel"
+     ],
+     "headline": "Lange file voor Heinenoordtunnel door ongeluk, met twee rijstroken dicht",
+     "headline_en": "Crash before Heinenoordtunnel on A29 caused long delays; road now clear",
+     "impact": "Truck pickups and deliveries using this route on Tuesday morning may have run late. As the road is clear again, further delays from this incident appear unlikely to continue, though no further details are given.",
+     "language": "nl",
+     "map": {
+      "label": "Heinenoordtunnel",
+      "lat": 51.8324,
+      "lon": 4.5127,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-01T09:35:49+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "A collision between two cars just before the Heinenoordtunnel on the A29 closed two lanes on Tuesday morning and caused a long tailback, with delays of over an hour and a half. The road has since cleared.",
+     "url": "https://www.rijnmond.nl/nieuws/2290824/lange-file-voor-heinenoordtunnel-door-ongeluk-met-twee-rijstroken-dicht",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Hinterland",
+      "A20"
+     ],
+     "also": [
+      {
+       "source": "RTV Rijnmond",
+       "url": "https://www.rijnmond.nl/nieuws/2290793/verkeer-muurvast-op-westelijke-ring-rotterdam-door-storing-in-tunnel"
+      }
+     ],
+     "headline": "Blankenburgverbinding voorlopig in beide richtingen dicht door storing",
+     "headline_en": "Blankenburgverbinding closed both ways by fault; A20, A4 and A15 heavily congested",
+     "impact": "Trucks heading to or from the port could face long delays on the A20, A15 and A4, so pickups and deliveries may be late. Planners may want to allow extra time or consider rescheduling until the tunnels reopen.",
+     "language": "nl",
+     "map": {
+      "label": "A20",
+      "lat": 51.9253,
+      "lon": 4.2672,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-01T06:33:03+01:00",
+     "severity": "high",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "The Blankenburgverbinding (A24) tunnels are closed in both directions because of a malfunction. Traffic on the nearby A20, A4 and A15 is heavily congested, and it is unclear how long the disruption will last.",
+     "url": "https://www.rijnmond.nl/nieuws/2290776/blankenburgverbinding-voorlopig-in-beide-richtingen-dicht-door-storing",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Customs"
+     ],
+     "headline": "13 kilo cocaïne onderschept in Rotterdamse haven | Automobilist met doorgeladen vuurwapen aangehouden",
+     "headline_en": "13 kilos of cocaine intercepted in Rotterdam port; driver arrested with loaded firearm",
+     "impact": null,
+     "language": "nl",
+     "map": null,
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-01T06:16:52+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "Police news roundup for Monday 1 December from the Rijnmond region. Headline items include 13 kilos of cocaine intercepted in the Rotterdam port and a driver arrested with a loaded firearm.",
+     "url": "https://www.rijnmond.nl/nieuws/2290762/13-kilo-cocaine-onderschept-in-rotterdamse-haven-automobilist-met-doorgeladen-vuurwapen-aangehouden",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Hinterland",
+      "A15"
+     ],
+     "headline": "Let op! Aan deze tunnels en wegen wordt deze week gewerkt",
+     "headline_en": "Roadworks this week on A15, A20, A16 Drechttunnel and A24 Blankenburg tunnel",
+     "impact": "Trucks serving the port could face delays or detours on the A15 and A20 this week. Planners may want to allow extra transit time and check the specific closures before dispatching. The item gives no details on times or lanes.",
+     "language": "nl",
+     "map": {
+      "label": "A15",
+      "lat": 51.8686,
+      "lon": 4.2714,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-11-30T16:42:48+01:00",
+     "severity": "medium",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "Roadworks and maintenance are planned this week on several roads and tunnels in the region. Maintenance on the Drechttunnel (A16) and the Blankenburg toll tunnel (A24) resumes, and work is also under way on the A15 and A20.",
+     "url": "https://www.rijnmond.nl/nieuws/2289698/let-op-aan-deze-tunnels-en-wegen-wordt-deze-week-gewerkt",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Sea access",
+      "Nieuwe Maas"
+     ],
+     "headline": "Splashtours-bus dobbert stuurloos op Nieuwe Maas: vijftig passagiers geëvacueerd",
+     "headline_en": "Splashtours amphibious bus breaks down on Nieuwe Maas near Katendrecht; 50 passengers evacuated",
+     "impact": "The incident was a tourist craft and is already over, with no mention of commercial shipping being hindered. Port logistics planners may not need to adjust plans based on this item.",
+     "language": "nl",
+     "map": {
+      "label": "Nieuwe Maas",
+      "lat": 51.9041,
+      "lon": 4.4686,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-11-30T11:58:42+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "An amphibious tour bus run by Splashtours broke down on the Nieuwe Maas near Katendrecht on Saturday after a sensor failed. Fifty passengers were taken off by water taxi.",
+     "url": "https://www.rijnmond.nl/nieuws/2290139/splashtours-bus-dobbert-stuurloos-op-nieuwe-maas-vijftig-passagiers-geevacueerd",
+     "written_by": {
+      "api": "standard",
+      "model": "claude-sonnet-5-5",
+      "why": "rephrase retry: impact states consequences as certain (no \"could\", \"may\" or \"might\")"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Hinterland"
+     ],
+     "headline": "Flinke file op A16: ongeluk net na Moerdijkbrug",
+     "headline_en": "Crash on A16 past Moerdijkbrug towards Rotterdam causes queue with delays of over an hour",
+     "impact": "Trucks heading to Rotterdam on the A16 could have faced delays of over an hour, which may have affected pickup and delivery times. The lane has been reopened, so planners may only need to check for knock-on delays.",
+     "language": "nl",
+     "map": null,
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-11-30T08:00:18+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "A crash involving several cars occurred just past the Moerdijkbrug on the A16 towards Rotterdam. The left lane was closed, causing a long queue with delays of more than an hour.",
+     "url": "https://www.rijnmond.nl/nieuws/2290080/flinke-file-op-a16-ongeluk-net-na-moerdijkbrug",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Barge",
+      "Sea access",
+      "Oude Maas"
+     ],
+     "headline": "Duwboot botst in dichte mist op Spijkenisserbrug, onderzoek naar schade en hinder voor scheepvaart",
+     "headline_en": "Pusher tug hits Spijkenisserbrug pier in fog, Oude Maas shipping halted",
+     "impact": "Barge and other vessel traffic on the Oude Maas could have been delayed or rerouted. Planners may want to check the current status of the waterway, since the article does not say whether traffic has resumed.",
+     "language": "nl",
+     "map": {
+      "label": "Oude Maas",
+      "lat": 51.8474,
+      "lon": 4.4957,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-11-29T21:53:33+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "On Sunday evening a pusher tug hit the central pier of the Spijkenisserbrug in Spijkenisse in dense fog, and shipping on the Oude Maas was stopped. The headline says damage and the hindrance to shipping are being investigated.",
+     "url": "https://www.rijnmond.nl/nieuws/2289742/duwboot-botst-in-dichte-mist-op-spijkenisserbrug-onderzoek-naar-schade-en-hinder-voor-scheepvaart",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "headline-only",
+     "affects": [],
+     "headline": "Port operational updates from around the world (25 Nov - 1 Dec 2026)",
+     "impact": null,
+     "language": "en",
+     "map": null,
+     "permission": null,
+     "published": null,
+     "severity": "low",
+     "source": "Kuehne+Nagel SeaNews",
+     "strike": null,
+     "summary": null,
+     "url": "https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    }
+   ],
+   "answers": {
+    "run 2": {
+     "items": [
+      {
+       "id": 1,
+       "event": "Port of Rotterdam Authority cyber incident, late Nov",
+       "effect": "other",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 2,
+       "event": "Pilot capacity arrangement, 1 Dec",
+       "effect": "shipping",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 3,
+       "event": "Pilot capacity arrangement, 1 Dec",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 4,
+       "event": "Barge waiting times at Antwerp and Rotterdam, late Nov",
+       "effect": "barge",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 5,
+       "event": "Cocaine seizure on ship from Ecuador, Rotterdam",
+       "effect": "other",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 6,
+       "event": "Blankenburgverbinding tunnel outage, 1 Dec",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 7,
+       "event": "A29 crash before Heinenoordtunnel, 1 Dec",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 8,
+       "event": "Blankenburgverbinding tunnel outage, 1 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 9,
+       "event": "Cocaine seizure on ship from Ecuador, Rotterdam",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "other"
+      },
+      {
+       "id": 10,
+       "event": "Roadworks on A15, A20, A16 and A24, week of 30 Nov",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 11,
+       "event": "Splashtours amphibious bus breakdown, Nieuwe Maas, 29 Nov",
+       "effect": "background",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 12,
+       "event": "A16 crash past Moerdijkbrug, 30 Nov",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 13,
+       "event": "Pusher tug hits Spijkenisserbrug pier, Oude Maas",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 14,
+       "event": "Kuehne+Nagel port updates, 25 Nov - 1 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      }
+     ],
+     "newest": [
+      {
+       "event": "Pilot capacity arrangement, 1 Dec",
+       "effect": "shipping",
+       "id": 2
+      },
+      {
+       "event": "Barge waiting times at Antwerp and Rotterdam, late Nov",
+       "effect": "barge",
+       "id": 4
+      },
+      {
+       "event": "Cocaine seizure on ship from Ecuador, Rotterdam",
+       "effect": "other",
+       "id": 5
+      },
+      {
+       "event": "Blankenburgverbinding tunnel outage, 1 Dec",
+       "effect": "road access",
+       "id": 8
+      },
+      {
+       "event": "Pusher tug hits Spijkenisserbrug pier, Oude Maas",
+       "effect": "shipping",
+       "id": 13
+      }
+     ],
+     "input_tokens": 4659,
+     "output_tokens": 1068
+    },
+    "run 3": {
+     "items": [
+      {
+       "id": 1,
+       "event": "Port of Rotterdam Authority cyber incident, 30 Nov",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 2,
+       "event": "Pilot capacity arrangement, 1 Dec",
+       "effect": "shipping",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 3,
+       "event": "Pilot capacity arrangement, 1 Dec",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 4,
+       "event": "Antwerp and Rotterdam barge congestion, 30 Nov",
+       "effect": "barge",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 5,
+       "event": "Cocaine seizure on Ecuador-Panama-Antwerp-Rotterdam ship, 1 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 6,
+       "event": "Blankenburg tunnels software outage, 1 Dec",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 7,
+       "event": "Heinenoordtunnel A29 crash, 1 Dec",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 8,
+       "event": "Blankenburg tunnels software outage, 1 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 9,
+       "event": "Cocaine seizure on Ecuador-Panama-Antwerp-Rotterdam ship, 1 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 10,
+       "event": "A15, A20, A16 Drechttunnel and A24 roadworks, week of 30 Nov",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 11,
+       "event": "Splashtours amphibious bus breakdown, 29 Nov",
+       "effect": "background",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 12,
+       "event": "A16 crash past Moerdijkbrug, 30 Nov",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 13,
+       "event": "Pusher tug hits Spijkenisserbrug pier, 29 Nov",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 14,
+       "event": "Kuehne+Nagel port operational updates, 25 Nov - 1 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      }
+     ],
+     "newest": [
+      {
+       "event": "Pilot capacity arrangement, 1 Dec",
+       "effect": "shipping",
+       "id": 2
+      },
+      {
+       "event": "Blankenburg tunnels software outage, 1 Dec",
+       "effect": "road access",
+       "id": 6
+      },
+      {
+       "event": "Cocaine seizure on Ecuador-Panama-Antwerp-Rotterdam ship, 1 Dec",
+       "effect": "other",
+       "id": 5
+      }
+     ],
+     "input_tokens": 4683,
+     "output_tokens": 1019
+    }
+   }
+  },
+  "2026-12-02": {
+   "items": [
+    {
+     "access": "full",
+     "affects": [
+      "Sea access"
+     ],
+     "carried_from": "2026-12-01",
+     "headline": "Capacity Arrangement Pilots - De-activate",
+     "impact": "Pilot-related restrictions have been lifted, so vessel arrivals and departures could no longer be held up by the arrangement. Planners may not need to adjust schedules for it, though the Harbour Coordination Center can answer questions.",
+     "language": "en",
+     "map": null,
+     "permission": null,
+     "published": "2026-12-01T13:16:40+01:00",
+     "severity": "low",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "The Port of Rotterdam has ended its pilot service capacity arrangement for all areas. Pilotage for all vessels is operating normally again, according to the notice published on 1 December.",
+     "url": "https://pin.portofrotterdam.com/pin-16887",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups"
+     ],
+     "carried_from": "2026-12-01",
+     "headline": "Na urenlange storing en verschrikkelijke ochtendspits is tunnel weer vrij",
+     "headline_en": "A24 Blankenburg tunnels reopen after hours-long software outage",
+     "impact": "The closure is over, so it should no longer affect today's plans. Trucks that were held up in the morning could still be running late on pickups and deliveries around the port.",
+     "language": "nl",
+     "map": null,
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-01T09:58:44+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "The Blankenburgverbinding (A24) tunnels reopened around 10:00 on Tuesday morning. A software fault had kept them closed for hours, causing a severe morning rush hour.",
+     "url": "https://www.rijnmond.nl/nieuws/2290836/na-urenlange-storing-en-verschrikkelijke-ochtendspits-is-tunnel-weer-vrij",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Heinenoordtunnel"
+     ],
+     "carried_from": "2026-12-01",
+     "headline": "Lange file voor Heinenoordtunnel door ongeluk, met twee rijstroken dicht",
+     "headline_en": "Crash before Heinenoordtunnel on A29 caused long delays; road now clear",
+     "impact": "Truck pickups and deliveries using this route on Tuesday morning may have run late. As the road is clear again, further delays from this incident appear unlikely to continue, though no further details are given.",
+     "language": "nl",
+     "map": {
+      "label": "Heinenoordtunnel",
+      "lat": 51.8324,
+      "lon": 4.5127,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-01T09:35:49+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "A collision between two cars just before the Heinenoordtunnel on the A29 closed two lanes on Tuesday morning and caused a long tailback, with delays of over an hour and a half. The road has since cleared.",
+     "url": "https://www.rijnmond.nl/nieuws/2290824/lange-file-voor-heinenoordtunnel-door-ongeluk-met-twee-rijstroken-dicht",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    }
+   ],
+   "answers": {
+    "run 2": {
+     "items": [
+      {
+       "id": 1,
+       "event": "Pilot service capacity arrangement, 1 Dec",
+       "effect": "the incident itself",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 2,
+       "event": "A24 Blankenburg tunnels software outage, 1 Dec",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 3,
+       "event": "Crash before Heinenoordtunnel on A29, 1 Dec",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      }
+     ],
+     "newest": [
+      {
+       "event": "A24 Blankenburg tunnels software outage, 1 Dec",
+       "effect": "road access",
+       "id": 2
+      }
+     ],
+     "input_tokens": 2006,
+     "output_tokens": 234
+    },
+    "run 3": {
+     "items": [
+      {
+       "id": 1,
+       "event": "Port of Rotterdam pilot service capacity arrangement ended, 1 Dec",
+       "effect": "shipping",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 2,
+       "event": "A24 Blankenburg tunnels software outage, 1 Dec",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 3,
+       "event": "Crash before Heinenoordtunnel on A29, 1 Dec",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      }
+     ],
+     "newest": [
+      {
+       "event": "A24 Blankenburg tunnels software outage, 1 Dec",
+       "effect": "road access",
+       "id": 2
+      }
+     ],
+     "input_tokens": 2030,
+     "output_tokens": 242
+    }
+   }
+  },
+  "2026-12-03": {
+   "items": [
+    {
+     "access": "headline-only",
+     "affects": [
+      "Containers",
+      "Sea access"
+     ],
+     "headline": "Premier Alliance to route two more Asia-Europe services through Suez",
+     "impact": null,
+     "language": "en",
+     "map": null,
+     "permission": null,
+     "published": "2026-12-02T14:15:56+01:00",
+     "severity": "medium",
+     "source": "The Loadstar",
+     "strike": null,
+     "summary": null,
+     "url": "https://theloadstar.com/premier-alliance-to-route-two-more-asia-europe-services-through-suez/",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Kethelplein"
+     ],
+     "headline": "Ravage na ongeluk in 'beruchte bocht' van A20 naar A4",
+     "headline_en": "Multi-car crash at Kethelplein in Schiedam, on the A20 curve to the A4 toward the Beneluxtunnel",
+     "impact": "The crash happened on the evening of 2 December, and the item gives no details on closures or lasting delays. Truck pickups near Kethelplein and the Beneluxtunnel route could be affected, but there is not enough information to judge this.",
+     "language": "nl",
+     "map": {
+      "label": "Kethelplein",
+      "lat": 51.9257,
+      "lon": 4.3655,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-02T21:53:55+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "A crash involving several cars happened Wednesday evening at Kethelplein in Schiedam, in the curve from the A20 to the A4 heading toward the Beneluxtunnel. Nothing is known about injuries, but the damage is heavy.",
+     "url": "https://www.rijnmond.nl/nieuws/2291709/ravage-na-ongeluk-in-beruchte-bocht-van-a20-naar-a4",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    }
+   ],
+   "answers": {
+    "run 2": {
+     "items": [
+      {
+       "id": 1,
+       "event": "single 1",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 2,
+       "event": "Kethelplein multi-car crash, 2 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      }
+     ],
+     "newest": [],
+     "input_tokens": 1694,
+     "output_tokens": 111
+    },
+    "run 3": {
+     "items": [
+      {
+       "id": 1,
+       "event": "single 1",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 2,
+       "event": "Kethelplein multi-car crash, 2 Dec",
+       "effect": "the incident itself",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      }
+     ],
+     "newest": [],
+     "input_tokens": 1718,
+     "output_tokens": 114
+    }
+   }
+  },
+  "2026-12-04": {
+   "items": [
+    {
+     "access": "full",
+     "affects": [
+      "Sea access",
+      "Truck pickups",
+      "Calandbrug"
+     ],
+     "earlier_notices": [
+      {
+       "headline": "Navigational information – Caland Bridge Disruption - Activate",
+       "published": "2026-12-04T04:01:15+01:00",
+       "severity": "low",
+       "url": "https://pin.portofrotterdam.com/pin-16895"
+      }
+     ],
+     "headline": "Navigational information – Caland Bridge Disruption - De-activate",
+     "impact": "The disruption is over, so the bridge may no longer hold up road or rail traffic or shipping that passes it. No action seems needed beyond checking with the Harbour Coordination Center if questions remain.",
+     "language": "en",
+     "map": {
+      "label": "Calandbrug",
+      "lat": 51.9012,
+      "lon": 4.2268,
+      "side": "left"
+     },
+     "permission": null,
+     "published": "2026-12-04T05:45:51+01:00",
+     "severity": "low",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "Ended 4 Dec 05:45. The Caland Bridge is working again after a disruption, according to a notice published on 4 December. The Harbour Coordination Center is the contact point for further information.",
+     "url": "https://pin.portofrotterdam.com/pin-16897",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Sea access"
+     ],
+     "also": [
+      {
+       "source": "PIN notices to shipping",
+       "url": "https://pin.portofrotterdam.com/pin-16890"
+      }
+     ],
+     "headline": "Visibility Arrangement - De-activate",
+     "impact": "The restricted-visibility arrangement for the City area is over, so related traffic limits may no longer apply there. Planners could check with the Harbour Coordination Center if vessel movements in that area were affected.",
+     "language": "en",
+     "map": null,
+     "permission": null,
+     "published": "2026-12-04T05:38:04+01:00",
+     "severity": "low",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "The Port of Rotterdam's Harbour Coordination Center has ended the Visibility Arrangement for the City area, effective from the notice published on Friday 4 December at 05:38.",
+     "url": "https://pin.portofrotterdam.com/pin-16896",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Sea access",
+      "Europoort"
+     ],
+     "earlier_notices": [
+      {
+       "headline": "Visibility Arrangement - Activate",
+       "published": "2026-12-04T02:30:29+01:00",
+       "severity": "high",
+       "url": "https://pin.portofrotterdam.com/pin-16891"
+      },
+      {
+       "headline": "Visibility Arrangement - Activate",
+       "published": "2026-12-04T03:23:03+01:00",
+       "severity": "low",
+       "url": "https://pin.portofrotterdam.com/pin-16893"
+      }
+     ],
+     "headline": "Visibility Arrangement - Activate",
+     "impact": "Vessel movements in these areas could be delayed while safe manoeuvring is assessed case by case, and arrivals or departures needing tugs may be affected. Planners may want to check with the Harbour Coordination Center for specific vessels.",
+     "language": "en",
+     "map": {
+      "label": "Europoort",
+      "lat": 51.9329,
+      "lon": 4.1736,
+      "side": "right"
+     },
+     "permission": null,
+     "published": "2026-12-04T03:48:43+01:00",
+     "severity": "high",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "The Visibility Arrangement was activated on 4 December for Europoort West, Europoort East and City, where visibility is or is expected to be below 500 meters. Vessels needing tugs are discussed with the Port Authority, pilots and tugs; below 200 meters, all vessels are.",
+     "url": "https://pin.portofrotterdam.com/pin-16894",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Barge",
+      "Sea access",
+      "Hinterland",
+      "Oude Maas"
+     ],
+     "headline": "Visibility Arrangement Hinterland - Activate",
+     "impact": "Vessels needing tugs could face case-by-case safety checks if visibility drops below 500 metres, and all vessels below 200 metres. Barge and sea-going calls in the Oude Maas, Dordrecht and Moerdijk area may see delays.",
+     "language": "en",
+     "map": {
+      "label": "Oude Maas",
+      "lat": 51.8474,
+      "lon": 4.4957,
+      "side": "right"
+     },
+     "permission": null,
+     "published": "2026-12-04T02:43:43+01:00",
+     "severity": "high",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "A visibility arrangement has been activated for the Hinterland area because visibility is, or may become, below 1000 metres. Measures are staged by visibility level, with closer attention on the Oude Maas, Dordrecht and Moerdijk.",
+     "url": "https://pin.portofrotterdam.com/pin-16892",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Barge",
+      "Containers",
+      "Hinterland",
+      "ECT Delta"
+     ],
+     "headline": "Limited Inland Barge Handling in Rotterdam",
+     "impact": "Barges calling at ECT Delta could face longer handling times, and container deliveries and schedules may shift. Planners could allow extra buffer for barge rotations and keep checking for updates.",
+     "language": "en",
+     "map": {
+      "label": "ECT Delta",
+      "lat": 51.9543,
+      "lon": 4.0293,
+      "side": "right"
+     },
+     "permission": null,
+     "published": "2026-12-03",
+     "severity": "high",
+     "source": "Contargo business news",
+     "strike": null,
+     "summary": "Crane problems at ECT Delta's DDE and DDN terminals are limiting how many inland barges can be handled in Rotterdam. Restrictions are expected at various times this week, and the operator is making the most of the available capacity.",
+     "url": "https://www.contargo.net/en/business/business-news/detail-business/limited-inland-barge-handling-in-rotterdam/",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Sea access",
+      "Truck pickups"
+     ],
+     "headline": "Weer van vandaag: grijs met eerst lokaal (dichte) mist",
+     "headline_en": "Cloudy and calm in Rijnmond today, with patchy dense fog this morning",
+     "impact": "Patchy dense fog this morning could reduce visibility and may slow ships on approach or in the port, as well as road traffic. Planners may want to allow some extra time for morning movements.",
+     "language": "nl",
+     "map": null,
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-04T05:47:39+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "Today is cloudy in the Rijnmond area, with patchy, locally dense fog this morning and possibly some haze. It stays mostly dry and calm with light wind, and the afternoon temperature is around 8 degrees.",
+     "url": "https://www.rijnmond.nl/nieuws/2292577/weer-van-vandaag-grijs-met-eerst-lokaal-dichte-mist",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Containers",
+      "Maasvlakte"
+     ],
+     "headline": "Koninklijk kijkje tussen de kranen: Amalia en Hussein ontdekken Rotterdamse haven",
+     "headline_en": "Princess Amalia and Jordan's crown prince visit APM Terminals on the Maasvlakte",
+     "impact": "The item describes only a visit and talks, with no operational changes. Closer cooperation between Rotterdam and Aqaba could one day affect trade between the two ports, but nothing concrete is given.",
+     "language": "nl",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-03T13:52:41+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "Princess Amalia and Jordan's crown prince Hussein visited the APM Terminals container terminal on the Maasvlakte. They discussed how the ports of Rotterdam and Aqaba in Jordan could work together more closely.",
+     "url": "https://www.rijnmond.nl/nieuws/2292213/koninklijk-kijkje-tussen-de-kranen-amalia-en-hussein-ontdekken-rotterdamse-haven",
+     "written_by": {
+      "api": "standard",
+      "model": "claude-sonnet-5-5",
+      "why": "rephrase retry: impact states consequences as certain (no \"could\", \"may\" or \"might\")"
+     }
+    }
+   ],
+   "answers": {
+    "run 2": {
+     "items": [
+      {
+       "id": 1,
+       "event": "Caland Bridge disruption, 4 Dec",
+       "effect": "the incident itself",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 2,
+       "event": "City area visibility arrangement, 4 Dec",
+       "effect": "shipping",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 3,
+       "event": "Europoort visibility arrangement, 4 Dec",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 4,
+       "event": "Hinterland visibility arrangement, 4 Dec",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 5,
+       "event": "ECT Delta crane problems limiting barge handling, Dec",
+       "effect": "barge",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 6,
+       "event": "Patchy dense fog in Rijnmond, 4 Dec morning",
+       "effect": "weather",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 7,
+       "event": "Princess Amalia and Jordan crown prince visit to APM Terminals",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      }
+     ],
+     "newest": [
+      {
+       "event": "Europoort visibility arrangement, 4 Dec",
+       "effect": "shipping",
+       "id": 3
+      },
+      {
+       "event": "Hinterland visibility arrangement, 4 Dec",
+       "effect": "shipping",
+       "id": 4
+      }
+     ],
+     "input_tokens": 3099,
+     "output_tokens": 491
+    },
+    "run 3": {
+     "items": [
+      {
+       "id": 1,
+       "event": "Caland Bridge disruption, 4 Dec",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 2,
+       "event": "City area visibility arrangement, 4 Dec",
+       "effect": "shipping",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 3,
+       "event": "Europoort visibility arrangement, 4 Dec",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 4,
+       "event": "Hinterland visibility arrangement, 4 Dec",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 5,
+       "event": "ECT Delta DDE and DDN crane problems, 3 Dec",
+       "effect": "barge",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 6,
+       "event": "Rijnmond morning fog, 4 Dec",
+       "effect": "weather",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 7,
+       "event": "Princess Amalia and Jordan crown prince visit to APM Terminals, 3 Dec",
+       "effect": "other",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      }
+     ],
+     "newest": [
+      {
+       "event": "City area visibility arrangement, 4 Dec",
+       "effect": "shipping",
+       "id": 2
+      },
+      {
+       "event": "Europoort visibility arrangement, 4 Dec",
+       "effect": "shipping",
+       "id": 3
+      },
+      {
+       "event": "Hinterland visibility arrangement, 4 Dec",
+       "effect": "shipping",
+       "id": 4
+      }
+     ],
+     "input_tokens": 3123,
+     "output_tokens": 525
+    }
+   }
+  },
+  "2026-12-05": {
+   "items": [
+    {
+     "access": "full",
+     "affects": [
+      "Sea access",
+      "Containers"
+     ],
+     "headline": "Capacity Arrangement Pilots - Activate",
+     "impact": "Ships arriving or leaving Rotterdam could wait up to 3 hours or longer for a pilot, which may delay berthing and sailings and shift terminal and barge planning. Planners could check with agents and the Harbour Coordination Center.",
+     "language": "en",
+     "map": null,
+     "permission": null,
+     "published": "2026-12-04T22:47:03+01:00",
+     "severity": "high",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "The pilot capacity arrangement at Rotterdam has been activated because demand for pilots has surged. Boarding a vessel may take up to 3 hours or more, and agents are told if an earlier slot becomes possible.",
+     "url": "https://pin.portofrotterdam.com/pin-16899",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Sea access",
+      "Maasvlakte"
+     ],
+     "headline": "Visibility Arrangement - De-activate",
+     "impact": "The measure is over, so any restrictions it placed on vessel movements in those areas no longer apply. Planners could see normal sea and river traffic flow resume, though checking with the Harbour Coordination Center may help confirm schedules.",
+     "language": "en",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": null,
+     "place_named": "Maasvlakte",
+     "published": "2026-12-04T08:24:08+01:00",
+     "severity": "low",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "Port of Rotterdam's Harbour Coordination Center announced on 4 December that the reduced-visibility measure has been lifted across all listed zones, from Maasvlakte 1 and 2 through Europoort and Botlek to the City and Hinterland areas.",
+     "url": "https://pin.portofrotterdam.com/pin-16898",
+     "written_by": {
+      "api": "standard",
+      "model": "claude-sonnet-5-5",
+      "why": "rephrase retry: summary copies the article (10+ words in a row)"
+     }
+    },
+    {
+     "access": "headline-only",
+     "affects": [],
+     "headline": "Rotterdam leads EU ports as freight holds at 3.4 billion tonnes in 2025 – Eurostat",
+     "impact": null,
+     "language": "en",
+     "map": null,
+     "permission": null,
+     "published": "2026-12-04T10:22:35+01:00",
+     "severity": "low",
+     "source": "PortsEurope",
+     "strike": null,
+     "summary": null,
+     "url": "https://www.portseurope.com/rotterdam-leads-eu-ports-as-freight-holds-at-3-4-billion-tonnes-in-2025-eurostat/",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups"
+     ],
+     "headline": "Auto's in brand na kettingbotsing op A16, snelweg deels afgesloten",
+     "headline_en": "Pile-up and car fires on the A16 near Ridderkerk cause long delays towards Rotterdam",
+     "impact": "Truck traffic towards Rotterdam could have been delayed on the A16 near Ridderkerk on Friday evening. The item does not say whether the road is still affected, so planners may want to check current traffic conditions before dispatching trucks.",
+     "language": "nl",
+     "map": null,
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-04T20:20:23+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "A pile-up involving four cars on the A16 near Ridderkerk on Friday evening left three of them burning. Police say nobody was hurt, and traffic towards Rotterdam was held up for a long time.",
+     "url": "https://www.rijnmond.nl/nieuws/2292828/autos-in-brand-na-kettingbotsing-op-a16-snelweg-deels-afgesloten",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Sea access",
+      "Truck pickups"
+     ],
+     "headline": "Grijs sinterklaasweekend met kans op dichte mist",
+     "headline_en": "Cloudy, dry weekend in Rijnmond with a chance of dense fog",
+     "impact": "Dense fog could reduce visibility and may affect shipping access to the port or road traffic around it. The item gives no details on actual restrictions, so planners may want to monitor conditions.",
+     "language": "nl",
+     "map": null,
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-04T12:05:20+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "A high-pressure area is bringing calm, dry but cloudy weather to the Rijnmond region this weekend. Mist, at times dense, may form now and then.",
+     "url": "https://www.rijnmond.nl/nieuws/2292611/grijs-sinterklaasweekend-met-kans-op-dichte-mist",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    }
+   ],
+   "answers": {
+    "run 2": {
+     "items": [
+      {
+       "id": 1,
+       "event": "Pilot capacity arrangement activated, 4 Dec",
+       "effect": "terminal operations",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 2,
+       "event": "Reduced-visibility measure lifted, 4 Dec",
+       "effect": "shipping",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 3,
+       "event": "single 3",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 4,
+       "event": "A16 pile-up near Ridderkerk, 4 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 5,
+       "event": "Dense fog risk, Rijnmond weekend",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      }
+     ],
+     "newest": [
+      {
+       "event": "Dense fog risk, Rijnmond weekend",
+       "effect": "shipping",
+       "id": 5
+      }
+     ],
+     "input_tokens": 2425,
+     "output_tokens": 320
+    },
+    "run 3": {
+     "items": [
+      {
+       "id": 1,
+       "event": "Pilot capacity arrangement activated, 4 Dec",
+       "effect": "terminal operations",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 2,
+       "event": "Maasvlakte reduced-visibility measure lifted, 4 Dec",
+       "effect": "shipping",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 3,
+       "event": "single 3",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 4,
+       "event": "A16 Ridderkerk pile-up, 4 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 5,
+       "event": "Rijnmond dense fog forecast, weekend of 5 Dec",
+       "effect": "weather",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      }
+     ],
+     "newest": [
+      {
+       "event": "Maasvlakte reduced-visibility measure lifted, 4 Dec",
+       "effect": "shipping",
+       "id": 2
+      }
+     ],
+     "input_tokens": 2449,
+     "output_tokens": 340
+    }
+   }
+  },
+  "2026-12-06": {
+   "items": [
+    {
+     "access": "full",
+     "affects": [
+      "Sea access",
+      "Rozenburgsesluis"
+     ],
+     "earlier_notices": [
+      {
+       "headline": "Navigational information – Rozenburg Lock Disruption - Activate",
+       "published": "2026-12-05T09:14:06+01:00",
+       "severity": "high",
+       "url": "https://pin.portofrotterdam.com/pin-16901"
+      }
+     ],
+     "headline": "Navigational information – Rozenburg Lock Disruption - De-activate",
+     "impact": "The disruption is over, so vessels could use the lock normally again. Planners may not need to adjust schedules for it, though they could check with the Harbour Coordination Center if in doubt.",
+     "language": "en",
+     "map": {
+      "label": "Rozenburgsesluis",
+      "lat": 51.8929,
+      "lon": 4.2288,
+      "side": "left"
+     },
+     "permission": null,
+     "published": "2026-12-05T10:43:09+01:00",
+     "severity": "low",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "Ended 5 Dec 10:43. A notice from 5 December says the Rozenburg Lock is operating again after a disruption. The Harbour Coordination Center is the contact point for further information.",
+     "url": "https://pin.portofrotterdam.com/pin-16902",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Sea access"
+     ],
+     "headline": "Capacity Arrangement Pilots - De-activate",
+     "impact": "The pilot service restriction is over, so pilot availability may no longer be a cause of vessel delays. Planners could treat it as back to normal.",
+     "language": "en",
+     "map": null,
+     "permission": null,
+     "published": "2026-12-05T07:02:21+01:00",
+     "severity": "low",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "The Port of Rotterdam has switched off the capacity arrangement for pilot services. Pilotage for all vessels in every area is operating normally again, according to a notice published on Saturday 5 December.",
+     "url": "https://pin.portofrotterdam.com/pin-16900",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    }
+   ],
+   "answers": {
+    "run 2": {
+     "items": [
+      {
+       "id": 1,
+       "event": "Rozenburg Lock disruption, 5 Dec",
+       "effect": "shipping",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 2,
+       "event": "Pilot capacity arrangement, 5 Dec",
+       "effect": "shipping",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      }
+     ],
+     "newest": [],
+     "input_tokens": 1747,
+     "output_tokens": 127
+    },
+    "run 3": {
+     "items": [
+      {
+       "id": 1,
+       "event": "Rozenburg Lock disruption, 5 Dec",
+       "effect": "the incident itself",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 2,
+       "event": "Pilot capacity arrangement, 5 Dec",
+       "effect": "shipping",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      }
+     ],
+     "newest": [],
+     "input_tokens": 1771,
+     "output_tokens": 129
+    }
+   }
+  },
+  "2026-12-07": {
+   "items": [
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Containers",
+      "Liquid bulk",
+      "Maasvlakte II"
+     ],
+     "headline": "Waterstofbrand leidingstraat Maasvlakte 2",
+     "headline_en": "A hydrogen pipeline leak at Maasvlakte 2 has caused an invisible but very hot fire that cannot be shut off",
+     "impact": "Truck access to and from Maasvlakte could be fully blocked, so pickups, deliveries and staff changes may be disrupted until the pipeline is made safe. Planners could expect lasting access problems and may need to inform drivers and suppliers.",
+     "language": "nl",
+     "map": {
+      "label": "Maasvlakte II",
+      "lat": 51.9552,
+      "lon": 3.9837,
+      "side": "left"
+     },
+     "permission": null,
+     "published": "2026-12-07T04:18:34+01:00",
+     "severity": "high",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "A hydrogen pipeline leak at Maasvlakte 2 has caused an invisible but very hot fire that cannot be shut off. The N15 toward Maasvlakte is closed, nobody can enter or leave the area, and the response has been scaled up to GRIP 2.",
+     "url": "https://pin.portofrotterdam.com/pin-16904",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Sea access"
+     ],
+     "headline": "Capacity Arrangement Pilots - Activate",
+     "impact": "Ships could wait longer for a pilot when arriving or leaving, which may delay vessel calls and cargo availability. Planners may want to allow extra time and contact the Harbour Coordination Center for updates.",
+     "language": "en",
+     "map": null,
+     "permission": null,
+     "published": "2026-12-07T00:59:08+01:00",
+     "severity": "high",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "Rotterdam has activated its pilot capacity arrangement because demand for pilots has surged. Boarding may take 3 hours or longer, and agents are told if an earlier boarding can be arranged.",
+     "url": "https://pin.portofrotterdam.com/pin-16903",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    }
+   ],
+   "answers": {
+    "run 2": {
+     "items": [
+      {
+       "id": 1,
+       "event": "Maasvlakte 2 hydrogen pipeline leak fire, 7 Dec",
+       "effect": "the incident itself",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 1,
+       "event": "Maasvlakte 2 hydrogen pipeline leak fire, 7 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 2,
+       "event": "Pilot capacity arrangement activated, 7 Dec",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      }
+     ],
+     "newest": [
+      {
+       "event": "Maasvlakte 2 hydrogen pipeline leak fire, 7 Dec",
+       "effect": "road access",
+       "id": 1
+      }
+     ],
+     "input_tokens": 1851,
+     "output_tokens": 256
+    },
+    "run 3": {
+     "items": [
+      {
+       "id": 1,
+       "event": "Maasvlakte 2 hydrogen pipeline leak and fire, 7 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 1,
+       "event": "Maasvlakte 2 hydrogen pipeline leak and fire, 7 Dec",
+       "effect": "the incident itself",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 2,
+       "event": "Pilot capacity arrangement activated, 7 Dec",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      }
+     ],
+     "newest": [
+      {
+       "event": "Maasvlakte 2 hydrogen pipeline leak and fire, 7 Dec",
+       "effect": "road access",
+       "id": 1
+      },
+      {
+       "event": "Pilot capacity arrangement activated, 7 Dec",
+       "effect": "shipping",
+       "id": 2
+      }
+     ],
+     "input_tokens": 1875,
+     "output_tokens": 297
+    }
+   }
+  },
+  "2026-12-08": {
+   "items": [
+    {
+     "access": "full",
+     "affects": [
+      "Containers",
+      "Truck pickups",
+      "Rail",
+      "Maasvlakte"
+     ],
+     "headline": "Update: Maasvlakte accessible to traffic again",
+     "impact": "Delays that built up in container handling and maritime traffic could clear gradually as terminals restart. Truck pickups may still be affected by the closed Prinses Máximaweg, so planners could check the latest road status before dispatching.",
+     "language": "en",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": null,
+     "published": "2026-12-07T09:48:06+01:00",
+     "severity": "low",
+     "source": "Port of Rotterdam Authority news & press releases",
+     "strike": null,
+     "summary": "A hydrogen pipeline leak caused a fire on the Prinses Máximaweg on the Maasvlakte and closed roads and rail links. Later updates say terminals are resuming work and several roads and the truck parking reopened around 5 p.m., while the Prinses Máximaweg stays closed.",
+     "url": "https://www.portofrotterdam.com/en/news-and-press-releases/update-maasvlakte-accessible-traffic-again",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Sea access",
+      "Liquid bulk",
+      "Containers",
+      "Europoort"
+     ],
+     "earlier_notices": [
+      {
+       "headline": "Visibility Arrangement - De-activate",
+       "published": "2026-12-07T08:19:18+01:00",
+       "severity": "low",
+       "url": "https://pin.portofrotterdam.com/pin-16906"
+      },
+      {
+       "headline": "Visibility Arrangement - Activate",
+       "published": "2026-12-07T17:00:09+01:00",
+       "severity": "high",
+       "url": "https://pin.portofrotterdam.com/pin-16910"
+      },
+      {
+       "headline": "Visibility Arrangement - Activate",
+       "published": "2026-12-08T09:22:36+01:00",
+       "severity": "high",
+       "url": "https://pin.portofrotterdam.com/pin-16912"
+      },
+      {
+       "headline": "Visibility Arrangement - Activate",
+       "published": "2026-12-08T09:36:24+01:00",
+       "severity": "high",
+       "url": "https://pin.portofrotterdam.com/pin-16913"
+      }
+     ],
+     "headline": "Visibility Arrangement - Activate",
+     "impact": "Vessel movements needing tugs in these areas could be delayed or restricted while fog persists. Planners may want to allow extra time and check with the Harbour Coordination Center. If visibility drops below 200 metres, all vessels are assessed.",
+     "language": "en",
+     "map": {
+      "label": "Europoort",
+      "lat": 51.9329,
+      "lon": 4.1736,
+      "side": "right"
+     },
+     "permission": null,
+     "published": "2026-12-08T09:55:39+01:00",
+     "severity": "high",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "The Visibility Arrangement has been activated for Europoort West, Europoort East and Botlek because visibility is, or is forecast to be, under 500 metres. Vessels needing tugs are assessed individually for safe manoeuvring.",
+     "url": "https://pin.portofrotterdam.com/pin-16914",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Sea access",
+      "Maasvlakte"
+     ],
+     "headline": "Visibility Arrangement - De-activate",
+     "impact": "The visibility measure is over, so any limits on vessel movements it caused may no longer apply. Planners could check with the Harbour Coordination Center before relying on revised schedules.",
+     "language": "en",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": null,
+     "place_named": "Maasvlakte",
+     "published": "2026-12-07T20:13:20+01:00",
+     "severity": "low",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "Port authorities ended the reduced-visibility arrangement on the evening of 7 December. The end covers Maasvlakte 1 and 2, both Europoort sections, Botlek, City and Hinterland. The Harbour Coordination Center can answer questions.",
+     "url": "https://pin.portofrotterdam.com/pin-16911",
+     "written_by": {
+      "api": "standard",
+      "model": "claude-sonnet-5-5",
+      "why": "rephrase retry: summary copies the article (10+ words in a row)"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Sea access",
+      "Barge",
+      "Hinterland",
+      "Oude Maas"
+     ],
+     "headline": "Visibility Arrangement Hinterland - Activate",
+     "impact": "Vessels needing tugs could face delays or be held if visibility falls below 500 meters, and all vessels could be affected below 200 meters. Barge and sea traffic on the Oude Maas towards Dordrecht and Moerdijk may be slowed.",
+     "language": "en",
+     "map": {
+      "label": "Oude Maas",
+      "lat": 51.8474,
+      "lon": 4.4957,
+      "side": "right"
+     },
+     "permission": null,
+     "published": "2026-12-07T16:59:42+01:00",
+     "severity": "high",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "A visibility arrangement was activated for the Hinterland area because visibility is, or is expected to be, below 1000 meters. Extra attention applies on the Oude Maas, Dordrecht and Moerdijk, with case-by-case checks on vessel manoeuvring if visibility drops further.",
+     "url": "https://pin.portofrotterdam.com/pin-16909",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Liquid bulk",
+      "Maasvlakte",
+      "Maasvlakte II"
+     ],
+     "headline": "Update incident leidingstraat Maasvlakte 2",
+     "headline_en": "Maasvlakte 2 pipeline incident: some roads reopen, no shipping restrictions",
+     "impact": "Truck pickups to and from Maasvlakte could face delays or detours, and the Europaweg route may be busier. Planners may want to limit trips to essential ones. Vessel movements could continue as normal.",
+     "language": "nl",
+     "map": {
+      "label": "Maasvlakte II",
+      "lat": 51.9552,
+      "lon": 3.9837,
+      "side": "left"
+     },
+     "permission": null,
+     "published": "2026-12-07T13:16:55+01:00",
+     "severity": "high",
+     "source": "PIN notices to shipping",
+     "strike": null,
+     "summary": "A pipeline corridor incident on Maasvlakte 2 continues. Controlled flaring is lowering pressure in a hydrogen pipeline, so emergency services can get closer and some roads are usable again. An alternative route via Europaweg exists; shipping has no restrictions.",
+     "url": "https://pin.portofrotterdam.com/pin-16908",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Containers",
+      "Barge",
+      "Truck pickups",
+      "Maasvlakte"
+     ],
+     "headline": "Update: Terminals on the Maasvlakte have resumed operations",
+     "impact": "Container handling at Maasvlakte terminals could still run slower for a while, so barge and truck planners may want to allow extra time for pickups and deliveries.",
+     "language": "en",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": null,
+     "published": "2026-12-08",
+     "severity": "medium",
+     "source": "Contargo business news",
+     "strike": null,
+     "summary": "Contargo reports that the terminals on the Maasvlakte are fully operating again after the major fire in the Rotterdam port area. Some terminal handling delays remain because of the earlier restrictions.",
+     "url": "https://www.contargo.net/en/business/business-news/detail-business/update-terminals-on-the-maasvlakte-have-resumed-operations/",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Rhine",
+      "Barge",
+      "Containers",
+      "Hinterland"
+     ],
+     "headline": "Current Low Water Levels – Important Information for Our Customers",
+     "impact": "Barge container transport on the Rhine to and from Rotterdam could become more expensive, and surcharges may shift with market and water conditions. Contargo's transport obligation could stop at the stated gauge levels, so planners may need to check alternatives early.",
+     "language": "en",
+     "map": null,
+     "permission": null,
+     "published": "2026-12-08",
+     "severity": "medium",
+     "source": "Contargo business news",
+     "strike": null,
+     "summary": "Contargo reports low Rhine water levels at Emmerich, Ruhrort, Cologne and Kaub. It applies low-water surcharges below set gauge levels until further notice and says it may change them daily.",
+     "url": "https://www.contargo.net/en/business/business-news/detail-business/current-low-water-levels-important-information-for-our-customers-1/",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Containers",
+      "Truck pickups",
+      "Rail",
+      "Barge",
+      "Hinterland"
+     ],
+     "headline": "Rotterdam: Terminals on the Maasvlakte temporarily suspend operations",
+     "impact": "Cargo moving via the affected Maasvlakte terminals by truck, rail or barge could face significant delays along the chain. Pernis/CTT and the eastern terminals are not restricted, so rerouting may be possible. Planners may want to await updates, as no end time is given.",
+     "language": "en",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": null,
+     "published": "2026-12-07",
+     "severity": "high",
+     "source": "Contargo business news",
+     "strike": null,
+     "summary": "A leak in a hydrogen pipeline on the Maasvlakte caused a fire on Sunday evening that is still not under control. All road, rail and barge traffic to and from the area is halted, and terminals from Europoort onwards have paused operations.",
+     "url": "https://www.contargo.net/en/business/business-news/detail-business/rotterdam-terminals-on-the-maasvlakte-temporarily-suspend-operations/",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "headline-only",
+     "affects": [
+      "Liquid bulk",
+      "Maasvlakte"
+     ],
+     "headline": "Hydrogen pipeline fire shuts Rotterdam’s Maasvlakte",
+     "impact": null,
+     "language": "en",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": null,
+     "published": "2026-12-07T11:26:24+01:00",
+     "severity": "high",
+     "source": "PortsEurope",
+     "strike": null,
+     "summary": null,
+     "url": "https://www.portseurope.com/hydrogen-pipeline-fire-shuts-rotterdams-maasvlakte/",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "headline-only",
+     "affects": [
+      "Liquid bulk",
+      "Sea access",
+      "Maasvlakte"
+     ],
+     "headline": "Hydrogen pipeline fire shuts down port activity at Maasvlakte",
+     "impact": null,
+     "language": "en",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": null,
+     "published": "2026-12-07T12:11:50+01:00",
+     "severity": "high",
+     "source": "The Loadstar",
+     "strike": null,
+     "summary": null,
+     "url": "https://theloadstar.com/hydrogen-pipeline-fire-shuts-down-port-activity-at-maasvlakte/",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Hinterland",
+      "A15"
+     ],
+     "headline": "Lange files op A16 en A15 door ongelukken",
+     "headline_en": "Long traffic jams on A16 and A15 near Rotterdam after accidents",
+     "impact": "Truck pickups and deliveries using the A15 or A16 could be delayed by up to about an hour. Planners may want to allow extra time for trucks heading to or from the port this morning.",
+     "language": "nl",
+     "map": {
+      "label": "A15",
+      "lat": 51.8686,
+      "lon": 4.2714,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-08T09:44:33+01:00",
+     "severity": "medium",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "Accidents on the A16 and A15 caused long traffic jams in the Rotterdam region on Tuesday morning. Drivers faced extra travel time of up to almost an hour.",
+     "url": "https://www.rijnmond.nl/nieuws/2294505/lange-files-op-a16-en-a15-door-ongelukken",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Hinterland",
+      "Maasvlakte"
+     ],
+     "headline": "Brand in waterstofleiding op de Maasvlakte na ruim een dag uit",
+     "headline_en": "Hydrogen pipeline fire on the Maasvlakte is out after more than a day",
+     "impact": "The Maasvlakte was unreachable for traffic for a long time during the fire, so truck pickups and deliveries could have been delayed. The article does not say whether access has been restored, so check current road status before planning.",
+     "language": "nl",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-08T07:52:46+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "Gasunie reports that the fire in the hydrogen pipeline on the Maasvlakte has been put out this morning. Nitrogen pumped past the leak extinguished the flames, which had burned for over a day.",
+     "url": "https://www.rijnmond.nl/nieuws/2294469/brand-in-waterstofleiding-op-de-maasvlakte-na-ruim-een-dag-uit",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Liquid bulk",
+      "Maasvlakte"
+     ],
+     "headline": "LEES TERUG: Pas dinsdag geen waterstof meer in leiding | Schade brand loopt in de miljoenen",
+     "headline_en": "Hydrogen pipeline fire on Maasvlakte: damage in the millions, pipeline not hydrogen-free until Tuesday",
+     "impact": "The item gives too little detail on terminals, cargo or road and fairway restrictions to judge the effect on logistics planning. Planners may want to follow the live blog for updates.",
+     "language": "nl",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-07T20:06:42+01:00",
+     "severity": "medium",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "A live blog follows a fire in a hydrogen pipeline on the Maasvlakte. The headline says the pipeline will only be free of hydrogen on Tuesday and that the damage runs into the millions.",
+     "url": "https://www.rijnmond.nl/nieuws/2294112/lees-terug-pas-dinsdag-geen-waterstof-meer-in-leiding-schade-brand-loopt-in-de-miljoenen",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Liquid bulk",
+      "Maasvlakte"
+     ],
+     "headline": "Enorme economische schade door waterstofbrand: 'Loopt in de miljoenen'",
+     "headline_en": "Hydrogen pipeline fire on the Maasvlakte causes damage in the millions",
+     "impact": null,
+     "language": "nl",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-07T17:24:41+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "A fire in a hydrogen pipeline on the Maasvlakte is causing major financial damage, according to a port economist and a Deltalinqs representative. Whether insurance covers the losses is not yet certain.",
+     "url": "https://www.rijnmond.nl/nieuws/2294056/enorme-economische-schade-door-waterstofbrand-loopt-in-de-miljoenen",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Hinterland",
+      "Botlekbrug"
+     ],
+     "headline": "Let op: deze wegen, tunnels en brug gaan dicht voor werkzaamheden",
+     "headline_en": "Roadworks this week on several motorways, plus Botlekbrug and Heinenoordtunnel maintenance",
+     "impact": "Closures on these roads, the Botlekbrug and the Heinenoordtunnel could disrupt truck pickups and deliveries to and from the port this week. Planners may want to check the exact closure times and allow extra transit time.",
+     "language": "nl",
+     "map": {
+      "label": "Botlekbrug",
+      "lat": 51.8713,
+      "lon": 4.3301,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-07T16:22:25+01:00",
+     "severity": "medium",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "Contractors are starting a busy week of Rijkswaterstaat roadworks on the A4, A13, A20, A27, A29 and N59. The Botlekbrug and the Heinenoordtunnel are also due for maintenance this week.",
+     "url": "https://www.rijnmond.nl/nieuws/2293937/let-op-deze-wegen-tunnels-en-brug-gaan-dicht-voor-werkzaamheden",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Liquid bulk",
+      "Maasvlakte"
+     ],
+     "headline": "Waarom duurt een waterstofbrand zo lang? Vijf vragen na de afsluiting van de Maasvlakte",
+     "headline_en": "Maasvlakte closed for hours after hydrogen pipeline fire; Rijnmond explains",
+     "impact": "The closure could have disrupted truck pickups and deliveries on the Maasvlakte. The item does not say whether the area has reopened or which terminals were affected, so planners may want to check current status.",
+     "language": "nl",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-07T12:18:02+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "The Maasvlakte was closed for hours, today and overnight, because of a fire in a hydrogen pipeline. Rijnmond published an explainer answering five questions about hydrogen and how such a fire can start.",
+     "url": "https://www.rijnmond.nl/nieuws/2293887/waarom-duurt-een-waterstofbrand-zo-lang-vijf-vragen-na-de-afsluiting-van-de-maasvlakte",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Liquid bulk",
+      "Maasvlakte"
+     ],
+     "headline": "LEES TERUG: Wegen weer open op Maasvlakte | 'Brand gaat komende nacht pas uit'",
+     "headline_en": "Roads reopen on Maasvlakte; hydrogen pipeline fire still burning",
+     "impact": "Reopened roads could ease truck access to Maasvlakte terminals, but the fire still burning may mean renewed restrictions or disruption. Planners may want to check current access and terminal advice before dispatching trucks.",
+     "language": "nl",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-07T12:04:28+01:00",
+     "severity": "medium",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "A fire in a hydrogen pipeline on the Maasvlakte was followed in a live blog on Monday. The headline says roads there have reopened and that the fire is only due to burn out during the coming night.",
+     "url": "https://www.rijnmond.nl/nieuws/2293960/lees-terug-wegen-weer-open-op-maasvlakte-brand-gaat-komende-nacht-pas-uit",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Maasvlakte II"
+     ],
+     "headline": "Geen luchtalarm vanwege waterstofbrand, wel NL-Alert",
+     "headline_en": "Monthly siren test cancelled in Rotterdam region due to hydrogen fire on Tweede Maasvlakte",
+     "impact": "The item does not say whether port operations are affected by the fire, so planners may want to check with terminals on Tweede Maasvlakte directly. Not enough detail to judge cargo or route effects.",
+     "language": "nl",
+     "map": {
+      "label": "Maasvlakte II",
+      "lat": 51.9552,
+      "lon": 3.9837,
+      "side": "left"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-07T11:39:25+01:00",
+     "severity": "medium",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "The monthly air-raid siren test in the Rotterdam-Rijnmond and Zuid-Holland Zuid safety regions was skipped. Sirens stay silent to avoid unrest and confusion over the hydrogen fire on Tweede Maasvlakte, and an NL-Alert was used instead.",
+     "url": "https://www.rijnmond.nl/nieuws/2293942/geen-luchtalarm-vanwege-waterstofbrand-wel-nl-alert",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Containers",
+      "Maasvlakte"
+     ],
+     "headline": "'Waterstofbrand Maasvlakte veroorzaakt door graafwerkzaamheden'",
+     "headline_en": "Maasvlakte hydrogen pipeline leak possibly caused by digging work",
+     "impact": "The closure of the Maasvlakte could disrupt truck access and cargo handling there. The text gives no details on duration or affected terminals, so planners may want to check with their terminals.",
+     "language": "nl",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-07T11:06:37+01:00",
+     "severity": "medium",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "A leak in a hydrogen pipeline on the Maasvlakte, which led to the area being closed off, may have been caused by digging work. This is the possible cause given in the report.",
+     "url": "https://www.rijnmond.nl/nieuws/2293906/waterstofbrand-maasvlakte-veroorzaakt-door-graafwerkzaamheden",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Maasvlakte"
+     ],
+     "headline": "LEES TERUG: N15 na uren open voor verkeer, Maasvlakte weer bereikbaar",
+     "headline_en": "N15 reopens after hydrogen pipeline fire; Maasvlakte reachable again",
+     "impact": null,
+     "language": "nl",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-07T08:49:07+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "A live blog covered Monday's fire in a hydrogen pipeline on the Maasvlakte. According to the headline, the N15 reopened after several hours and the Maasvlakte is reachable again.",
+     "url": "https://www.rijnmond.nl/nieuws/2293772/lees-terug-n15-na-uren-open-voor-verkeer-maasvlakte-weer-bereikbaar",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Containers",
+      "Hinterland",
+      "Maasvlakte",
+      "A15"
+     ],
+     "headline": "Maasvlakte nog lang dicht: dit zijn de gevolgen voor het verkeer",
+     "headline_en": "Hydrogen pipeline leak and fire close N15 and A15, cutting off Maasvlakte",
+     "impact": "Trucks heading to or from Maasvlakte terminals could face long delays or be unable to get through while the roads stay closed. Planners may want to postpone pickups and deliveries and check for an alternative route.",
+     "language": "nl",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-07T08:00:48+01:00",
+     "severity": "high",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "A hydrogen pipeline leak followed by a fire has cut off Maasvlakte to traffic for now. The N15 and A15 are closed, Rijkswaterstaat warns of major congestion, and people are advised to postpone travel.",
+     "url": "https://www.rijnmond.nl/nieuws/2293761/maasvlakte-nog-lang-dicht-dit-zijn-de-gevolgen-voor-het-verkeer",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Liquid bulk"
+     ],
+     "headline": "Onzichtbare vlammen, tot 2000 graden: zo pakt de brandweer een waterstofbrand aan",
+     "headline_en": "Fire brigade tackles hard-to-see hydrogen fire in the Port of Rotterdam",
+     "impact": null,
+     "language": "nl",
+     "map": null,
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-07T07:39:46+01:00",
+     "severity": "low",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "The fire brigade is dealing with a hydrogen fire in the Rotterdam port. Such a fire is invisible to the eye, can get extremely hot, and cannot be put out with water, which makes fighting it difficult.",
+     "url": "https://www.rijnmond.nl/nieuws/2293765/onzichtbare-vlammen-tot-2000-graden-zo-pakt-de-brandweer-een-waterstofbrand-aan",
+     "written_by": {
+      "api": "standard",
+      "model": "claude-sonnet-5-5",
+      "why": "rephrase retry: impact states consequences as certain (no \"could\", \"may\" or \"might\")"
+     }
+    },
+    {
+     "access": "full",
+     "affects": [
+      "Truck pickups",
+      "Containers",
+      "Hinterland",
+      "Maasvlakte"
+     ],
+     "headline": "Maasvlakte volledig dicht na brand in gasleiding, 'bedrijven urenlang niet bereikbaar'",
+     "headline_en": "Maasvlakte access road N15 closed after hydrogen pipeline fire",
+     "impact": "Truck pickups and deliveries to and from Maasvlakte could be blocked or delayed while the N15 stays closed. Planners may want to check with terminals and hauliers about rescheduling.",
+     "language": "nl",
+     "map": {
+      "label": "Maasvlakte",
+      "lat": 51.9544,
+      "lon": 4.0198,
+      "side": "right"
+     },
+     "permission": {
+      "granted": "2026-11-19",
+      "impact": true,
+      "max_sentences": 2
+     },
+     "published": "2026-12-07T05:37:46+01:00",
+     "severity": "high",
+     "source": "RTV Rijnmond",
+     "strike": null,
+     "summary": "The access road to Maasvlakte was closed on Monday after a hydrogen pipeline leak caused a fire. The N15 is shut near Oostvoorne, so trucks cannot enter or leave the industrial area.",
+     "url": "https://www.rijnmond.nl/nieuws/2293735/maasvlakte-volledig-dicht-na-brand-in-gasleiding-bedrijven-urenlang-niet-bereikbaar",
+     "written_by": {
+      "api": "batch",
+      "model": "claude-sonnet-5-5"
+     }
+    }
+   ],
+   "answers": {
+    "run 2": {
+     "items": [
+      {
+       "id": 1,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 2,
+       "event": "Europoort visibility arrangement, 8 Dec",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 3,
+       "event": "Maasvlakte visibility arrangement, 7 Dec",
+       "effect": "shipping",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 4,
+       "event": "Hinterland visibility arrangement, 7 Dec",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 5,
+       "event": "Maasvlakte 2 pipeline incident, 7 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 6,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "terminal operations",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 7,
+       "event": "Rhine low water levels, 8 Dec",
+       "effect": "costs or surcharges",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 8,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "terminal operations",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 9,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "terminal operations"
+      },
+      {
+       "id": 10,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "terminal operations"
+      },
+      {
+       "id": 11,
+       "event": "A15 and A16 accident traffic jams, 8 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 12,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "the incident itself",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 13,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "the incident itself"
+      },
+      {
+       "id": 14,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "the incident itself"
+      },
+      {
+       "id": 15,
+       "event": "Roadworks and Botlekbrug and Heinenoordtunnel maintenance, week of 7 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 16,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 17,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 18,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "the incident itself"
+      },
+      {
+       "id": 19,
+       "event": "Maasvlakte hydrogen pipeline leak cause, 7 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "road access"
+      },
+      {
+       "id": 20,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 21,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 22,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "the incident itself"
+      },
+      {
+       "id": 23,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      }
+     ],
+     "newest": [
+      {
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "road access",
+       "id": 1
+      },
+      {
+       "event": "Europoort visibility arrangement, 8 Dec",
+       "effect": "shipping",
+       "id": 2
+      },
+      {
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "terminal operations",
+       "id": 6
+      },
+      {
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "the incident itself",
+       "id": 12
+      }
+     ],
+     "input_tokens": 7143,
+     "output_tokens": 1624
+    },
+    "run 3": {
+     "items": [
+      {
+       "id": 1,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 2,
+       "event": "Europoort visibility arrangement, 8 Dec",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 3,
+       "event": "Visibility arrangement ended, 7 Dec",
+       "effect": "shipping",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 4,
+       "event": "Hinterland visibility arrangement, 7 Dec",
+       "effect": "shipping",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 5,
+       "event": "Maasvlakte 2 pipeline incident, 7 Dec",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 6,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "terminal operations",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 7,
+       "event": "Rhine low water levels, Dec 2026",
+       "effect": "low water",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 8,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "terminal operations",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 9,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "terminal operations"
+      },
+      {
+       "id": 10,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "shipping"
+      },
+      {
+       "id": 11,
+       "event": "A15 and A16 accident traffic jams, 8 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 12,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "the incident itself",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 13,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "pipeline or liquid bulk"
+      },
+      {
+       "id": 14,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "costs or surcharges"
+      },
+      {
+       "id": 15,
+       "event": "Botlekbrug and Heinenoordtunnel maintenance, week of 7 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 16,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 17,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "the incident itself",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 18,
+       "event": "Monthly siren test cancelled after Maasvlakte II hydrogen fire, 7 Dec",
+       "effect": "other",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 19,
+       "event": "Maasvlakte hydrogen pipeline leak, possibly from digging work, 7 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "road access"
+      },
+      {
+       "id": 20,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "road access",
+       "state": "ended or reopened",
+       "background_joins": "none"
+      },
+      {
+       "id": 21,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      },
+      {
+       "id": 22,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "background",
+       "state": "started or ongoing",
+       "background_joins": "the incident itself"
+      },
+      {
+       "id": 23,
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "road access",
+       "state": "started or ongoing",
+       "background_joins": "none"
+      }
+     ],
+     "newest": [
+      {
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "road access",
+       "id": 1
+      },
+      {
+       "event": "Europoort visibility arrangement, 8 Dec",
+       "effect": "shipping",
+       "id": 2
+      },
+      {
+       "event": "Visibility arrangement ended, 7 Dec",
+       "effect": "shipping",
+       "id": 3
+      },
+      {
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "terminal operations",
+       "id": 6
+      },
+      {
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "the incident itself",
+       "id": 12
+      },
+      {
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "costs or surcharges",
+       "id": 14
+      },
+      {
+       "event": "Maasvlakte hydrogen pipeline fire, 7 Dec",
+       "effect": "other",
+       "id": 18
+      }
+     ],
+     "input_tokens": 7167,
+     "output_tokens": 1752
+    }
+   }
+  }
+ }
+}

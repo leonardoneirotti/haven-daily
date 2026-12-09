@@ -22,7 +22,9 @@ The order, and why:
 6. **Summariser, collected** (`haven.summarise.finish_batch`): waits at most 20 minutes, Haiku
    fallback for what the batch didn't answer.
 7. **Strike flag** (`haven.strike.read_strike_flag`) from today's items and the stored days.
-8. **Write** the three files.
+8. **The brief's items**: today's with the last 24 hours, one item per story (`haven.carry`), then
+   same news on one card (`haven.grouping`, one Haiku call, #230).
+9. **Write** the three files.
 
 **Each step catches its own errors** (hard rule 9): the steps already turn a source or API problem
 into failure lines; a crash inside a step (a bug of ours) becomes one more line, `unexpected error
@@ -55,7 +57,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Callable
 
-from haven import ais, carry, clock, ongoing, ships_now, storage
+from haven import ais, carry, clock, grouping, ongoing, ships_now, storage
 from haven.collect import ArticleResult, CollectResult, add_article_text, run_collect
 from haven.config import load_filter, load_sources
 from haven.env import load_env
@@ -104,6 +106,7 @@ class Steps:
     weather: Callable = read_weather  # (fetcher, read_at) -> WeatherResult
     rhine: Callable = read_rhine  # (fetcher, read_at) -> RhineResult
     ships: Callable = _read_ships  # (read_at) -> ais.AisResult, only when ships are asked for (#156)
+    group: Callable = grouping.group  # (items, client) -> grouping.GroupResult (#230)
 
 
 @dataclass(frozen=True)
@@ -286,6 +289,14 @@ def run(*, last_trigger: bool = False, data_dir: Path = storage.DATA_DIR, utc_no
     previous = carry.guarded(carry.EARLIER_BRIEFS, failures,
                              lambda: ongoing.previous_items(today, data_dir / "briefs", failures), [])
     shown, still, counts = carry.combine(today, read_at, shown, previous, failures)
+    # Same news, one card (#230): one Haiku call labels the items; one card per event and effect, the
+    # newest report leads. No answer, or a crash: the items as they are, with a failure line (#229).
+    grouped = None
+    if not ai_down:  # the reduced brief (§5.6) has no AI at all
+        grouped = carry.guarded(grouping.SOURCE, failures, lambda: steps.group(shown, client), None)
+    if grouped is not None:
+        failures.extend(grouped.failures)
+        shown = grouped.items
     brief = {
         "date": today.isoformat(),
         "sample": False,
@@ -299,7 +310,7 @@ def run(*, last_trigger: bool = False, data_dir: Path = storage.DATA_DIR, utc_no
             "items_collected": len(collected.items),
             "duplicates": collected.duplicates,
             "items_kept": len(shown_at),
-            "same_story_merged": counts["same_story_merged"],
+            "same_story_merged": counts["same_story_merged"] + (grouped.merged if grouped else 0),
             "carried_over": counts["carried_over"],
             "repeats_dropped": counts["repeats"],
             "still_in_effect_updates": counts["updates"],
@@ -307,7 +318,7 @@ def run(*, last_trigger: bool = False, data_dir: Path = storage.DATA_DIR, utc_no
             "ai_unavailable": ai_down,
             "feeds_read_at": collected.feeds_read_at,
             "failures": failures + status_failures + hidden_items(shown),  # printed in the run log too
-            "ai_usage": _usage(filtered, summary),
+            "ai_usage": _usage(filtered, summary, grouped),
         },
         "ships": ship_snapshot,  # None unless asked for (#156)
     }
@@ -344,7 +355,7 @@ def _known_strikes(today: date, data_dir: Path) -> list[dict]:
     return known_strikes(days)
 
 
-def _usage(filtered: FilterResult, summary: SummaryResult | None) -> dict:
+def _usage(filtered: FilterResult, summary: SummaryResult | None, grouped=None) -> dict:
     """Calls and tokens per AI step, for the week-one cost check (§2 AI budget)."""
     summary = summary or SummaryResult(items=[], failures=[], unavailable=None)
     return {
@@ -357,6 +368,9 @@ def _usage(filtered: FilterResult, summary: SummaryResult | None) -> dict:
                        "batch_output_tokens": summary.batch_output_tokens,
                        "standard_input_tokens": summary.standard_input_tokens,
                        "standard_output_tokens": summary.standard_output_tokens},
+        "grouping": {"calls": grouped.calls if grouped else 0,  # #230, Haiku 5.5 standard
+                     "input_tokens": grouped.input_tokens if grouped else 0,
+                     "output_tokens": grouped.output_tokens if grouped else 0},
     }
 
 

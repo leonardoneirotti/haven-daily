@@ -26,6 +26,7 @@ from types import SimpleNamespace
 import pytest
 
 from haven import filter as relevance
+from haven import grouping
 from haven import render, rhine, storage, weather
 from haven import run as runner
 from haven.clock import AMSTERDAM
@@ -190,6 +191,11 @@ class RecordedMessages:
 
     def create(self, **request):
         self.calls.append(request)
+        if request.get("system") == grouping.SYSTEM:  # same news, one card (#230): each item its own event
+            sent = json.loads(request["messages"][-1]["content"].split("\n", 1)[1])
+            return response({"items": [{"id": i["id"], "event": f"single {i['id']}", "effect": "other",
+                                        "state": grouping.ONGOING, "background_joins": "none"} for i in sent],
+                             "newest": []}, 900, 150)
         headline = headline_of(request)
         if request.get("system") == relevance.SYSTEM_PROMPT:  # the AI check
             return response({"kept": FILTER[headline], "reason": "Invented reason."}, 300, 40)
@@ -317,8 +323,9 @@ def test_unreachable_sources_are_failure_lines_and_the_brief_is_still_built(job)
 
 def test_every_ai_answer_and_page_came_from_the_recordings(job):
     # The run was handed the recorded AI and the recorded transport, so nothing can go out. What it asked:
-    # 6 AI checks and 2 standard retries; one batch with the 5 kept items; every recorded feed.
-    assert len(job.ai.messages.calls) == 8 and len(job.ai.messages.batches.requests) == 5
+    # 6 AI checks, 2 standard retries and the grouping call (#230); one batch with the 5 kept items;
+    # every recorded feed.
+    assert len(job.ai.messages.calls) == 9 and len(job.ai.messages.batches.requests) == 5
     assert {PIN_FEED, RIJNMOND_FEED, LOADSTAR_FEED, weather.FEED_URL, rhine.KAUB_URL, rhine.LOBITH_URL} <= set(job.net.calls)
 
 
