@@ -43,13 +43,26 @@
     }
   },
   "built_at": "2026-12-11T01:44:51+01:00",
-  "corrections": [],
+  "corrections": [
+    {
+      "at": "2026-12-11T10:48:36+01:00",
+      "note": "The pilot service notice for small vessels (18:35, rated Low) is no longer a separate card: at 22:10 the same measure was widened to all vessels, so card 1 (High) now covers both."
+    }
+  ],
   "date": "2026-12-11",
   "items": [
     {
       "access": "full",
       "affects": [
         "Sea access"
+      ],
+      "earlier_notices": [
+        {
+          "headline": "Amended Pilot Service for small vessels - Activate",
+          "published": "2026-12-10T18:35:18+01:00",
+          "severity": "low",
+          "url": "https://pin.portofrotterdam.com/pin-16929"
+        }
       ],
       "headline": "Amended Pilot Service for all vessels - Activate",
       "impact": "Vessels arriving or leaving by sea could face changed pilot availability, which may delay arrivals and departures. Planners could check with the Harbour Coordination Center and allow extra time for sea-side moves.",
@@ -62,28 +75,6 @@
       "strike": null,
       "summary": "Port of Rotterdam amended pilot services for all vessels on 10 December at 22:10 because worsening weather produced waves of roughly 3.2 meters. The Harbour Coordination Center can give more details.",
       "url": "https://pin.portofrotterdam.com/pin-16930",
-      "written_by": {
-        "api": "batch",
-        "model": "claude-sonnet-5-5"
-      }
-    },
-    {
-      "access": "full",
-      "affects": [
-        "Sea access",
-        "Shortsea"
-      ],
-      "headline": "Amended Pilot Service for small vessels - Activate",
-      "impact": "Small vessels calling at Rotterdam could face altered pilotage arrangements and possible delays while the rough weather lasts. Planners may want to check with the Harbour Coordination Center about affected ships.",
-      "language": "en",
-      "map": null,
-      "permission": null,
-      "published": "2026-12-10T18:35:18+01:00",
-      "severity": "low",
-      "source": "PIN notices to shipping",
-      "strike": null,
-      "summary": "Pilot services for vessels under 125 metres were changed on 10 December because worsening weather brought waves of about 2.4 metres. The notice says to contact the Harbour Coordination Center for details.",
-      "url": "https://pin.portofrotterdam.com/pin-16929",
       "written_by": {
         "api": "batch",
         "model": "claude-sonnet-5-5"

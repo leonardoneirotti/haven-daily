@@ -116,3 +116,38 @@ def test_the_page_shows_one_card_that_says_it_ended(tmp_path):
 def test_the_spec_records_it():
     from test_pin_repeats import SPEC
     assert "#211" in SPEC and "earlier_notices" in SPEC
+
+
+# "… for small vessels" and "… for all vessels" are one story (11 Dec 2026): the 11 Dec brief showed
+# "Amended Pilot Service for all vessels - Activate" as card 1 (High) and the same measure for small
+# vessels, three and a half hours earlier, as card 4 (Low): one storm, one measure widened to all ships.
+SMALL_ON = notice(16929, "Amended Pilot Service for small vessels - Activate", "2026-12-10T18:35:18+01:00",
+                  severity="low", place=None)
+ALL_ON = notice(16930, "Amended Pilot Service for all vessels - Activate", "2026-12-10T22:10:10+01:00", place=None)
+
+
+def test_small_then_all_vessels_is_one_card_led_by_all_vessels():
+    merged, count = stories.merge_notices([ALL_ON, SMALL_ON])
+    assert [item["url"] for item in merged] == [PIN + "16930"] and count == 1
+    assert merged[0]["severity"] == "high" and not merged[0]["summary"].startswith("Ended")
+    assert [n["url"] for n in merged[0]["earlier_notices"]] == [PIN + "16929"]
+
+
+def test_all_vessels_ended_but_small_vessels_still_on_shows_small_vessels():
+    # 17 Nov: small on 14:08, all on 15:08, all off 20:18; small stayed on until 18 Nov 15:07.
+    small = {**SMALL_ON, "published": "2026-11-17T14:08:24+01:00", "url": PIN + "16846"}
+    on = {**ALL_ON, "published": "2026-11-17T15:08:50+01:00", "url": PIN + "16847"}
+    off = notice(16848, "Amended Pilot Service for all vessels - De-activate", "2026-11-17T20:18:13+01:00",
+                 severity="low", place=None)
+    card = stories.merge_notices([small, on, off])[0]
+    assert [item["url"] for item in card] == [PIN + "16846"] and not card[0]["summary"].startswith("Ended")
+    small_off = notice(16853, "Amended Pilot Service for small vessels - De-activate", "2026-11-18T15:07:30+01:00",
+                       severity="low", place=None, summary="Normal pilot service again.")
+    card = stories.merge_notices([small, on, off, small_off])[0]
+    assert [item["url"] for item in card] == [PIN + "16853"]
+    assert card[0]["summary"] == "Ended 18 Nov 15:07. Normal pilot service again."
+
+
+def test_other_pilot_titles_stay_apart():
+    capacity = notice(16885, "Capacity Arrangement Pilots - Activate", "2026-12-10T20:00:00+01:00", place=None)
+    assert len(stories.merge_notices([ALL_ON, capacity])[0]) == 2
