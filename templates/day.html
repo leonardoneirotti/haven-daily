@@ -274,7 +274,8 @@
         {% elif port_calls %}
         {# The week's port calls (#207): the latest 7 days PortWatch has published, so always with their
            dates; PortWatch's own credit; the days under the weather dial's native "Details" toggle
-           (closed, no JavaScript, nothing stored). #}
+           (closed, no JavaScript, nothing stored). The brackets sit inside the link: the link is an
+           inline box, so "(" outside it could end a line on its own. #}
         <li class="dial" id="dial-port-calls" data-key="port-calls">
           <p class="dial-label">{{ m.icon("ship") }}{{ port_calls.label }}</p>
           <div class="dial-reading">
@@ -288,7 +289,7 @@
             </div>
           </div>
           {% if port_calls.note %}<p class="dial-note">{{ port_calls.note }}</p>{% endif %}
-          <p class="dial-meta"><span>Sources: Kpler; UN Global Platform; IMF PortWatch (<a href="{{ port_calls.page_url }}">portwatch.imf.org{{ m.icon("external") }}</a>).</span></p>
+          <p class="dial-meta"><span>Sources: Kpler; UN Global Platform; IMF PortWatch <a href="{{ port_calls.page_url }}">(portwatch.imf.org){{ m.icon("external") }}</a>.</span></p>
           {% if port_calls.rows %}
           <details class="dial-details"><summary>Details</summary><p>Day · total · cargo · tankers</p>{% for row in port_calls.rows %}<p>{{ row }}</p>{% endfor %}</details>
           {% endif %}
