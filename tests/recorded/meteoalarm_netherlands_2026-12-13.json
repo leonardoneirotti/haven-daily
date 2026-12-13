@@ -1,0 +1,1210 @@
+{
+ "warnings": [
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.528.0.NL.20261209043844.683f765f-c349-4f06-af37-319bc4b75ec6_3",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Flushing",
+        "geocode": [
+         {
+          "value": "NL801",
+          "valueName": "EMMA_ID"
+         }
+        ],
+        "polygon": [
+         "51.40700,3.50450 51.38350,3.36140 51.38350,2.30180 51.84920,2.95980 51.84920,3.98230 51.82490,3.86800 51.80700,3.85360 51.78510,3.86360 51.76260,3.85130 51.75900,3.82610 51.74230,3.82190 51.74550,3.78020 51.73360,3.69730 51.71900,3.67840 51.69140,3.67560 51.67050,3.70060 51.66500,3.72220 51.65120,3.72080 51.62960,3.68650 51.59900,3.67870 51.58900,3.62900 51.59700,3.57760 51.54200,3.43300 51.52550,3.43560 51.50970,3.46020 51.49370,3.49580 51.45830,3.53380 51.44890,3.55170 51.43900,3.57600 51.40500,3.55000 51.40700,3.50450"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Observed",
+      "contact": "https://www.knmi.nl/over-het-knmi/contact/contactformulier",
+      "expires": "2026-12-10T04:38:39+00:00",
+      "language": "en-GB",
+      "onset": "2026-12-08T19:06:13+00:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "True",
+        "valueName": "use_polygon_over_geocode"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "KNMI Royal Netherlands Meteorological Institute",
+      "severity": "Moderate",
+      "urgency": "Expected",
+      "web": "https://www.knmi.nl/nederland-nu/weer/waarschuwingen-en-verwachtingen/waarschuwingen-kust-en-noordzee"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Vlissingen",
+        "geocode": [
+         {
+          "value": "NL801",
+          "valueName": "EMMA_ID"
+         }
+        ],
+        "polygon": [
+         "51.40700,3.50450 51.38350,3.36140 51.38350,2.30180 51.84920,2.95980 51.84920,3.98230 51.82490,3.86800 51.80700,3.85360 51.78510,3.86360 51.76260,3.85130 51.75900,3.82610 51.74230,3.82190 51.74550,3.78020 51.73360,3.69730 51.71900,3.67840 51.69140,3.67560 51.67050,3.70060 51.66500,3.72220 51.65120,3.72080 51.62960,3.68650 51.59900,3.67870 51.58900,3.62900 51.59700,3.57760 51.54200,3.43300 51.52550,3.43560 51.50970,3.46020 51.49370,3.49580 51.45830,3.53380 51.44890,3.55170 51.43900,3.57600 51.40500,3.55000 51.40700,3.50450"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Observed",
+      "contact": "https://www.knmi.nl/over-het-knmi/contact/contactformulier",
+      "expires": "2026-12-10T04:38:39+00:00",
+      "language": "nl-NL",
+      "onset": "2026-12-08T19:06:13+00:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "True",
+        "valueName": "use_polygon_over_geocode"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "KNMI Royal Netherlands Meteorological Institute",
+      "severity": "Moderate",
+      "urgency": "Expected",
+      "web": "https://www.knmi.nl/nederland-nu/weer/waarschuwingen-en-verwachtingen/waarschuwingen-kust-en-noordzee"
+     }
+    ],
+    "msgType": "Update",
+    "references": "noreply@knmi.nl,2.49.0.0.528.0.NL.20261208210121.683f765f-c349-4f06-af37-319bc4b75ec6_2,2026-12-08T21:01:21+00:00 noreply@knmi.nl,2.49.0.0.528.0.NL.20261208190614.683f765f-c349-4f06-af37-319bc4b75ec6_1,2026-12-08T19:06:14+00:00",
+    "scope": "Public",
+    "sender": "noreply@knmi.nl",
+    "sent": "2026-12-09T04:38:44+00:00",
+    "status": "Actual"
+   },
+   "uuid": "879fd79f-93ae-4e88-8ba5-729c0d7def95"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.528.0.NL.20261209043844.68ed3941-40e5-464f-9f69-c9747e0561bb_3",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Hook of Holland",
+        "geocode": [
+         {
+          "value": "NL802",
+          "valueName": "EMMA_ID"
+         }
+        ],
+        "polygon": [
+         "51.88500,4.04990 51.88500,4.04990 51.84580,4.06140 51.82980,4.03970 51.84170,4.01370 51.84920,3.98230 51.84920,2.95980 52.25000,3.47470 52.25000,4.43320 52.15520,4.33780 51.98250,4.09910 51.97740,4.07870 51.98680,4.03280 51.99000,3.99000 51.96500,3.95700 51.91600,3.98500 51.92170,4.04180 51.91860,4.05010 51.88500,4.04990"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Observed",
+      "contact": "https://www.knmi.nl/over-het-knmi/contact/contactformulier",
+      "expires": "2026-12-10T04:38:39+00:00",
+      "language": "en-GB",
+      "onset": "2026-12-08T19:06:13+00:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "True",
+        "valueName": "use_polygon_over_geocode"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "KNMI Royal Netherlands Meteorological Institute",
+      "severity": "Moderate",
+      "urgency": "Expected",
+      "web": "https://www.knmi.nl/nederland-nu/weer/waarschuwingen-en-verwachtingen/waarschuwingen-kust-en-noordzee"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Hoek van Holland",
+        "geocode": [
+         {
+          "value": "NL802",
+          "valueName": "EMMA_ID"
+         }
+        ],
+        "polygon": [
+         "51.88500,4.04990 51.88500,4.04990 51.84580,4.06140 51.82980,4.03970 51.84170,4.01370 51.84920,3.98230 51.84920,2.95980 52.25000,3.47470 52.25000,4.43320 52.15520,4.33780 51.98250,4.09910 51.97740,4.07870 51.98680,4.03280 51.99000,3.99000 51.96500,3.95700 51.91600,3.98500 51.92170,4.04180 51.91860,4.05010 51.88500,4.04990"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Observed",
+      "contact": "https://www.knmi.nl/over-het-knmi/contact/contactformulier",
+      "expires": "2026-12-10T04:38:39+00:00",
+      "language": "nl-NL",
+      "onset": "2026-12-08T19:06:13+00:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "True",
+        "valueName": "use_polygon_over_geocode"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "KNMI Royal Netherlands Meteorological Institute",
+      "severity": "Moderate",
+      "urgency": "Expected",
+      "web": "https://www.knmi.nl/nederland-nu/weer/waarschuwingen-en-verwachtingen/waarschuwingen-kust-en-noordzee"
+     }
+    ],
+    "msgType": "Update",
+    "references": "noreply@knmi.nl,2.49.0.0.528.0.NL.20261208210121.68ed3941-40e5-464f-9f69-c9747e0561bb_2,2026-12-08T21:01:21+00:00 noreply@knmi.nl,2.49.0.0.528.0.NL.20261208190614.68ed3941-40e5-464f-9f69-c9747e0561bb_1,2026-12-08T19:06:14+00:00",
+    "scope": "Public",
+    "sender": "noreply@knmi.nl",
+    "sent": "2026-12-09T04:38:44+00:00",
+    "status": "Actual"
+   },
+   "uuid": "56826ef1-da42-463a-b4e7-76e57190968a"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.528.0.NL.20261209043844.fd2ea5de-e35c-465a-b1ab-3df53f9ee8f4_3",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "IJmuiden",
+        "geocode": [
+         {
+          "value": "NL803",
+          "valueName": "EMMA_ID"
+         }
+        ],
+        "polygon": [
+         "52.25000,4.43320 52.25000,3.47470 52.76700,3.80980 52.76700,4.64280 52.68650,4.63170 52.51740,4.59310 52.43700,4.55570 52.25000,4.43320"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Observed",
+      "contact": "https://www.knmi.nl/over-het-knmi/contact/contactformulier",
+      "expires": "2026-12-10T04:38:39+00:00",
+      "language": "en-GB",
+      "onset": "2026-12-08T19:06:13+00:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "True",
+        "valueName": "use_polygon_over_geocode"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "KNMI Royal Netherlands Meteorological Institute",
+      "severity": "Moderate",
+      "urgency": "Expected",
+      "web": "https://www.knmi.nl/nederland-nu/weer/waarschuwingen-en-verwachtingen/waarschuwingen-kust-en-noordzee"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "IJmuiden",
+        "geocode": [
+         {
+          "value": "NL803",
+          "valueName": "EMMA_ID"
+         }
+        ],
+        "polygon": [
+         "52.25000,4.43320 52.25000,3.47470 52.76700,3.80980 52.76700,4.64280 52.68650,4.63170 52.51740,4.59310 52.43700,4.55570 52.25000,4.43320"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Observed",
+      "contact": "https://www.knmi.nl/over-het-knmi/contact/contactformulier",
+      "expires": "2026-12-10T04:38:39+00:00",
+      "language": "nl-NL",
+      "onset": "2026-12-08T19:06:13+00:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "True",
+        "valueName": "use_polygon_over_geocode"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "KNMI Royal Netherlands Meteorological Institute",
+      "severity": "Moderate",
+      "urgency": "Expected",
+      "web": "https://www.knmi.nl/nederland-nu/weer/waarschuwingen-en-verwachtingen/waarschuwingen-kust-en-noordzee"
+     }
+    ],
+    "msgType": "Update",
+    "references": "noreply@knmi.nl,2.49.0.0.528.0.NL.20261208210121.fd2ea5de-e35c-465a-b1ab-3df53f9ee8f4_2,2026-12-08T21:01:21+00:00 noreply@knmi.nl,2.49.0.0.528.0.NL.20261208190614.fd2ea5de-e35c-465a-b1ab-3df53f9ee8f4_1,2026-12-08T19:06:14+00:00",
+    "scope": "Public",
+    "sender": "noreply@knmi.nl",
+    "sent": "2026-12-09T04:38:44+00:00",
+    "status": "Actual"
+   },
+   "uuid": "0a7782f5-0952-4500-9530-c0a66afed492"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.528.0.NL.20261213033737.82890272-4a5a-41ac-bb7e-7b05af6b7172_4",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Flushing",
+        "geocode": [
+         {
+          "value": "NL801",
+          "valueName": "EMMA_ID"
+         }
+        ],
+        "polygon": [
+         "51.40700,3.50450 51.38350,3.36140 51.38350,2.30180 51.84920,2.95980 51.84920,3.98230 51.82490,3.86800 51.80700,3.85360 51.78510,3.86360 51.76260,3.85130 51.75900,3.82610 51.74230,3.82190 51.74550,3.78020 51.73360,3.69730 51.71900,3.67840 51.69140,3.67560 51.67050,3.70060 51.66500,3.72220 51.65120,3.72080 51.62960,3.68650 51.59900,3.67870 51.58900,3.62900 51.59700,3.57760 51.54200,3.43300 51.52550,3.43560 51.50970,3.46020 51.49370,3.49580 51.45830,3.53380 51.44890,3.55170 51.43900,3.57600 51.40500,3.55000 51.40700,3.50450"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Observed",
+      "contact": "https://www.knmi.nl/over-het-knmi/contact/contactformulier",
+      "expires": "2026-12-14T03:37:34+00:00",
+      "language": "en-GB",
+      "onset": "2026-12-12T10:45:23+00:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "True",
+        "valueName": "use_polygon_over_geocode"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "KNMI Royal Netherlands Meteorological Institute",
+      "severity": "Moderate",
+      "urgency": "Expected",
+      "web": "https://www.knmi.nl/nederland-nu/weer/waarschuwingen-en-verwachtingen/waarschuwingen-kust-en-noordzee"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Vlissingen",
+        "geocode": [
+         {
+          "value": "NL801",
+          "valueName": "EMMA_ID"
+         }
+        ],
+        "polygon": [
+         "51.40700,3.50450 51.38350,3.36140 51.38350,2.30180 51.84920,2.95980 51.84920,3.98230 51.82490,3.86800 51.80700,3.85360 51.78510,3.86360 51.76260,3.85130 51.75900,3.82610 51.74230,3.82190 51.74550,3.78020 51.73360,3.69730 51.71900,3.67840 51.69140,3.67560 51.67050,3.70060 51.66500,3.72220 51.65120,3.72080 51.62960,3.68650 51.59900,3.67870 51.58900,3.62900 51.59700,3.57760 51.54200,3.43300 51.52550,3.43560 51.50970,3.46020 51.49370,3.49580 51.45830,3.53380 51.44890,3.55170 51.43900,3.57600 51.40500,3.55000 51.40700,3.50450"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Observed",
+      "contact": "https://www.knmi.nl/over-het-knmi/contact/contactformulier",
+      "expires": "2026-12-14T03:37:34+00:00",
+      "language": "nl-NL",
+      "onset": "2026-12-12T10:45:23+00:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "True",
+        "valueName": "use_polygon_over_geocode"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "KNMI Royal Netherlands Meteorological Institute",
+      "severity": "Moderate",
+      "urgency": "Expected",
+      "web": "https://www.knmi.nl/nederland-nu/weer/waarschuwingen-en-verwachtingen/waarschuwingen-kust-en-noordzee"
+     }
+    ],
+    "msgType": "Update",
+    "references": "noreply@knmi.nl,2.49.0.0.528.0.NL.20261212211945.82890272-4a5a-41ac-bb7e-7b05af6b7172_3,2026-12-12T21:19:45+00:00 noreply@knmi.nl,2.49.0.0.528.0.NL.20261212160202.82890272-4a5a-41ac-bb7e-7b05af6b7172_2,2026-12-12T16:02:02+00:00 noreply@knmi.nl,2.49.0.0.528.0.NL.20261212104523.82890272-4a5a-41ac-bb7e-7b05af6b7172_1,2026-12-12T10:45:23+00:00",
+    "scope": "Public",
+    "sender": "noreply@knmi.nl",
+    "sent": "2026-12-13T03:37:37+00:00",
+    "status": "Actual"
+   },
+   "uuid": "68219378-8735-41f5-88ed-ae9db98d286e"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.528.0.NL.20261213033737.bf616fb8-5933-4ebc-a908-437e70c5ba95_4",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Hook of Holland",
+        "geocode": [
+         {
+          "value": "NL802",
+          "valueName": "EMMA_ID"
+         }
+        ],
+        "polygon": [
+         "51.88500,4.04990 51.88500,4.04990 51.84580,4.06140 51.82980,4.03970 51.84170,4.01370 51.84920,3.98230 51.84920,2.95980 52.25000,3.47470 52.25000,4.43320 52.15520,4.33780 51.98250,4.09910 51.97740,4.07870 51.98680,4.03280 51.99000,3.99000 51.96500,3.95700 51.91600,3.98500 51.92170,4.04180 51.91860,4.05010 51.88500,4.04990"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Observed",
+      "contact": "https://www.knmi.nl/over-het-knmi/contact/contactformulier",
+      "expires": "2026-12-14T03:37:34+00:00",
+      "language": "en-GB",
+      "onset": "2026-12-12T10:45:23+00:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "True",
+        "valueName": "use_polygon_over_geocode"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "KNMI Royal Netherlands Meteorological Institute",
+      "severity": "Moderate",
+      "urgency": "Expected",
+      "web": "https://www.knmi.nl/nederland-nu/weer/waarschuwingen-en-verwachtingen/waarschuwingen-kust-en-noordzee"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Hoek van Holland",
+        "geocode": [
+         {
+          "value": "NL802",
+          "valueName": "EMMA_ID"
+         }
+        ],
+        "polygon": [
+         "51.88500,4.04990 51.88500,4.04990 51.84580,4.06140 51.82980,4.03970 51.84170,4.01370 51.84920,3.98230 51.84920,2.95980 52.25000,3.47470 52.25000,4.43320 52.15520,4.33780 51.98250,4.09910 51.97740,4.07870 51.98680,4.03280 51.99000,3.99000 51.96500,3.95700 51.91600,3.98500 51.92170,4.04180 51.91860,4.05010 51.88500,4.04990"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Observed",
+      "contact": "https://www.knmi.nl/over-het-knmi/contact/contactformulier",
+      "expires": "2026-12-14T03:37:34+00:00",
+      "language": "nl-NL",
+      "onset": "2026-12-12T10:45:23+00:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "True",
+        "valueName": "use_polygon_over_geocode"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "KNMI Royal Netherlands Meteorological Institute",
+      "severity": "Moderate",
+      "urgency": "Expected",
+      "web": "https://www.knmi.nl/nederland-nu/weer/waarschuwingen-en-verwachtingen/waarschuwingen-kust-en-noordzee"
+     }
+    ],
+    "msgType": "Update",
+    "references": "noreply@knmi.nl,2.49.0.0.528.0.NL.20261212211945.bf616fb8-5933-4ebc-a908-437e70c5ba95_3,2026-12-12T21:19:45+00:00 noreply@knmi.nl,2.49.0.0.528.0.NL.20261212160202.bf616fb8-5933-4ebc-a908-437e70c5ba95_2,2026-12-12T16:02:02+00:00 noreply@knmi.nl,2.49.0.0.528.0.NL.20261212104523.bf616fb8-5933-4ebc-a908-437e70c5ba95_1,2026-12-12T10:45:23+00:00",
+    "scope": "Public",
+    "sender": "noreply@knmi.nl",
+    "sent": "2026-12-13T03:37:37+00:00",
+    "status": "Actual"
+   },
+   "uuid": "7d4adc10-3136-4689-bdbb-90d7a830f1dd"
+  },
+  {
+   "alert": {
+    "code": [
+     "MCP:v2.0"
+    ],
+    "identifier": "2.49.0.0.528.0.NL.20261213033737.d53a893a-1503-4f49-8f86-600b6a1acebb_4",
+    "incidents": "Update",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "IJmuiden",
+        "geocode": [
+         {
+          "value": "NL803",
+          "valueName": "EMMA_ID"
+         }
+        ],
+        "polygon": [
+         "52.25000,4.43320 52.25000,3.47470 52.76700,3.80980 52.76700,4.64280 52.68650,4.63170 52.51740,4.59310 52.43700,4.55570 52.25000,4.43320"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Observed",
+      "contact": "https://www.knmi.nl/over-het-knmi/contact/contactformulier",
+      "expires": "2026-12-14T03:37:34+00:00",
+      "language": "en-GB",
+      "onset": "2026-12-12T10:45:23+00:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "True",
+        "valueName": "use_polygon_over_geocode"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "KNMI Royal Netherlands Meteorological Institute",
+      "severity": "Moderate",
+      "urgency": "Expected",
+      "web": "https://www.knmi.nl/nederland-nu/weer/waarschuwingen-en-verwachtingen/waarschuwingen-kust-en-noordzee"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "IJmuiden",
+        "geocode": [
+         {
+          "value": "NL803",
+          "valueName": "EMMA_ID"
+         }
+        ],
+        "polygon": [
+         "52.25000,4.43320 52.25000,3.47470 52.76700,3.80980 52.76700,4.64280 52.68650,4.63170 52.51740,4.59310 52.43700,4.55570 52.25000,4.43320"
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Observed",
+      "contact": "https://www.knmi.nl/over-het-knmi/contact/contactformulier",
+      "expires": "2026-12-14T03:37:34+00:00",
+      "language": "nl-NL",
+      "onset": "2026-12-12T10:45:23+00:00",
+      "parameter": [
+       {
+        "value": "2; yellow; Moderate",
+        "valueName": "awareness_level"
+       },
+       {
+        "value": "1; Wind",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "True",
+        "valueName": "use_polygon_over_geocode"
+       }
+      ],
+      "responseType": [
+       "Monitor"
+      ],
+      "senderName": "KNMI Royal Netherlands Meteorological Institute",
+      "severity": "Moderate",
+      "urgency": "Expected",
+      "web": "https://www.knmi.nl/nederland-nu/weer/waarschuwingen-en-verwachtingen/waarschuwingen-kust-en-noordzee"
+     }
+    ],
+    "msgType": "Update",
+    "references": "noreply@knmi.nl,2.49.0.0.528.0.NL.20261212211945.d53a893a-1503-4f49-8f86-600b6a1acebb_3,2026-12-12T21:19:45+00:00 noreply@knmi.nl,2.49.0.0.528.0.NL.20261212160202.d53a893a-1503-4f49-8f86-600b6a1acebb_2,2026-12-12T16:02:02+00:00 noreply@knmi.nl,2.49.0.0.528.0.NL.20261212104523.d53a893a-1503-4f49-8f86-600b6a1acebb_1,2026-12-12T10:45:23+00:00",
+    "scope": "Public",
+    "sender": "noreply@knmi.nl",
+    "sent": "2026-12-13T03:37:37+00:00",
+    "status": "Actual"
+   },
+   "uuid": "80ee7cbd-cbb3-4541-8249-c0801eec1161"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.528.0.NL.261213104304.CO_NH",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Noord-Holland",
+        "geocode": [
+         {
+          "value": "NL011",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "contact": "wmcn-waterkamer@rws.nl",
+      "effective": "2026-12-13T07:31:00+00:00",
+      "expires": "2026-12-13T10:59:59+00:00",
+      "language": "nl-NL",
+      "onset": "2026-12-13T08:40:00+00:00",
+      "parameter": [
+       {
+        "value": "7; coastalevent",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "None"
+      ],
+      "senderName": "Rijkswaterstaat",
+      "severity": "Minor",
+      "urgency": "Future",
+      "web": "http://meteoalarm.eu/nl-NL/0/0/NL011-Noord-Holland.html"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Noord-Holland",
+        "geocode": [
+         {
+          "value": "NL011",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "contact": "wmcn-waterkamer@rws.nl",
+      "effective": "2026-12-13T07:31:00+00:00",
+      "expires": "2026-12-13T10:59:59+00:00",
+      "language": "en-GB",
+      "onset": "2026-12-13T08:40:00+00:00",
+      "parameter": [
+       {
+        "value": "7; coastalevent",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "None"
+      ],
+      "senderName": "Rijkswaterstaat",
+      "severity": "Minor",
+      "urgency": "Future",
+      "web": "http://meteoalarm.eu/en-GB/0/0/NL011-Noord-Holland.html"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://www.rijkswaterstaat.nl/water/waterdata-en-waterberichtgeving/waterbericht/index.aspx",
+    "sent": "2026-12-13T10:43:04+00:00",
+    "source": "Rijkswaterstaat",
+    "status": "Actual"
+   },
+   "uuid": "39e13d5c-d309-4d73-a36c-3d398285d081"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.528.0.NL.261213104305.CO_ZE",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Zeeland",
+        "geocode": [
+         {
+          "value": "NL010",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "contact": "wmcn-waterkamer@rws.nl",
+      "effective": "2026-12-13T07:31:00+00:00",
+      "expires": "2026-12-13T10:59:59+00:00",
+      "language": "nl-NL",
+      "onset": "2026-12-13T08:40:00+00:00",
+      "parameter": [
+       {
+        "value": "7; coastalevent",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "None"
+      ],
+      "senderName": "Rijkswaterstaat",
+      "severity": "Minor",
+      "urgency": "Future",
+      "web": "http://meteoalarm.eu/nl-NL/0/0/NL010-Zeeland.html"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Zeeland",
+        "geocode": [
+         {
+          "value": "NL010",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "contact": "wmcn-waterkamer@rws.nl",
+      "effective": "2026-12-13T07:31:00+00:00",
+      "expires": "2026-12-13T10:59:59+00:00",
+      "language": "en-GB",
+      "onset": "2026-12-13T08:40:00+00:00",
+      "parameter": [
+       {
+        "value": "7; coastalevent",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "None"
+      ],
+      "senderName": "Rijkswaterstaat",
+      "severity": "Minor",
+      "urgency": "Future",
+      "web": "http://meteoalarm.eu/en-GB/0/0/NL010-Zeeland.html"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://www.rijkswaterstaat.nl/water/waterdata-en-waterberichtgeving/waterbericht/index.aspx",
+    "sent": "2026-12-13T10:43:05+00:00",
+    "source": "Rijkswaterstaat",
+    "status": "Actual"
+   },
+   "uuid": "cab7bff6-fe5d-40fb-b8d2-b4cbba9068fb"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.528.0.NL.261213104305.CO_ZH",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Zuid-Holland",
+        "geocode": [
+         {
+          "value": "NL009",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "contact": "wmcn-waterkamer@rws.nl",
+      "effective": "2026-12-13T07:31:00+00:00",
+      "expires": "2026-12-13T10:59:59+00:00",
+      "language": "nl-NL",
+      "onset": "2026-12-13T08:40:00+00:00",
+      "parameter": [
+       {
+        "value": "7; coastalevent",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "None"
+      ],
+      "senderName": "Rijkswaterstaat",
+      "severity": "Minor",
+      "urgency": "Future",
+      "web": "http://meteoalarm.eu/nl-NL/0/0/NL009-Zuid-Holland.html"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Zuid-Holland",
+        "geocode": [
+         {
+          "value": "NL009",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "contact": "wmcn-waterkamer@rws.nl",
+      "effective": "2026-12-13T07:31:00+00:00",
+      "expires": "2026-12-13T10:59:59+00:00",
+      "language": "en-GB",
+      "onset": "2026-12-13T08:40:00+00:00",
+      "parameter": [
+       {
+        "value": "7; coastalevent",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "None"
+      ],
+      "senderName": "Rijkswaterstaat",
+      "severity": "Minor",
+      "urgency": "Future",
+      "web": "http://meteoalarm.eu/en-GB/0/0/NL009-Zuid-Holland.html"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://www.rijkswaterstaat.nl/water/waterdata-en-waterberichtgeving/waterbericht/index.aspx",
+    "sent": "2026-12-13T10:43:05+00:00",
+    "source": "Rijkswaterstaat",
+    "status": "Actual"
+   },
+   "uuid": "201f2f22-c63a-4024-b796-1929fa3c6deb"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.528.0.NL.261213104306.FL_NH",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Noord-Holland",
+        "geocode": [
+         {
+          "value": "NL011",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "contact": "wmcn-waterkamer@rws.nl",
+      "effective": "2026-12-13T07:31:00+00:00",
+      "expires": "2026-12-13T10:59:59+00:00",
+      "language": "nl-NL",
+      "onset": "2026-12-13T08:40:00+00:00",
+      "parameter": [
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "None"
+      ],
+      "senderName": "Rijkswaterstaat",
+      "severity": "Minor",
+      "urgency": "Future",
+      "web": "http://meteoalarm.eu/nl-NL/0/0/NL011-Noord-Holland.html"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Noord-Holland",
+        "geocode": [
+         {
+          "value": "NL011",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "contact": "wmcn-waterkamer@rws.nl",
+      "effective": "2026-12-13T07:31:00+00:00",
+      "expires": "2026-12-13T10:59:59+00:00",
+      "language": "en-GB",
+      "onset": "2026-12-13T08:40:00+00:00",
+      "parameter": [
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "None"
+      ],
+      "senderName": "Rijkswaterstaat",
+      "severity": "Minor",
+      "urgency": "Future",
+      "web": "http://meteoalarm.eu/en-GB/0/0/NL011-Noord-Holland.html"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://www.rijkswaterstaat.nl/water/waterdata-en-waterberichtgeving/waterbericht/index.aspx",
+    "sent": "2026-12-13T10:43:06+00:00",
+    "source": "Rijkswaterstaat",
+    "status": "Actual"
+   },
+   "uuid": "0bff5fc0-e74d-41b6-b924-76af907cf40a"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.528.0.NL.261213104306.FL_ZE",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Zeeland",
+        "geocode": [
+         {
+          "value": "NL010",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "contact": "wmcn-waterkamer@rws.nl",
+      "effective": "2026-12-13T07:31:00+00:00",
+      "expires": "2026-12-13T10:59:59+00:00",
+      "language": "nl-NL",
+      "onset": "2026-12-13T08:40:00+00:00",
+      "parameter": [
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "None"
+      ],
+      "senderName": "Rijkswaterstaat",
+      "severity": "Minor",
+      "urgency": "Future",
+      "web": "http://meteoalarm.eu/nl-NL/0/0/NL010-Zeeland.html"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Zeeland",
+        "geocode": [
+         {
+          "value": "NL010",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "contact": "wmcn-waterkamer@rws.nl",
+      "effective": "2026-12-13T07:31:00+00:00",
+      "expires": "2026-12-13T10:59:59+00:00",
+      "language": "en-GB",
+      "onset": "2026-12-13T08:40:00+00:00",
+      "parameter": [
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "None"
+      ],
+      "senderName": "Rijkswaterstaat",
+      "severity": "Minor",
+      "urgency": "Future",
+      "web": "http://meteoalarm.eu/en-GB/0/0/NL010-Zeeland.html"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://www.rijkswaterstaat.nl/water/waterdata-en-waterberichtgeving/waterbericht/index.aspx",
+    "sent": "2026-12-13T10:43:06+00:00",
+    "source": "Rijkswaterstaat",
+    "status": "Actual"
+   },
+   "uuid": "884a3cb1-a599-45d3-b516-b655e59ff77a"
+  },
+  {
+   "alert": {
+    "identifier": "2.49.0.0.528.0.NL.261213104306.FL_ZH",
+    "incidents": "Alert",
+    "info": [
+     {
+      "area": [
+       {
+        "areaDesc": "Zuid-Holland",
+        "geocode": [
+         {
+          "value": "NL009",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "contact": "wmcn-waterkamer@rws.nl",
+      "effective": "2026-12-13T07:31:00+00:00",
+      "expires": "2026-12-13T10:59:59+00:00",
+      "language": "nl-NL",
+      "onset": "2026-12-13T08:40:00+00:00",
+      "parameter": [
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "None"
+      ],
+      "senderName": "Rijkswaterstaat",
+      "severity": "Minor",
+      "urgency": "Future",
+      "web": "http://meteoalarm.eu/nl-NL/0/0/NL009-Zuid-Holland.html"
+     },
+     {
+      "area": [
+       {
+        "areaDesc": "Zuid-Holland",
+        "geocode": [
+         {
+          "value": "NL009",
+          "valueName": "EMMA_ID"
+         }
+        ]
+       }
+      ],
+      "category": [
+       "Met"
+      ],
+      "certainty": "Likely",
+      "contact": "wmcn-waterkamer@rws.nl",
+      "effective": "2026-12-13T07:31:00+00:00",
+      "expires": "2026-12-13T10:59:59+00:00",
+      "language": "en-GB",
+      "onset": "2026-12-13T08:40:00+00:00",
+      "parameter": [
+       {
+        "value": "12; flooding",
+        "valueName": "awareness_type"
+       },
+       {
+        "value": "1; green; Minor",
+        "valueName": "awareness_level"
+       }
+      ],
+      "responseType": [
+       "None"
+      ],
+      "senderName": "Rijkswaterstaat",
+      "severity": "Minor",
+      "urgency": "Future",
+      "web": "http://meteoalarm.eu/en-GB/0/0/NL009-Zuid-Holland.html"
+     }
+    ],
+    "msgType": "Alert",
+    "scope": "Public",
+    "sender": "https://www.rijkswaterstaat.nl/water/waterdata-en-waterberichtgeving/waterbericht/index.aspx",
+    "sent": "2026-12-13T10:43:06+00:00",
+    "source": "Rijkswaterstaat",
+    "status": "Actual"
+   },
+   "uuid": "517f1e70-85c2-4268-9d6b-c41fff8da206"
+  }
+ ]
+}

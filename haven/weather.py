@@ -6,7 +6,8 @@ bots). It republishes KNMI's own warnings. **Since November 2026** (found at lau
 holds a few regional warnings, one entry per warning *version*, each area as free text ("South
 Holland and Utrecht and parts of: …") **plus a CAP polygon** ("lat,lon lat,lon …"), no geocode,
 and **no entry at all for an area without a warning**. (Before, one entry per province, with
-KNMI's daily green entries.)
+KNMI's daily green entries.) **Since 10 Dec 2026** (#238) it also holds many green entries
+(Rijkswaterstaat's coastal and flooding ones) with a province code and **no polygon**.
 
 The reading:
 - **Which warnings count** (owner, 23 Nov 2026, #121): those whose **polygon contains any of the 41
@@ -18,7 +19,8 @@ The reading:
   date). A warning that already expired this morning, or starts tomorrow, doesn't count
   (owner's decision, 2 Nov 2026).
 - **Nothing for the port area = No warnings**, but only when the feed loaded, parsed in the
-  expected shape (every counted entry's area has a readable polygon) and is **fresh**: the
+  expected shape (every counted entry's area has a readable polygon; a green area without one
+  is skipped, as green can't raise the level, owner 13 Dec 2026, #238) and is **fresh**: the
   server's `Date` within 15 minutes of when we read it, and no cache `Age` over 15 minutes.
   Otherwise No data. Never Normal on doubt (owner, 23 Nov 2026).
 - **Level:** the highest one decides: green → Normal (`green`), yellow → Watch (`amber`),
@@ -29,8 +31,8 @@ The reading:
   With no warnings there is no time of issue, only the read time (owner, 2 Nov 2026).
 
 Any doubt is "No data", never a guess (spec §2.2): the feed down or blocked, not JSON, not
-the warnings feed, not fresh, an entry without a readable polygon (we couldn't tell whether it
-covers the port), or an unreadable level, hazard or time in a warning for the port area. Then
+the warnings feed, not fresh, a yellow, orange or red entry (or one with an unreadable level)
+without a polygon, or any unreadable polygon (we couldn't tell whether it covers the port), or an unreadable level, hazard or time in a warning for the port area. Then
 the reading has `value`/`level` `null` and one failure line goes to build.failures.
 
 `python -m haven.weather` reads the live feed once and prints the reading; it writes nothing.
@@ -255,10 +257,13 @@ def _covers(info: dict, points: list[tuple[float, float]]) -> bool:
     areas = info.get("area")
     if not isinstance(areas, list) or not areas or not all(isinstance(a, dict) for a in areas):
         raise WeatherFeedError("an entry's area is not a list of areas")
+    green = _colour(info) == "green"
     covered = False
     for area in areas:
         polygons = area.get("polygon")
         if not isinstance(polygons, list) or not polygons:
+            if green:  # a province code only (since 10 Dec 2026): green can't raise the level (#238)
+                continue
             raise WeatherFeedError("an entry's area has no polygon (feed shape changed?)")
         for polygon in polygons:
             ring = parse_polygon(polygon)
@@ -299,12 +304,19 @@ def contains(ring: list[tuple[float, float]], lat: float, lon: float) -> bool:
     return inside
 
 
+def _parameters(info: dict) -> dict:
+    return {p.get("valueName"): p.get("value") for p in info.get("parameter") or [] if isinstance(p, dict)}
+
+
+def _colour(info: dict) -> str | None:
+    """KNMI's colour, lower case ('yellow'), or None if unreadable."""
+    colour = _part(_parameters(info).get("awareness_level"), 1)
+    return colour.lower() if colour else None
+
+
 def _warning(alert: dict, info: dict) -> _Warning:
-    parameters = {
-        p.get("valueName"): p.get("value") for p in info.get("parameter") or [] if isinstance(p, dict)
-    }
-    colour = _part(parameters.get("awareness_level"), 1)
-    colour = colour.lower() if colour else None
+    parameters = _parameters(info)
+    colour = _colour(info)
     if colour not in COLOURS:
         raise WeatherFeedError("unreadable awareness level in a warning for the port area")
     hazard = _part(parameters.get("awareness_type"), 1)
