@@ -1,0 +1,276 @@
+{
+ "objectIdFieldName": "ObjectId",
+ "uniqueIdField": {
+  "name": "ObjectId",
+  "isSystemMaintained": true
+ },
+ "globalIdFieldName": "",
+ "fields": [
+  {
+   "name": "date",
+   "type": "esriFieldTypeDateOnly",
+   "alias": "date",
+   "sqlType": "sqlTypeDate",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "portcalls",
+   "type": "esriFieldTypeInteger",
+   "alias": "portcalls",
+   "sqlType": "sqlTypeInteger",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "portcalls_cargo",
+   "type": "esriFieldTypeInteger",
+   "alias": "portcalls_cargo",
+   "sqlType": "sqlTypeInteger",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "portcalls_tanker",
+   "type": "esriFieldTypeInteger",
+   "alias": "portcalls_tanker",
+   "sqlType": "sqlTypeInteger",
+   "domain": null,
+   "defaultValue": null
+  }
+ ],
+ "features": [
+  {
+   "attributes": {
+    "date": "2026-12-04",
+    "portcalls": 89,
+    "portcalls_cargo": 34,
+    "portcalls_tanker": 55
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-12-03",
+    "portcalls": 98,
+    "portcalls_cargo": 42,
+    "portcalls_tanker": 56
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-12-02",
+    "portcalls": 81,
+    "portcalls_cargo": 39,
+    "portcalls_tanker": 42
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-12-01",
+    "portcalls": 78,
+    "portcalls_cargo": 40,
+    "portcalls_tanker": 38
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-30",
+    "portcalls": 91,
+    "portcalls_cargo": 50,
+    "portcalls_tanker": 41
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-29",
+    "portcalls": 52,
+    "portcalls_cargo": 27,
+    "portcalls_tanker": 25
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-28",
+    "portcalls": 81,
+    "portcalls_cargo": 40,
+    "portcalls_tanker": 41
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-27",
+    "portcalls": 67,
+    "portcalls_cargo": 31,
+    "portcalls_tanker": 36
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-26",
+    "portcalls": 95,
+    "portcalls_cargo": 37,
+    "portcalls_tanker": 58
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-25",
+    "portcalls": 84,
+    "portcalls_cargo": 41,
+    "portcalls_tanker": 43
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-24",
+    "portcalls": 83,
+    "portcalls_cargo": 40,
+    "portcalls_tanker": 43
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-23",
+    "portcalls": 82,
+    "portcalls_cargo": 38,
+    "portcalls_tanker": 44
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-22",
+    "portcalls": 80,
+    "portcalls_cargo": 34,
+    "portcalls_tanker": 46
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-21",
+    "portcalls": 68,
+    "portcalls_cargo": 36,
+    "portcalls_tanker": 32
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-20",
+    "portcalls": 80,
+    "portcalls_cargo": 32,
+    "portcalls_tanker": 48
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-19",
+    "portcalls": 73,
+    "portcalls_cargo": 38,
+    "portcalls_tanker": 35
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-18",
+    "portcalls": 73,
+    "portcalls_cargo": 36,
+    "portcalls_tanker": 37
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-17",
+    "portcalls": 86,
+    "portcalls_cargo": 39,
+    "portcalls_tanker": 47
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-16",
+    "portcalls": 92,
+    "portcalls_cargo": 43,
+    "portcalls_tanker": 49
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-15",
+    "portcalls": 75,
+    "portcalls_cargo": 34,
+    "portcalls_tanker": 41
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-14",
+    "portcalls": 77,
+    "portcalls_cargo": 39,
+    "portcalls_tanker": 38
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-13",
+    "portcalls": 66,
+    "portcalls_cargo": 35,
+    "portcalls_tanker": 31
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-12",
+    "portcalls": 85,
+    "portcalls_cargo": 47,
+    "portcalls_tanker": 38
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-11",
+    "portcalls": 98,
+    "portcalls_cargo": 40,
+    "portcalls_tanker": 58
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-10",
+    "portcalls": 76,
+    "portcalls_cargo": 39,
+    "portcalls_tanker": 37
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-09",
+    "portcalls": 93,
+    "portcalls_cargo": 44,
+    "portcalls_tanker": 49
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-08",
+    "portcalls": 74,
+    "portcalls_cargo": 37,
+    "portcalls_tanker": 37
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-07",
+    "portcalls": 82,
+    "portcalls_cargo": 43,
+    "portcalls_tanker": 39
+   }
+  },
+  {
+   "attributes": {
+    "date": "2026-11-06",
+    "portcalls": 95,
+    "portcalls_cargo": 37,
+    "portcalls_tanker": 58
+   }
+  }
+ ]
+}

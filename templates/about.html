@@ -123,6 +123,10 @@
         </table>
       </div>
       <p><strong>No data</strong> means the source gave nothing usable. A missing value is never estimated. The Rhine level at Lobith is stored for later charts, not shown.</p>
+      {% if ships_over %}
+      {# #207: the port calls in the Ships slots, and why they are about a week old. #}
+      <p id="port-calls"><strong>Port calls</strong> take the place of the ship count: the ships that entered the port of Rotterdam on the latest 7 days IMF PortWatch has published, as cargo ships and tankers, with the change against the 7 days before. PortWatch estimates them from satellite AIS and updates them once a week, on Tuesday afternoon (Amsterdam time), after the morning brief, so the week shown is about a week old: its dates are always shown. A day without data says no data, never 0. Port calls have no level: no threshold is set.</p>
+      {% endif %}
     </section>
 
     <section aria-labelledby="weather">
@@ -204,7 +208,10 @@
         <li>Land and water come from OpenStreetMap data, prepared once: no map service.</li>
         <li>Lines in the water are decoration, not depth contours.</li>
         <li>Numbered squares: the day's items, at places from a fixed list.</li>
-        {% if ais_snapshot_built %}
+        {% if ships_over %}
+        {# From the ships' end date (#207): what the older days show, and why it stopped. #}
+        <li>Ships, until {{ ships_last_day }}: about 10 minutes of AIS each morning from aisstream.io, not live: seagoing cargo ships and tankers only, no inland barges. {{ ships_ended_note }}</li>
+        {% elif ais_snapshot_built %}
         <li>Ships: about 10 minutes of AIS each morning from aisstream.io, not live: seagoing cargo ships and tankers only, no inland barges.</li>
         {% endif %}
       </ul>
@@ -239,6 +246,9 @@
       <ul>
         <li>Weather warnings by KNMI via <a href="https://www.meteoalarm.org">MeteoAlarm</a>.</li>
         <li>Rhine level at Kaub by WSV via PEGELONLINE (licence DL-DE→Zero-2.0). Rhine level at Lobith by Rijkswaterstaat (CC0).</li>
+        {% if ships_over %}
+        <li>Port calls: Sources: Kpler; UN Global Platform; IMF PortWatch (<a href="https://portwatch.imf.org">portwatch.imf.org</a>).</li>
+        {% endif %}
         <li>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL).</li>
         <li>Built with <a href="https://leafletjs.com">Leaflet</a> 1.9.4 (BSD-2), Jinja2 (BSD), Beautiful Soup and soupsieve (MIT), the Anthropic Python SDK (MIT), and Shapely (BSD) for the map script.</li>
         <li>Icons: <a href="https://lucide.dev">Lucide</a> (ISC). Fonts: Manrope, IBM Plex Mono and IBM Plex Serif (<a href="{{ root }}static/fonts/OFL-Manrope.txt">SIL Open Font License: Manrope</a>, <a href="{{ root }}static/fonts/OFL.txt">IBM Plex</a>), served from this site.</li>

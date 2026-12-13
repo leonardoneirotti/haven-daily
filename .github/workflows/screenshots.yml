@@ -1,0 +1,109 @@
+# Laptop and phone screenshots for a pull request that changes the page (#207, owner 11 Dec 2026: the
+# layout checked in GitHub Actions, not on the 8 GB laptop). Three checks, in the run's summary:
+#
+# 1. Byte for byte: the real site (data/briefs) and the sample site, built from main and from this
+#    branch. Identical files mean identical pages.
+# 2. Pixels: the sample site, main against this branch, at 1440, 1280 and 1024 px (main shot twice
+#    for the rendering noise), with and without the ship layer (tools/compare_screenshots.*, #179).
+# 3. Port calls (#207): one test day (tools/make_port_calls_site.py) with ships and with port calls:
+#    what changes, where the Ships slots sit, the Details toggle closed and open on a laptop and on a
+#    phone (390 × 844). The pictures are kept as the run's "screenshots" artifact for 14 days.
+#
+# Changes nothing, publishes nothing, uses no secrets. The pages are served from 127.0.0.1 and load
+# nothing from other sites.
+name: Screenshots
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - static/**
+      - templates/**
+      - haven/render.py
+      - haven/portwatch.py
+      - haven/config.py
+      - config/site.toml
+      - tests/recorded/portwatch_*
+      - tools/compare_screenshots.mjs
+      - tools/compare_screenshots.py
+      - tools/make_port_calls_site.py
+      - .github/workflows/screenshots.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HAVEN_BROWSER: google-chrome
+      # Chrome's sandbox can't start on Ubuntu runners (AppArmor); the browser only opens our own pages.
+      HAVEN_BROWSER_ARGS: --no-sandbox
+      BEFORE: origin/main
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # main too, for the "before" sites
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies (Pillow compares the pictures)
+        run: python -m pip install --require-hashes -r requirements-dev.txt
+
+      - name: Build main and this branch
+        run: |
+          S="$RUNNER_TEMP/sites"
+          python -m haven.render --briefs data/briefs --out "$S/real-after"
+          python -m haven.render --briefs data/sample/briefs --out "$S/after"
+          python -m haven.render --briefs data/sample/briefs --out "$S/after-ships" --preview-ships
+          git worktree add "$RUNNER_TEMP/main" "$BEFORE"
+          (cd "$RUNNER_TEMP/main" \
+            && python -m haven.render --briefs data/briefs --out "$S/real-before" \
+            && python -m haven.render --briefs data/sample/briefs --out "$S/before" \
+            && python -m haven.render --briefs data/sample/briefs --out "$S/before-ships" --preview-ships)
+          python tools/make_port_calls_site.py "$RUNNER_TEMP/port-calls-briefs"
+          python -m haven.render --briefs "$RUNNER_TEMP/port-calls-briefs/ships" --out "$S/port-calls-ships"
+          python -m haven.render --briefs "$RUNNER_TEMP/port-calls-briefs/port-calls" --out "$S/port-calls"
+          node -e "process.exit(globalThis.WebSocket ? 0 : 1)" || npm install --no-save ws@8.18.0
+          google-chrome --version
+
+      - name: Byte for byte (main against this branch)
+        run: |
+          S="$RUNNER_TEMP/sites"
+          {
+            echo "### Byte for byte: main against this branch"
+            echo
+            for pair in "real-before real-after real site (data/briefs)" "before after sample site" \
+                        "before-ships after-ships sample site with the ship layer"; do
+              set -- $pair
+              a="$1"; b="$2"; shift 2
+              if diff -rq "$S/$a" "$S/$b" > "$RUNNER_TEMP/diff-$a.txt"; then
+                echo "- $*: **every file identical**"
+              else
+                echo "- $*: **$(wc -l < "$RUNNER_TEMP/diff-$a.txt") file(s) differ**:"
+                sed 's/^/  - /' "$RUNNER_TEMP/diff-$a.txt" | head -40
+              fi
+            done
+            echo
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Shoot
+        run: node tools/compare_screenshots.mjs "$RUNNER_TEMP/sites" "$RUNNER_TEMP/shots" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Compare
+        run: python tools/compare_screenshots.py "$RUNNER_TEMP/shots" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the pictures
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/shots
+          retention-days: 14

@@ -66,11 +66,11 @@ class Decision:
     ships_only: bool = False  # add ships to today's existing brief, nothing else (#207)
 
 
-def _ships_on() -> bool:
-    """The ships switch (config/site.toml)."""
+def _ships_on(day) -> bool:
+    """The ships switch and its end date (config/site.toml, #207): whether ships are read for `day`."""
     from haven.config import load_site
 
-    return load_site().ships
+    return load_site().reads_ships(day)
 
 
 def _ships_failed(brief: Path) -> bool:
@@ -89,7 +89,8 @@ def decide(event: str, *, schedule: str | None = None, manual_last_trigger: bool
            data_dir: Path = storage.DATA_DIR, utc_now: clock.Clock = clock.system_clock,
            ships_on: bool | None = None) -> Decision:
     """Whether this run builds today's brief, and whether it is the day's last trigger.
-    `ships_on`: the ships switch (None: read from config/site.toml, only when it matters)."""
+    `ships_on`: the ships switch for today (None: read from config/site.toml with its end date, only
+    when it matters)."""
     if event == SCHEDULE:
         if schedule not in SCHEDULE_CRONS:
             raise GuardError(f"scheduled run with cron {schedule!r}, expected one of {', '.join(SCHEDULE_CRONS)} "
@@ -108,7 +109,7 @@ def decide(event: str, *, schedule: str | None = None, manual_last_trigger: bool
     brief = storage.path("briefs", today, data_dir)
     if brief.exists():
         if event == SCHEDULE and last_trigger and _ships_failed(brief) and (
-                _ships_on() if ships_on is None else ships_on):
+                _ships_on(today) if ships_on is None else ships_on):
             return Decision(True, False, today, f"the brief for {today.isoformat()} is there but has no ships "
                                                 "(the morning ship read failed): this run reads ships only",
                             ships_only=True)

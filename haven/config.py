@@ -486,8 +486,9 @@ def _check_permission(value, fail) -> Permission:
 # ---------- config/site.toml: the site's own addresses (spec §2.3, issue #28) ----------
 
 _SITE_FIELDS = ("base_url", "linkedin_url", "repo_url", "social_image", "social_image_alt")
-# The ships switch (#156): optional fields; off when left out.
-_SITE_SWITCHES = ("ships", "ships_permission")
+# The ships switch (#156): optional fields; off when left out. `ships_ended` (#207): the first brief
+# date without ships (aisstream.io shut down); from then on the PortWatch port calls take their slots.
+_SITE_SWITCHES = ("ships", "ships_permission", "ships_ended")
 # One https web address: a host with a dot, no spaces.
 _HTTPS_URL = re.compile(r"^https://[^\s/]+\.[^\s/]+(/\S*)?$")
 # A PNG file name in static/: no folders, no spaces.
@@ -505,6 +506,17 @@ class SiteConfig:
     # on needs that permission's saved reply, a .md file in docs/permissions/.
     ships: bool = False
     ships_permission: str | None = None
+    # The first brief date without ships (#207, owner 11 Dec 2026: 31 Dec 2026, when aisstream.io shuts
+    # down). None: no end. The switch stops new ship reads only; past briefs keep their ships.
+    ships_ended: date | None = None
+
+    def reads_ships(self, day: date) -> bool:
+        """Whether the morning run for `day` reads ships (and may retry them, #207)."""
+        return self.ships and (self.ships_ended is None or day < self.ships_ended)
+
+    def port_calls_on(self, day: date) -> bool:
+        """Whether the morning run for `day` reads PortWatch's port calls (#207): from `ships_ended` on."""
+        return self.ships_ended is not None and day >= self.ships_ended
 
 
 def load_site(path: Path = CONFIG_DIR / "site.toml") -> SiteConfig:
@@ -530,8 +542,12 @@ def load_site(path: Path = CONFIG_DIR / "site.toml") -> SiteConfig:
     if not isinstance(alt, str) or not alt.strip() or "\n" in alt:
         raise ConfigError(f"{path.name}: social_image_alt must be one line of text")
     ships, permission = _check_ships(data, path.name)
+    ended = data.get("ships_ended")
+    if ended is not None and (not isinstance(ended, date) or isinstance(ended, datetime)):
+        raise ConfigError(f"{path.name}: ships_ended must be a date, written as 2026-12-31 (no quotes), "
+                          f"got {ended!r}")
     return SiteConfig(**{name: data[name].strip() if name == "social_image_alt" else data[name]
-                         for name in _SITE_FIELDS}, ships=ships, ships_permission=permission)
+                         for name in _SITE_FIELDS}, ships=ships, ships_permission=permission, ships_ended=ended)
 
 
 def _check_ships(data: dict, name: str) -> tuple[bool, str | None]:

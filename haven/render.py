@@ -28,6 +28,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 from haven import filter as haven_filter
 from haven import strike as haven_strike
 from haven import summarise
+from haven import portwatch
 from haven import ships as ship_snapshot
 from haven.clock import AMSTERDAM
 from haven.ais import FAILURE_SOURCE as SHIPS_FAILURE_SOURCE
@@ -841,7 +842,7 @@ def map_payload(brief: dict, ship_view: str | None = None) -> dict:
 
 
 def prepare_briefs(briefs: list[dict], rhine_path: Path = CONFIG_DIR / "rhine.toml",
-                   ship_view: str | None = None) -> list[dict]:
+                   ship_view: str | None = None, ships_ended: date | None = None) -> list[dict]:
     """Add the fields the templates need: edition number, ranked items, status changes and
     meanings, map data. The Rhine's thresholds and meanings come from `rhine_path`."""
     thresholds, meanings = load_rhine(rhine_path), load_rhine_meanings(rhine_path)
@@ -909,9 +910,9 @@ def prepare_briefs(briefs: list[dict], rhine_path: Path = CONFIG_DIR / "rhine.to
         }
         # Did this day try to read ships (#177)? Only then may its page say "No ship data": a brief written
         # before ships existed has neither ships nor a failure line from the ship step.
-        brief["ships_tried"] = bool(brief.get("ships")) or any(
-            fix.get("source") == SHIPS_FAILURE_SOURCE for fix in (brief.get("build") or {}).get("failures") or [])
+        brief["ships_tried"] = _tried_ships(brief)
         keep_ships(brief, ship_view)
+        prepare_port_calls(brief, ships_ended)
         prepare_ships(brief, ship_view)
         brief["map"] = map_payload(brief, ship_view)
         # Nothing to show on the chart (no shown item has a place, no ships): the page draws
@@ -921,18 +922,49 @@ def prepare_briefs(briefs: list[dict], rhine_path: Path = CONFIG_DIR / "rhine.to
 
 
 def keep_ships(brief: dict, ship_view: str | None) -> None:
-    """Which ships a brief may show (#156). Switch off (no `ship_view`): a real brief's ships are
-    dropped, whatever it holds, and the sample site's invented ships stay as before. Badge view: a
-    snapshot that breaks the shared format (haven/ships.py) counts as failed (hard rule 9) in the ship layer."""
+    """Which ships a brief may show (#156). The ships switch stops new ship reads only (#207, owner
+    11 Dec 2026): a brief keeps the ships it was written with, whatever the switch says now (a real
+    brief with ships always gets the ship layer, `site_ship_view`). In the ship layer, a snapshot that
+    breaks the shared format (haven/ships.py) counts as failed (hard rule 9)."""
     ships = brief.get("ships")
-    if not ships:
-        return
-    if not ship_view:
-        if not brief.get("sample"):
-            brief["ships"] = None
+    if not ships or not ship_view:
         return
     if ship_snapshot.check_snapshot(ships, {place.id for place in load_places()}):
         brief["ships"] = None
+
+
+def _tried_ships(brief: dict) -> bool:
+    """The brief read ships (#177): it has them, or a failure line from the ship step."""
+    return bool(brief.get("ships")) or any(
+        fix.get("source") == SHIPS_FAILURE_SOURCE for fix in (brief.get("build") or {}).get("failures") or [])
+
+
+def site_ship_view(briefs: list[dict], ships_on: bool, preview: bool = False) -> str | None:
+    """The ship layer for the whole site (#156): with the switch on, a preview, or a real brief that read
+    ships (#207: the switch off, or past its end date, never hides the ships briefs already have)."""
+    real_ships = any(not brief.get("sample") and _tried_ships(brief) for brief in briefs)
+    return "layer" if (ships_on or preview or real_ships) else None
+
+
+def ships_ended_note(ended: date) -> str:
+    """The note in the Ships slots from the end date on (#207, the owner's wording)."""
+    return (f"Ship positions on the chart ended on {ended.day} {ended:%b %Y}, when the free source "
+            f"(aisstream.io) shut down.")
+
+
+def prepare_port_calls(brief: dict, ended: date | None) -> None:
+    """`port_calls_view` (#207): None for a brief without `port_calls` (written before the end date);
+    else the week's line and Details rows, or No data when the read failed (its failure line is in
+    build.failures, hard rule 9), with the note that ship positions ended and PortWatch's credit."""
+    if "port_calls" not in brief:
+        brief["port_calls_view"] = None
+        return
+    snapshot = brief["port_calls"]
+    view = portwatch.week(snapshot) if snapshot else {"label": "Port calls", "total": None, "rows": [],
+                                                      "split": "PortWatch could not be read today"}
+    view.update(note=ships_ended_note(ended) if ended else None, credit=portwatch.CREDIT,
+                page_url=portwatch.PAGE_URL)
+    brief["port_calls_view"] = view
 
 
 def load_briefs(briefs_dir: Path) -> list[dict]:
@@ -1116,7 +1148,11 @@ def make_environment() -> Environment:
         ship_hull=SHIP_HULL,
         ship_decks=SHIP_DECKS,
         max_items=MAX_ITEMS,
-        ais_snapshot_built=site.ships,  # the ships switch (#156)
+        ais_snapshot_built=site.ships,  # the ships switch (#156); render_site also counts stored ship reads (#207)
+        ships_over=False,  # render_site: the latest brief is past the ships' end date (#207)
+        ships_ended_note=None,
+        ships_last_day=None,
+        port_calls_credit=portwatch.CREDIT,
         meteoalarm_disclaimer=METEOALARM_DISCLAIMER,
         signal_flags=FLAGS,  # the logo, the 404 page and the flag key (#117)
         flag_source=FLAG_SOURCE,
@@ -1141,12 +1177,23 @@ def render_site(briefs_dir: Path, out_dir: Path, rhine_path: Path | None = None,
     if preview_ships and not all(brief.get("sample") for brief in loaded):
         raise ValueError("--preview-ships is only for the sample site (data/sample/briefs): no real ships "
                          "are shown before a ship source gives written permission")
-    ship_view = "layer" if (load_site().ships or preview_ships) else None
-    briefs = prepare_briefs(loaded, rhine_path, ship_view)
+    site = load_site()
+    ship_view = site_ship_view(loaded, site.ships, preview_ships)
+    # Pages may speak of ship reads when the switch is on or a real brief read ships (#177, #207).
+    ships_read = site.ships or any(not brief.get("sample") and _tried_ships(brief) for brief in loaded)
+    briefs = prepare_briefs(loaded, rhine_path, ship_view, site.ships_ended)
     if not briefs:
         raise SystemExit(f"No briefs found in {briefs_dir}")
 
     env = make_environment()
+    env.globals["ais_snapshot_built"] = ships_read
+    # How it works speaks of the end of ships, and of PortWatch, once the site's latest brief is past it.
+    latest_day = briefs[-1]["day"]
+    env.globals["ships_over"] = bool(site.ships_ended and latest_day >= site.ships_ended and not briefs[-1]["sample"])
+    env.globals["ships_ended_note"] = ships_ended_note(site.ships_ended) if site.ships_ended else None
+    env.globals["ships_last_day"] = (f"{(site.ships_ended - timedelta(days=1)).day} "
+                                     f"{site.ships_ended - timedelta(days=1):%b %Y}") if site.ships_ended else None
+    env.globals["port_calls_credit"] = portwatch.CREDIT
     # Every page's own address (canonical link, og:url): the one setting, base_url, + where this site is.
     env.globals["page_base"] = load_site().base_url + sub_path
     # Every link to today carries the latest brief's version (#203): a new address after each new or

@@ -48,12 +48,12 @@ def _hhmm(moment: str) -> str:
 def add_ships(*, data_dir: Path = storage.DATA_DIR, read: Callable = _read, clock: Callable = amsterdam_now,
               ships_on: bool | None = None) -> Added:
     """Today's brief with ships added and one correction, or nothing written (the message says why)."""
-    if ships_on is None:
-        from haven.config import load_site
-
-        ships_on = load_site().ships
     read_at = clock().replace(microsecond=0)
     day = read_at.date()
+    if ships_on is None:  # the switch and its end date (config/site.toml, #207)
+        from haven.config import load_site
+
+        ships_on = load_site().reads_ships(day)
     brief = storage.read("briefs", day, data_dir)
     if brief is None:
         return Added(2, f"No brief for {day.isoformat()}: nothing to add ships to. Nothing written.")

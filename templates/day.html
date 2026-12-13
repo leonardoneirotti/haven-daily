@@ -14,6 +14,8 @@
 {# The Ships dial waits for v2 (#138): shown once ship positions are collected (a missing
    snapshot is then a failure, hard rule 9), or on a day that has ships (the samples). #}
 {% set show_ships = ships or (ais_snapshot_built and brief.ships_tried) %}
+{# From the ships' end date (#207): the week's port calls (IMF PortWatch) in the Ships slots. #}
+{% set port_calls = brief.port_calls_view %}
 <main id="main">
   {# The stage. The brief comes first: the panel (date, items, port status), then the chart as its
      index. On wide screens the panel floats over the chart's western side (open sea). On a day with
@@ -48,6 +50,11 @@
           <span class="chip-label">{{ m.icon("ship") }}Ships in the port area</span>
           <span class="chip-value">{% if ships %}{{ ships.count }}{% else %}No data{% endif %}</span>
           {% if ships and ships.older_line %}<span class="chip-note">{{ ships.older_line }}</span>{% endif %}
+        </a></li>
+        {% elif port_calls %}
+        <li><a class="status-chip" href="#dial-port-calls">
+          <span class="chip-label">{{ m.icon("ship") }}{{ port_calls.label }}</span>
+          <span class="chip-value">{% if port_calls.total is not none %}{{ port_calls.total }}{% else %}No data{% endif %}</span>
         </a></li>
         {% endif %}
       </ul>
@@ -94,6 +101,11 @@
           <span class="mini-label">{{ m.icon("ship") }}Ships in the port area</span>
           <span class="mini-value">{% if ships %}{{ ships.count }}{% else %}No data{% endif %}</span>
           {% if ships and ships.older_line %}<span class="mini-meaning mini-older">{{ ships.older_line }}</span>{% endif %}
+        </li>
+        {% elif port_calls %}
+        <li>
+          <span class="mini-label">{{ m.icon("ship") }}{{ port_calls.label }}</span>
+          <span class="mini-value">{% if port_calls.total is not none %}{{ port_calls.total }}{% else %}No data{% endif %}</span>
         </li>
         {% endif %}
       </ul>
@@ -205,7 +217,7 @@
         <h2 id="status-title">Port status</h2>
         <a href="{{ root }}about.html#thresholds">How the colours are set</a>
       </div>
-      <ul class="dials{% if not show_ships %} no-ships{% endif %}">
+      <ul class="dials{% if not show_ships and not port_calls %} no-ships{% endif %}">
         {% for ind in brief.status %}
         {{ m.dial(ind, root) }}
         {% endfor %}
@@ -257,6 +269,29 @@
           </p>
           {% if ships.older_line %}<p class="dial-note dial-older">{{ ships.older_line }}</p>{% endif %}
           <p class="dial-meta"><span>Snapshot <time datetime="{{ ships.snapshot_start }}">{{ ships.snapshot_start | clock }}</time>–<time datetime="{{ ships.snapshot_end }}">{{ ships.snapshot_end | clock }}</time></span>{% if ships.source_id == "aisstream" %}<a href="https://aisstream.io">{{ ships.source_name }}{{ m.icon("external") }}</a>{% else %}<span>{{ ships.source_name }}</span>{% endif %}</p>
+          {% endif %}
+        </li>
+        {% elif port_calls %}
+        {# The week's port calls (#207): the latest 7 days PortWatch has published, so always with their
+           dates; PortWatch's own credit; the days under the weather dial's native "Details" toggle
+           (closed, no JavaScript, nothing stored). The brackets sit inside the link: the link is an
+           inline box, so "(" outside it could end a line on its own. #}
+        <li class="dial" id="dial-port-calls" data-key="port-calls">
+          <p class="dial-label">{{ m.icon("ship") }}{{ port_calls.label }}</p>
+          <div class="dial-reading">
+            <div>
+              {% if port_calls.total is not none %}
+              <p class="dial-value">{{ port_calls.total }}</p>
+              {% else %}
+              <p class="dial-value is-text is-missing">No data</p>
+              {% endif %}
+              <p class="dial-place">{{ port_calls.split }}</p>
+            </div>
+          </div>
+          {% if port_calls.note %}<p class="dial-note">{{ port_calls.note }}</p>{% endif %}
+          <p class="dial-meta"><span>Sources: Kpler; UN Global Platform; IMF PortWatch <a href="{{ port_calls.page_url }}">(portwatch.imf.org){{ m.icon("external") }}</a>.</span></p>
+          {% if port_calls.rows %}
+          <details class="dial-details"><summary>Details</summary><p>Day · total · cargo · tankers</p>{% for row in port_calls.rows %}<p>{{ row }}</p>{% endfor %}</details>
           {% endif %}
         </li>
         {% endif %}

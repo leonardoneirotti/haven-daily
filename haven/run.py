@@ -42,6 +42,10 @@ normal, strike flag No data, only the items auto-kept by the rules, all unrated,
 **Write once:** if any of today's three files already exists, the run stops before any request
 or AI call and exits 2, changing nothing.
 
+**Ships, then port calls** (#207): the ships switch and its end date (`config/site.toml`,
+`ships_ended`) decide per brief date: before it, about 10 minutes of aisstream.io in the batch's wait;
+from it on, no ship source, and one PortWatch request for the week's port calls (`haven.portwatch`).
+
 **`--ships-only`** (#207): the last trigger's retry when today's brief has no ships because the
 morning ship read failed (the guard decides): only `haven.ships_now.add_ships`, no collect, no AI.
 """
@@ -57,7 +61,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Callable
 
-from haven import ais, carry, clock, grouping, ongoing, ships_now, storage
+from haven import ais, carry, clock, grouping, ongoing, portwatch, ships_now, storage
 from haven.collect import ArticleResult, CollectResult, add_article_text, run_collect
 from haven.config import load_filter, load_sources
 from haven.env import load_env
@@ -106,6 +110,7 @@ class Steps:
     weather: Callable = read_weather  # (fetcher, read_at) -> WeatherResult
     rhine: Callable = read_rhine  # (fetcher, read_at) -> RhineResult
     ships: Callable = _read_ships  # (read_at) -> ais.AisResult, only when ships are asked for (#156)
+    port_calls: Callable = portwatch.read_port_calls  # (fetcher, read_at) -> PortCallsResult, from ships_ended (#207)
     group: Callable = grouping.group  # (items, client) -> grouping.GroupResult (#230)
 
 
@@ -169,10 +174,11 @@ def _guarded(source: str, failures: list[dict], call: Callable):
 
 def run(*, last_trigger: bool = False, data_dir: Path = storage.DATA_DIR, utc_now=clock.system_clock,
         client=FROM_ENV, fetcher=None, sources=None, filter_config=None, steps: Steps | None = None,
-        ships: bool = False) -> Outcome:
+        ships: bool = False, port_calls: bool = False) -> Outcome:
     """The morning pipeline, once. Writes today's three files or nothing; never half of them.
     `ships`: read the morning ship snapshot too (the `ships` switch, or a dry run's preview, #156);
-    otherwise no ship source is contacted."""
+    otherwise no ship source is contacted. `port_calls`: one PortWatch request for the week's port
+    calls (from `ships_ended`, #207); the brief then has `port_calls`, else no such key."""
     steps = steps or Steps()
     data_dir = Path(data_dir)
     today = clock.today(utc_now)
@@ -246,6 +252,13 @@ def run(*, last_trigger: bool = False, data_dir: Path = storage.DATA_DIR, utc_no
         if found is not None:
             ship_snapshot = found.snapshot
             status_failures.extend(found.failures)
+    # The week's port calls (#207), one request, also in the batch's wait; never without `port_calls`.
+    port_week = None
+    if port_calls:
+        read = _guarded(portwatch.FAILURE_SOURCE, status_failures, lambda: steps.port_calls(fetcher, now()))
+        if read is not None:
+            port_week = read.snapshot
+            status_failures.extend(read.failures)
 
     # 6. Collect the summaries.
     summary = None
@@ -322,6 +335,8 @@ def run(*, last_trigger: bool = False, data_dir: Path = storage.DATA_DIR, utc_no
         },
         "ships": ship_snapshot,  # None unless asked for (#156)
     }
+    if port_calls:
+        brief["port_calls"] = port_week  # None: the read failed (a failure line says so, hard rule 9)
     stored_status = [weather.reading, *rhine.stored, strike.reading]
     try:
         paths = storage.write_day(today, {"items": records, "status": stored_status, "briefs": brief}, data_dir)
@@ -396,8 +411,11 @@ def main(argv=None) -> int:
         return added.exit_code
     from haven.config import load_site
 
-    ships = load_site().ships or args.ships_preview  # the switch (config/site.toml), or a dry run's preview
-    outcome = run(last_trigger=args.last_trigger, data_dir=args.data_dir, ships=ships)
+    site, today = load_site(), clock.today(clock.system_clock)
+    # The switch and its end date (config/site.toml, #207), or a dry run's preview; then port calls.
+    ships = site.reads_ships(today) or args.ships_preview
+    outcome = run(last_trigger=args.last_trigger, data_dir=args.data_dir, ships=ships,
+                  port_calls=site.port_calls_on(today))
     print(outcome.message)
     if outcome.brief is not None:
         build = outcome.brief["build"]

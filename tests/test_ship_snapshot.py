@@ -173,12 +173,14 @@ def map_data(html):
     return json.loads(re.search(r'<script type="application/json" id="map-data">(.*?)</script>', html, re.S).group(1))
 
 
-def test_off_a_real_briefs_ships_are_ignored(tmp_path, monkeypatch):
+def test_off_a_real_brief_keeps_its_ships(tmp_path, monkeypatch):
+    # Until #207 the switch off hid a real brief's ships. The owner's decision (11 Dec 2026): the switch
+    # stops new ship reads only, so a brief keeps the ships it was written with, in the ship layer.
     switch_ships_off(monkeypatch)
     html = day_html(tmp_path, make_brief(ships=snapshot(vessel(name="Invented Real Ship"))))
-    assert "Invented Real Ship" not in html
-    assert map_data(html)["ships"] is None
-    assert "Ships in the port area" not in html
+    assert map_data(html)["ships"][0]["name"] == "Invented Real Ship"
+    assert map_data(html)["ship_view"] == "layer"
+    assert "Ships in the port area" in html
 
 
 def test_off_the_map_data_has_nothing_new(tmp_path, monkeypatch):
