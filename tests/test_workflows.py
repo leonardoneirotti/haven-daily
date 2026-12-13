@@ -89,3 +89,34 @@ def test_the_ruleset_only_blocks_force_pushes_and_deletion_of_the_default_branch
     assert ruleset["conditions"]["ref_name"]["include"] == ["~DEFAULT_BRANCH"]
     assert sorted(rule["type"] for rule in ruleset["rules"]) == ["deletion", "non_fast_forward"]
     assert ruleset.get("bypass_actors", []) == []
+
+
+# --- #227: the time windows, and the schedules kept as a backup ----------------------
+
+MORNING_CHECK = (WORKFLOWS / "morning-check.yml").read_text(encoding="utf-8")
+
+
+def test_daily_has_a_force_box_off_by_default_and_passes_it_to_the_guard():
+    assert re.search(r"force:\s*\n\s*description: [^\n]+\n\s*type: boolean\s*\n\s*default: false", DAILY)
+    code = code_lines(DAILY)
+    assert "FORCE: ${{ inputs.force }}" in code
+    assert '--force "$FORCE"' in code
+
+
+def test_the_morning_check_runs_the_tested_python_and_has_no_logic_of_its_own():
+    code = code_lines(MORNING_CHECK)
+    assert "python -m haven.morning_check" in code
+    assert "gh workflow run" not in code and "gh api" not in code
+    assert "07:30 UTC" not in code
+
+
+def test_the_github_schedules_stay_as_a_backup():
+    assert re.findall(r'cron:\s*"([^"]+)"', MORNING_CHECK) == ["30 7 * * *"]
+    assert "workflow_dispatch:" in MORNING_CHECK
+
+
+def test_the_morning_check_keeps_only_the_permissions_it_needs_and_no_secrets():
+    code = code_lines(MORNING_CHECK)
+    assert "secrets." not in code
+    assert re.search(r"permissions:\s*\n\s*actions: write\s*\n\s*contents: read", code)
+    assert "persist-credentials: false" in code
