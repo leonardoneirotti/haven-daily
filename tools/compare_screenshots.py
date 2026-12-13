@@ -5,6 +5,10 @@
 For every page and width: main against main shot again (the rendering noise) and main against this
 branch, in changed pixels, with the box they sit in. Prints a Markdown table for the run's summary,
 and saves a side-by-side picture (main | branch) of each changed box next to the screenshots.
+
+The port calls sets (#207) are not main against the branch: they compare two pages of this branch that
+are meant to differ, in the listed places only, so they get their own table with the changed area, and
+do not count for the verdict on main.
 """
 
 import sys
@@ -32,10 +36,27 @@ def side_by_side(a: Image.Image, b: Image.Image, box, file: Path) -> None:
     out.save(file)
 
 
+# #207: what each comparison of two branch pages should show, and nothing else.
+EXPECTED = {
+    "port-calls-vs-ships": "the same day with ships, then with port calls: only the ship layer, the ship filter, the "
+                           "ship legend and the Ships slots' text may change; the slots keep place and width",
+    "details-closed-vs-none": "the port calls page without the Details toggle, then with it closed: only the "
+                              "\"Details\" line (and what it moves down) may change",
+}
+
+
 def main(out: Path) -> int:
-    rows, worst = [], 0
+    rows, worst, expected = [], 0, []
     for page_dir in sorted((out / "laptop").glob("*/*/*")):
         set_name, width, page = page_dir.parts[-3:]
+        if set_name in EXPECTED:
+            a, b = (Image.open(page_dir / f"{name}.png").convert("RGB") for name in ("before", "after"))
+            diff, box = changed(a, b)
+            if diff:
+                side_by_side(a, b, box, page_dir / "diff.png")
+            area = box if diff is None else (f"x {box[0]}–{box[2]}, y {box[1]}–{box[3]}" if diff else "none")
+            expected.append(f"| {set_name} | {width} | {diff if diff is not None else '—'} | {area} |")
+            continue
         before, again, after = (Image.open(page_dir / f"{name}.png").convert("RGB")
                                 for name in ("before", "before-again", "after"))
         noise, _ = changed(before, again)
@@ -60,6 +81,14 @@ def main(out: Path) -> int:
     summary = {0: "Every page is pixel-identical.", 1: "No change beyond main's own rendering noise.",
                2: "Some pages differ: see the side-by-side pictures (diff.png) in the screenshots artifact."}
     print(f"\n**{summary[worst]}**\n")
+    if expected:
+        print("### Port calls (#207): two pages of this branch, meant to differ in the listed places only\n")
+        for name, meaning in EXPECTED.items():
+            print(f"- **{name}**: {meaning}.")
+        print("\n| Comparison | Width | Changed px | Changed area (full page) |")
+        print("|---|---|---|---|")
+        print("\n".join(expected))
+        print("\nSide-by-side pictures of each changed area: diff.png next to the screenshots.\n")
     return 0
 
 

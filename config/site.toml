@@ -22,9 +22,15 @@ social_image_alt = 'Light card with "Haven Daily" in large navy letters and, on 
 # Ships on the chart (#156): ON since #177 (owner, 30 Nov 2026), with aisstream.io's written permission.
 # Until then it was off until a ship source (Port of Rotterdam arrivals
 # and berths, or aisstream.io) has given written permission. Off: no ship source is contacted and
-# the pages show no ships (a real brief's ships are ignored); the sample site is unchanged. On is
+# no new ships are read; briefs that already have ships keep them (#207, owner 11 Dec 2026). On is
 # refused without ships_permission, the saved reply in docs/permissions/ (as for RTV Rijnmond, #107):
 #   ships = true
 #   ships_permission = "docs/permissions/2026-12-01-<source>.md"
 ships = true
 ships_permission = "docs/permissions/2026-11-29-aisstream.md"
+
+# The ships' end date (#207, owner 11 Dec 2026): aisstream.io shuts down on 31 Dec 2026. Briefs up to and
+# including 30 Dec read ships as above; from the 31 Dec brief on, no aisstream.io connection (and no ships
+# retry), and the morning run reads IMF PortWatch's weekly port calls instead, shown in the Ships slots
+# (haven/portwatch.py). Past briefs keep their ships. Leave it out for no end date.
+ships_ended = 2026-12-31

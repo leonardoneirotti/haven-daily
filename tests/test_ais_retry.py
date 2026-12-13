@@ -196,7 +196,7 @@ def test_the_guard_writes_ships_only_for_the_workflow(tmp_path, monkeypatch):
     copy_brief(tmp_path)
     outputs = tmp_path / "github_output"
     monkeypatch.setenv("GITHUB_OUTPUT", str(outputs))
-    monkeypatch.setattr(guard, "_ships_on", lambda: True)
+    monkeypatch.setattr(guard, "_ships_on", lambda day: True)  # the switch for that day (#207: with its end date)
     assert guard.main(["--event", "schedule", "--schedule", LAST, "--data-dir", str(tmp_path)],
                       utc_now=at(2026, 12, 1, 6, 50)) == 0
     assert outputs.read_text(encoding="utf-8").splitlines() == [

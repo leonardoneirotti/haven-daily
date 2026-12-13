@@ -6,7 +6,10 @@
 //   node tools/compare_screenshots.mjs <sites dir> <out dir>
 //
 // <sites dir> holds before/, after/, before-ships/, after-ships/ (python -m haven.render output; the
-// -ships ones with --preview-ships). The pages are served from 127.0.0.1 by this script; the browser
+// -ships ones with --preview-ships). If it also holds port-calls-ships/ and port-calls/ (#207: the same
+// test day with ships, and with the week's port calls; tools/make_port_calls_site.py), those are shot
+// too: ships against port calls, the closed Details toggle against no toggle, and the toggle open on a
+// laptop and on a phone. The pages are served from 127.0.0.1 by this script; the browser
 // is HAVEN_BROWSER (google-chrome in Actions), with HAVEN_BROWSER_ARGS such as --no-sandbox.
 import fs from "node:fs";
 import http from "node:http";
@@ -128,17 +131,29 @@ const slug = (page) => page.replace(/\.html$/, "").replace(/\W+/g, "-");
 
 // --- 1. laptop: before, before-again, after; every page at every width -------------------------------
 const days = fs.readdirSync(path.join(SITES, "before", "days")).filter((f) => f.endsWith(".html")).sort();
+// The port calls dial's Details toggle, taken out of the page: "the design without the toggle" (#207).
+const NO_DETAILS = `(() => { const d = document.querySelector("#dial-port-calls .dial-details"); if (d) d.remove(); return !!d; })()`;
+const PORT_CALLS = fs.existsSync(path.join(SITES, "port-calls"));
 const SETS = [
-  { name: "sample", suffix: "", pages: ["index.html", `days/${days[0]}`, "archive.html", "about.html"] },
-  { name: "ships", suffix: "-ships", pages: ["index.html"] },
+  { name: "sample", before: "before", after: "after", pages: ["index.html", `days/${days[0]}`, "archive.html", "about.html"] },
+  { name: "ships", before: "before-ships", after: "after-ships", pages: ["index.html"] },
 ];
+if (PORT_CALLS) {
+  SETS.push(
+    // Expected to differ in the listed places only: the ship layer, filter and legend; the Ships slots' text.
+    { name: "port-calls-vs-ships", before: "port-calls-ships", after: "port-calls", pages: ["index.html"] },
+    // Expected to differ in the "Details" line only.
+    { name: "details-closed-vs-none", before: "port-calls", beforePrep: NO_DETAILS, after: "port-calls", pages: ["index.html"] },
+  );
+}
 for (const set of SETS) {
   for (const [width, height] of LAPTOP_SIZES) {
     for (const page of set.pages) {
       for (const run of ["before", "before-again", "after"]) {
-        const site = (run === "after" ? "after" : "before") + set.suffix;
+        const site = run === "after" ? set.after : set.before;
         const tab = await openTab(width, height, false);
         await tab.go(`${BASE}/${site}/${page}`);
+        if (run !== "after" && set.beforePrep) await tab.ev(set.beforePrep);
         await tab.shot(path.join(OUT, "laptop", set.name, String(width), slug(page), `${run}.png`), true);
         if (tab.errors.length) report.push(`- ${run} ${set.name} ${width} ${page}: script error: ${tab.errors.join(" | ")}`);
         await tab.close();
@@ -269,8 +284,79 @@ report.push("- phone without JavaScript: chips shown " + await plain.ev(`!!docum
   ", place list shown " + await plain.ev(`(() => { const l = document.querySelector(".dial-places"); return !!l && !!l.offsetParent; })()`));
 await plain.close();
 
+// --- 3. the port calls (#207): where the Ships slots sit, and the Details toggle closed and open ---------
+const portReport = [];
+if (PORT_CALLS) {
+  const PC = (name) => path.join(OUT, "port-calls", name + ".png");
+  const box = (selector) => `(() => { const e = document.querySelector(${JSON.stringify(selector)}); if (!e) return null;
+    const b = e.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top + scrollY), Math.round(b.width), Math.round(b.height)].join(","); })()`;
+  const slots = { panelRow: ".panel-status > li:last-child", dial: ".dials > li:last-child", chip: ".status-chips > li:last-child" };
+  for (const [width, height] of LAPTOP_SIZES) {
+    const where = {};
+    for (const site of ["port-calls-ships", "port-calls"]) {
+      const tab = await openTab(width, height, false);
+      await tab.go(`${BASE}/${site}/index.html`);
+      where[site] = { panelRow: await tab.ev(box(slots.panelRow)), dial: await tab.ev(box(slots.dial)) };
+      if (site === "port-calls") {
+        const facts = async () => tab.ev(`(() => { const d = document.querySelector("#dial-port-calls"), t = d.querySelector(".dial-details");
+          return "dial " + Math.round(d.getBoundingClientRect().height) + " px, toggle open " + t.open + ", rows shown " + [...t.querySelectorAll("p")].filter((p) => p.offsetParent && p.getClientRects().length && t.open).length; })()`);
+        await tab.ev(`document.getElementById("dial-port-calls").scrollIntoView({ block: "center" }), 1`);
+        await sleep(400);
+        await tab.shot(PC(`laptop-${width}-details-closed`));
+        const closed = await facts();
+        await tab.ev(`document.querySelector("#dial-port-calls .dial-details summary").click(), 1`);
+        await sleep(400);
+        await tab.shot(PC(`laptop-${width}-details-open`));
+        await tab.shot(PC(`laptop-${width}-full-page-details-open`), true);
+        portReport.push(`- laptop ${width}: closed: ${closed}; after a click: ${await facts()}`);
+      } else {
+        await tab.shot(PC(`laptop-${width}-ships-full-page`), true);
+      }
+      if (tab.errors.length) portReport.push(`- laptop ${width} ${site}: script error: ${tab.errors.join(" | ")}`);
+      await tab.close();
+    }
+    for (const slot of ["panelRow", "dial"]) {
+      const [a, b] = [where["port-calls-ships"][slot], where["port-calls"][slot]];
+      const [ax, ay, aw] = (a || "").split(","), [bx, by, bw] = (b || "").split(",");
+      portReport.push(`- laptop ${width}, ${slot}: with ships ${a} · with port calls ${b} (x, y, width, height) → ` +
+        (ax === bx && ay === by && aw === bw ? "same place and width" : "**moved or resized**"));
+    }
+  }
+  const phone2 = await openTab(390, 844, true);
+  const chipBox = async () => phone2.ev(box(slots.chip));
+  await phone2.go(`${BASE}/port-calls-ships/index.html`);
+  const chipShips = await chipBox();
+  await phone2.shot(PC("phone-0-ships-first-screen"));
+  await phone2.go(`${BASE}/port-calls/index.html`);
+  const chipPort = await chipBox();
+  await phone2.shot(PC("phone-1-port-calls-first-screen"));
+  portReport.push(`- phone chip: with ships ${chipShips} · with port calls ${chipPort} → ` +
+    (chipShips && chipPort && chipShips.split(",").slice(0, 3).join() === chipPort.split(",").slice(0, 3).join() ? "same place and width" : "**moved or resized**"));
+  await phone2.ev(`document.querySelector('.status-chip[href="#dial-port-calls"]').click(), 1`);
+  await sleep(1200);
+  await phone2.shot(PC("phone-2-dial-details-closed"));
+  const phoneFacts = `(() => { const d = document.getElementById("dial-port-calls"), t = d.querySelector(".dial-details"), b = d.getBoundingClientRect();
+    return "dial " + Math.round(b.width) + "×" + Math.round(b.height) + " px, toggle open " + t.open + ", page wider than the screen " + (document.documentElement.scrollWidth > 390); })()`;
+  portReport.push("- phone, closed: " + await phone2.ev(phoneFacts));
+  await phone2.ev(`document.querySelector("#dial-port-calls .dial-details summary").click(), 1`);
+  await sleep(600);
+  await phone2.ev(`document.getElementById("dial-port-calls").scrollIntoView({ block: "start" }), 1`);
+  await sleep(400);
+  await phone2.shot(PC("phone-3-dial-details-open"));
+  portReport.push("- phone, after a tap on Details: " + await phone2.ev(phoneFacts));
+  await phone2.go(`${BASE}/port-calls/index.html`);
+  portReport.push("- after a reload the toggle is closed again (nothing stored): " +
+    await phone2.ev(`!document.querySelector("#dial-port-calls .dial-details").open`));
+  if (phone2.errors.length) portReport.push(`- phone port calls: script errors: ${phone2.errors.join(" | ")}`);
+  await phone2.close();
+}
+
 console.log("Phone, 390 × 844 (this branch, the sample day with the ship layer):\n");
 console.log(report.join("\n"));
+if (PORT_CALLS) {
+  console.log("\n### Port calls (#207): the same test day with ships and with port calls\n");
+  console.log(portReport.join("\n"));
+}
 ws.close();
 browser.kill();
 server.close();
