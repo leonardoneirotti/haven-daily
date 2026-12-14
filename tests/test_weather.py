@@ -14,6 +14,9 @@ The rule (owner, 23 Nov 2026, #121):
   by its free-text area name;
 - no entry for our area means **No warnings** only if the feed loaded, parsed in the expected shape
   and is fresh; otherwise **No data**. Never Normal on doubt.
+- since 10 Dec 2026 the feed also has green entries with a province code and no polygon: skipped, as
+  green can't raise the level; a yellow, orange or red one without a polygon is still No data (owner,
+  13 Dec 2026, #238). Tested on a trimmed copy of the real 13 Dec feed in tests/recorded/.
 
 "Today" is the Amsterdam date of the moment the feed was read. On 2 Nov 2026 Amsterdam is on
 winter time (UTC+1), so 06:45 Amsterdam = 05:45 UTC.
@@ -22,6 +25,7 @@ winter time (UTC+1), so 06:45 Amsterdam = 05:45 UTC.
 import json
 from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
+from pathlib import Path
 
 import pytest
 
@@ -373,6 +377,87 @@ def test_an_entry_without_a_polygon_is_no_data():
     old_shape["alert"]["info"][1]["area"][0]["geocode"] = [{"value": "NL009", "valueName": "EMMA_ID"}]
     with pytest.raises(weather.WeatherFeedError, match="polygon"):
         reading(old_shape)
+
+
+def by_province_code(entry, code="NL009"):
+    """The entry with its area as a province code only, no polygon: the shape of the green entries in
+    the feed since 10 Dec 2026 (#238)."""
+    for info in entry["alert"]["info"]:
+        info["area"] = [{"areaDesc": "Zuid-Holland", "geocode": [{"value": code, "valueName": "EMMA_ID"}]}]
+    return entry
+
+
+def test_a_green_entry_without_a_polygon_is_skipped():
+    # Owner, 13 Dec 2026 (#238): a green entry can't raise the level, so not knowing its area hides nothing.
+    green = by_province_code(warning("green", "7; coastalevent"))
+    assert reading(green)["value"] == "No warnings"
+    result = reading(green, warning("yellow", "1; Wind"))
+    assert result["value"] == "Code yellow · Wind" and result["level"] == "amber"
+
+
+def test_a_green_entry_with_an_empty_polygon_list_is_skipped_too():
+    assert reading(warning("green", "12; flooding", polygons=[]))["value"] == "No warnings"
+
+
+def test_a_green_entry_with_a_polygon_still_works_as_before():
+    result = reading(warning("green", "4; Fog"))
+    assert result["level"] == "green" and result["value"] == "No warnings"
+    assert result["knmi_level"] == "green" and result["issued_at"] is None and result["warnings"] == []
+
+
+def test_a_green_entry_with_an_unreadable_polygon_is_still_no_data():
+    # A polygon that is there but unreadable is a shape we don't know: unchanged by #238.
+    with pytest.raises(weather.WeatherFeedError, match="polygon"):
+        reading(warning("green", area=("Somewhere", "not a polygon")))
+
+
+@pytest.mark.parametrize("level", ["yellow", "orange", "red"])
+def test_a_raised_entry_without_a_polygon_is_still_no_data(level):
+    with pytest.raises(weather.WeatherFeedError, match="polygon"):
+        reading(by_province_code(warning(level)))
+    fetch, _ = fetcher(json_response(feed(by_province_code(warning(level)), warning("green", polygons=[]))))
+    result = weather.read_weather(fetch, READ_AT)
+    assert_no_data(result.reading)
+    assert "polygon" in result.failures[0]["error"]
+
+
+def test_an_entry_without_a_polygon_and_with_an_unreadable_level_is_no_data():
+    # We can't tell that it is green, so we can't tell that it is harmless.
+    with pytest.raises(weather.WeatherFeedError):
+        reading(by_province_code(warning(level_value="purple")))
+
+
+# The real feed of 13 Dec 2026 (#238), read at 12:18 Amsterdam (the answer's Date: 11:18:24 GMT) and trimmed
+# to 12 entries: KNMI's yellow wind warnings for Hook of Holland, Flushing and IJmuiden (the newest version
+# and an expired 9 Dec one each), and Rijkswaterstaat's green coastal and flooding entries for Zuid-Holland,
+# Zeeland and Noord-Holland, which have a province code and no polygon. The warning text (headline,
+# description, instruction, event) was removed (hard rule 13); everything else is as MeteoAlarm served it.
+RECORDED_FEED = json.loads((Path(__file__).parent / "recorded" / "meteoalarm_netherlands_2026-12-13.json")
+                           .read_text(encoding="utf-8"))
+RECORDED_READ_AT = datetime(2026, 12, 13, 11, 18, 24, tzinfo=timezone.utc)
+
+
+def test_the_recorded_13_dec_feed_has_green_entries_without_polygons():
+    areas = [area for entry in RECORDED_FEED["warnings"] for info in entry["alert"]["info"] for area in info["area"]]
+    assert any("polygon" not in area for area in areas)
+    assert all("polygon" in area for entry in RECORDED_FEED["warnings"] for info in entry["alert"]["info"]
+               if "green" not in json.dumps(info["parameter"]) for area in info["area"])
+
+
+def test_the_recorded_13_dec_feed_gives_code_yellow_wind():
+    result = weather.reading_from_feed(RECORDED_FEED, RECORDED_READ_AT)
+    assert result["value"] == "Code yellow · Wind"
+    assert result["level"] == "amber" and result["knmi_level"] == "yellow"
+    assert result["issued_at"] == "2026-12-13T04:37:37+01:00"
+    assert result["warnings"] == [{"level": "yellow", "hazard": "Wind", "onset": "2026-12-12T11:45:23+01:00",
+                                   "expires": "2026-12-14T04:37:34+01:00", "issued_at": "2026-12-13T04:37:37+01:00"}]
+
+
+def test_the_recorded_13_dec_feed_read_through_the_fetcher_has_no_failure():
+    fetch, _ = fetcher(json_response(RECORDED_FEED, served=RECORDED_READ_AT))
+    result = weather.read_weather(fetch, RECORDED_READ_AT)
+    assert result.failures == []
+    assert result.reading["value"] == "Code yellow · Wind"
 
 
 @pytest.mark.parametrize("polygon", [
