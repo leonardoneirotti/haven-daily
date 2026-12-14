@@ -43,7 +43,12 @@
     }
   },
   "built_at": "2026-12-13T00:30:39+01:00",
-  "corrections": [],
+  "corrections": [
+    {
+      "at": "2026-12-14T23:16:26+01:00",
+      "note": "Weather warnings could not be read for this brief because MeteoAlarm's feed changed. KNMI had issued a yellow wind warning for the Hook of Holland area; see meteoalarm.org."
+    }
+  ],
   "date": "2026-12-13",
   "items": [
     {
