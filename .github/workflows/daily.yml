@@ -10,7 +10,12 @@
 #   05:45   06:45 -> builds            07:45 -> retry if needed
 #   06:45   07:45 -> retry if needed   08:45 -> retry if needed (last trigger)
 #
-# A run that stops (too early, or brief already there) ends green: no failure notification.
+# Every run, whatever started it (schedule, Morning check, cron-job.org, by hand), builds only between
+# 06:00 and 12:00 Amsterdam time (#227): GitHub's scheduled runs have fired 13-17 hours late, and a
+# brief must not be built at night. Only a manual run with "force" ticked builds outside that window.
+#
+# A run that stops (too early, outside the window, or brief already there) ends green: no failure
+# notification.
 # A failed run (AI unavailable, a crash, a push that failed twice) ends red, so GitHub notifies
 # the owner, and the next trigger tries again. The last trigger publishes a reduced brief instead
 # of failing when the AI is down (§5.6).
@@ -29,6 +34,12 @@ on:
     inputs:
       last_trigger:
         description: "If the AI is unavailable, publish a reduced brief instead of failing (tick when no scheduled run is left today)"
+        type: boolean
+        default: false
+      # Corrections by hand outside 06:00-12:00 Amsterdam (#227, owner 13 Dec 2026). Doesn't rebuild a
+      # brief that is already there.
+      force:
+        description: "Build outside 06:00-12:00 Amsterdam time (corrections by hand)"
         type: boolean
         default: false
       # A dry run (owner, 24 Nov 2026): the whole job split with the real pipeline (AI included, so it
@@ -92,7 +103,8 @@ jobs:
           EVENT: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
           MANUAL_LAST_TRIGGER: ${{ inputs.last_trigger }}
-        run: python -m haven.guard --event "$EVENT" --schedule "$SCHEDULE" --manual-last-trigger "$MANUAL_LAST_TRIGGER"
+          FORCE: ${{ inputs.force }}
+        run: python -m haven.guard --event "$EVENT" --schedule "$SCHEDULE" --manual-last-trigger "$MANUAL_LAST_TRIGGER" --force "$FORCE"
 
       # The exact versions in the lock file, each checked against its hash (#125).
       - name: Install dependencies
