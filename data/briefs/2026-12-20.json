@@ -1,0 +1,206 @@
+{
+  "build": {
+    "ai_unavailable": false,
+    "ai_usage": {
+      "grouping": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "relevance_check": {
+        "calls": 21,
+        "input_tokens": 32727,
+        "output_tokens": 1136
+      },
+      "summariser": {
+        "batch_input_tokens": 22049,
+        "batch_output_tokens": 682,
+        "calls": 1,
+        "input_tokens": 26673,
+        "output_tokens": 873,
+        "standard_input_tokens": 4624,
+        "standard_output_tokens": 191
+      }
+    },
+    "carried_over": 0,
+    "duplicates": 70,
+    "failures": [
+      {
+        "error": "https://www.ect.nl/en/news-feed: HTTP 404",
+        "source": "ECT news"
+      },
+      {
+        "error": "https://pin.portofrotterdam.com/pin-16952: impact left out: impact states a consequence as certain (\"certain\") (after a retry)",
+        "source": "AI summariser"
+      }
+    ],
+    "feeds_read_at": "2026-12-20T06:25:36+01:00",
+    "items_collected": 26,
+    "items_kept": 5,
+    "repeats_dropped": 0,
+    "same_story_merged": 2,
+    "sources_checked": 8,
+    "still_in_effect_updates": 0,
+    "summaries": {
+      "batch": 4,
+      "fallback": 1
+    }
+  },
+  "built_at": "2026-12-20T07:03:07+01:00",
+  "corrections": [],
+  "date": "2026-12-20",
+  "items": [
+    {
+      "access": "full",
+      "affects": [
+        "Sea access",
+        "Rozenburgsesluis"
+      ],
+      "earlier_notices": [
+        {
+          "headline": "Navigational information – Rozenburg Lock Disruption - Activate",
+          "published": "2026-12-19T20:23:51+01:00",
+          "severity": "low",
+          "url": "https://pin.portofrotterdam.com/pin-16953"
+        }
+      ],
+      "headline": "Navigational information – Rozenburg Lock Disruption - De-activate",
+      "impact": "The disruption is over, so the lock should no longer hold up vessels today. Planners could check with the Harbour Coordination Center if any delays remain.",
+      "language": "en",
+      "map": {
+        "label": "Rozenburgsesluis",
+        "lat": 51.8929,
+        "lon": 4.2288,
+        "side": "left"
+      },
+      "permission": null,
+      "published": "2026-12-20T05:41:04+01:00",
+      "severity": "low",
+      "source": "PIN notices to shipping",
+      "strike": null,
+      "summary": "Ended 20 Dec 05:41. The Rozenburg Lock is back in service after a disruption, according to a notice to shipping published this morning. The Harbour Coordination Center can be contacted for more information.",
+      "url": "https://pin.portofrotterdam.com/pin-16955",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Sea access"
+      ],
+      "earlier_notices": [
+        {
+          "headline": "Capacity Arrangement Boluda Tugboats - Activate",
+          "published": "2026-12-19T15:58:54+01:00",
+          "severity": "low",
+          "url": "https://pin.portofrotterdam.com/pin-16952"
+        }
+      ],
+      "headline": "Capacity Arrangement Boluda Tugboats - De-activate",
+      "impact": null,
+      "language": "en",
+      "map": null,
+      "permission": null,
+      "published": "2026-12-20T03:34:31+01:00",
+      "severity": "low",
+      "source": "PIN notices to shipping",
+      "strike": null,
+      "summary": "Ended 20 Dec 03:34. A PIN notice says the capacity arrangement for Boluda tugboats has been de-activated. It covers all areas and was published early on 20 December.",
+      "url": "https://pin.portofrotterdam.com/pin-16954",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "headline-only",
+      "affects": [
+        "IT systems"
+      ],
+      "headline": "Port of Rotterdam Authority completes cyber probe, finds no client data hit",
+      "impact": null,
+      "language": "en",
+      "map": null,
+      "permission": null,
+      "published": "2026-12-19T00:01:00+01:00",
+      "severity": "low",
+      "source": "PortsEurope",
+      "strike": null,
+      "summary": null,
+      "url": "https://www.portseurope.com/port-of-rotterdam-authority-completes-cyber-probe-finds-no-client-data-hit/",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  ],
+  "sample": false,
+  "ships": {
+    "expected": null,
+    "kind": "positions",
+    "snapshot_end": "2026-12-20T07:03:03+01:00",
+    "snapshot_start": "2026-12-20T06:27:48+01:00",
+    "source_id": "aisstream",
+    "source_name": "aisstream.io",
+    "vessels": []
+  },
+  "status": [
+    {
+      "hazards": [],
+      "icon": "wind",
+      "issued_at": null,
+      "key": "weather",
+      "knmi_level": "green",
+      "label": "Weather warnings",
+      "level": "green",
+      "note": "Warnings at 06:26 · not live",
+      "observed_at": "2026-12-20T06:26:36+01:00",
+      "place": "Port of Rotterdam area",
+      "source_name": "KNMI via MeteoAlarm",
+      "source_url": "https://www.meteoalarm.org",
+      "value": "No warnings",
+      "warnings": []
+    },
+    {
+      "gauge_max": 700,
+      "icon": "waves",
+      "key": "rhine",
+      "label": "Rhine water level",
+      "level": "green",
+      "note": null,
+      "observed_at": "2026-12-20T06:15:00+01:00",
+      "place": "Kaub gauge",
+      "source_name": "WSV via PEGELONLINE",
+      "source_url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+      "unit": "cm",
+      "value": 161
+    },
+    {
+      "icon": "megaphone",
+      "items": [],
+      "key": "strike",
+      "label": "Strike flag",
+      "level": "green",
+      "note": null,
+      "observed_at": "2026-12-20T06:25:36+01:00",
+      "place": "From the news of the last 14 days",
+      "source_name": "Haven Daily's news sources",
+      "source_url": null,
+      "value": "No active strike"
+    }
+  ],
+  "still_in_effect": [
+    {
+      "day": "2026-12-19",
+      "latest": null,
+      "place": null,
+      "since": "2026-12-18",
+      "source": "Contargo business news",
+      "title": "Update: Disruptions to Rail Freight Transport in Germany",
+      "until": null,
+      "url": "https://www.contargo.net/en/business/business-news/detail-business/update-disruptions-to-rail-freight-transport-in-germany/"
+    }
+  ]
+}
