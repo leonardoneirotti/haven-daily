@@ -1,0 +1,243 @@
+{
+  "build": {
+    "ai_unavailable": false,
+    "ai_usage": {
+      "grouping": {
+        "calls": 1,
+        "input_tokens": 2478,
+        "output_tokens": 371
+      },
+      "relevance_check": {
+        "calls": 31,
+        "input_tokens": 48015,
+        "output_tokens": 1637
+      },
+      "summariser": {
+        "batch_input_tokens": 22913,
+        "batch_output_tokens": 982,
+        "calls": 0,
+        "input_tokens": 22913,
+        "output_tokens": 982,
+        "standard_input_tokens": 0,
+        "standard_output_tokens": 0
+      }
+    },
+    "carried_over": 0,
+    "duplicates": 24,
+    "failures": [
+      {
+        "error": "https://www.ect.nl/en/news-feed: HTTP 404",
+        "source": "ECT news"
+      }
+    ],
+    "feeds_read_at": "2026-12-27T06:25:39+01:00",
+    "items_collected": 72,
+    "items_kept": 5,
+    "repeats_dropped": 0,
+    "same_story_merged": 0,
+    "sources_checked": 8,
+    "still_in_effect_updates": 0,
+    "summaries": {
+      "batch": 5,
+      "fallback": 0
+    }
+  },
+  "built_at": "2026-12-27T06:42:18+01:00",
+  "corrections": [],
+  "date": "2026-12-27",
+  "items": [
+    {
+      "access": "full",
+      "affects": [
+        "Sea access",
+        "Shortsea"
+      ],
+      "headline": "Amended Pilot Service for small vessels - Activate",
+      "impact": "Smaller vessels calling at Rotterdam could face pilotage changes or delays while the rough weather lasts. Planners may want to check the Harbour Coordination Center for the details affecting their ships.",
+      "language": "en",
+      "map": null,
+      "permission": null,
+      "published": "2026-12-27T04:52:47+01:00",
+      "severity": "high",
+      "source": "PIN notices to shipping",
+      "strike": null,
+      "summary": "Pilot services for vessels under 125 meters have been changed after worsening weather pushed wave heights to about 2.4 meters. The Harbour Coordination Center can give more details.",
+      "url": "https://pin.portofrotterdam.com/pin-16974",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Sea access",
+        "Rozenburgsesluis"
+      ],
+      "headline": "Navigational information – Rozenburg Lock Disruption - De-activate",
+      "impact": "The disruption is over, so vessels may use the lock again. Planners could contact the Harbour Coordination Center if they need more details.",
+      "language": "en",
+      "map": {
+        "label": "Rozenburgsesluis",
+        "lat": 51.8929,
+        "lon": 4.2288,
+        "side": "left"
+      },
+      "permission": null,
+      "published": "2026-12-25T17:30:31+01:00",
+      "severity": "low",
+      "source": "PIN notices to shipping",
+      "strike": null,
+      "summary": "A PIN notice says the Rozenburg Lock is back in service after a disruption. The notice was published on 25 December at 17:30.",
+      "url": "https://pin.portofrotterdam.com/pin-16973",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Dry bulk",
+        "Maasvlakte"
+      ],
+      "headline": "Brand in bulkkraan op de Maasvlakte, havenwerkers brengen zichzelf in veiligheid",
+      "headline_en": "Fire in bulk crane at HES Bulk Terminal on the Maasvlakte, two workers safe",
+      "impact": "Handling of dry bulk at HES Bulk Terminal could be disrupted if the crane is out of use, though the item does not say how long or how far. Planners with cargo there may want to check with the terminal.",
+      "language": "nl",
+      "map": {
+        "label": "Maasvlakte",
+        "lat": 51.9544,
+        "lon": 4.0198,
+        "side": "right"
+      },
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "published": "2026-12-26T21:13:20+01:00",
+      "severity": "medium",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "A fire broke out on Saturday evening at the top of a bulk crane at HES Bulk Terminal on the Maasvlakte. Two employees inside the crane got to safety in time, according to a safety region spokesperson.",
+      "url": "https://www.rijnmond.nl/nieuws/2305804/brand-in-bulkkraan-op-de-maasvlakte-havenwerkers-brengen-zichzelf-in-veiligheid",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [],
+      "headline": "Urenlang geen treinen van Rotterdam naar Den Haag door brand",
+      "headline_en": "Transformer fire halts Rotterdam–Den Haag trains for hours; repairs may take days",
+      "impact": "Passenger rail disruption; the item says nothing about freight. Not enough detail to say whether cargo trains or port hinterland flows could be affected.",
+      "language": "nl",
+      "map": null,
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "published": "2026-12-25T15:13:39+01:00",
+      "severity": "low",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "A fire in a transformer house on Friday morning stopped trains to and from Den Haag for hours, so no trains ran from Rotterdam toward Den Haag either. Repairs are reported to need several days.",
+      "url": "https://www.rijnmond.nl/nieuws/2305675/urenlang-geen-treinen-van-rotterdam-naar-den-haag-door-brand",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Liquid bulk",
+        "Pernis"
+      ],
+      "headline": "Metershoge vlammen in havengebied mogelijk nog dag lang te zien",
+      "headline_en": "Shell Pernis flaring produces large flames, may last until Saturday evening",
+      "impact": "The item gives no sign of operational effects on shipping or cargo. Planners could expect nothing more than continued visible flames and public concern near Pernis.",
+      "language": "nl",
+      "map": {
+        "label": "Pernis",
+        "lat": 51.8891,
+        "lon": 4.3877,
+        "side": "right"
+      },
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "published": "2026-12-25T14:17:14+01:00",
+      "severity": "low",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "Large flames have been visible at the Shell Pernis plant since Thursday night, caused by flaring. This may continue until Saturday evening, and the fire service has received many calls from worried residents.",
+      "url": "https://www.rijnmond.nl/nieuws/2305666/metershoge-vlammen-in-havengebied-mogelijk-nog-dag-lang-te-zien",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  ],
+  "sample": false,
+  "ships": {
+    "expected": null,
+    "kind": "positions",
+    "snapshot_end": "2026-12-27T06:42:15+01:00",
+    "snapshot_start": "2026-12-27T06:28:04+01:00",
+    "source_id": "aisstream",
+    "source_name": "aisstream.io",
+    "vessels": []
+  },
+  "status": [
+    {
+      "hazards": [],
+      "icon": "wind",
+      "issued_at": null,
+      "key": "weather",
+      "knmi_level": "green",
+      "label": "Weather warnings",
+      "level": "green",
+      "note": "Warnings at 06:26 · not live",
+      "observed_at": "2026-12-27T06:26:41+01:00",
+      "place": "Port of Rotterdam area",
+      "source_name": "KNMI via MeteoAlarm",
+      "source_url": "https://www.meteoalarm.org",
+      "value": "No warnings",
+      "warnings": []
+    },
+    {
+      "gauge_max": 700,
+      "icon": "waves",
+      "key": "rhine",
+      "label": "Rhine water level",
+      "level": "amber",
+      "note": null,
+      "observed_at": "2026-12-27T06:15:00+01:00",
+      "place": "Kaub gauge",
+      "source_name": "WSV via PEGELONLINE",
+      "source_url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+      "unit": "cm",
+      "value": 142
+    },
+    {
+      "icon": "megaphone",
+      "items": [],
+      "key": "strike",
+      "label": "Strike flag",
+      "level": "green",
+      "note": null,
+      "observed_at": "2026-12-27T06:25:39+01:00",
+      "place": "From the news of the last 14 days",
+      "source_name": "Haven Daily's news sources",
+      "source_url": null,
+      "value": "No active strike"
+    }
+  ],
+  "still_in_effect": []
+}
