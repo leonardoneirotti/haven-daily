@@ -1,0 +1,137 @@
+{
+  "build": {
+    "ai_unavailable": false,
+    "ai_usage": {
+      "grouping": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "relevance_check": {
+        "calls": 13,
+        "input_tokens": 20269,
+        "output_tokens": 662
+      },
+      "summariser": {
+        "batch_input_tokens": 4470,
+        "batch_output_tokens": 96,
+        "calls": 0,
+        "input_tokens": 4470,
+        "output_tokens": 96,
+        "standard_input_tokens": 0,
+        "standard_output_tokens": 0
+      }
+    },
+    "carried_over": 0,
+    "duplicates": 82,
+    "failures": [
+      {
+        "error": "https://www.ect.nl/en/news-feed: HTTP 404",
+        "source": "ECT news"
+      }
+    ],
+    "feeds_read_at": "2026-12-28T06:25:38+01:00",
+    "items_collected": 14,
+    "items_kept": 1,
+    "repeats_dropped": 0,
+    "same_story_merged": 0,
+    "sources_checked": 8,
+    "still_in_effect_updates": 0,
+    "summaries": {
+      "batch": 1,
+      "fallback": 0
+    }
+  },
+  "built_at": "2026-12-28T06:48:16+01:00",
+  "corrections": [],
+  "date": "2026-12-28",
+  "items": [
+    {
+      "access": "full",
+      "affects": [
+        "Sea access"
+      ],
+      "headline": "Amended Pilot Service for small vessels - De-activate",
+      "impact": null,
+      "language": "en",
+      "map": null,
+      "permission": null,
+      "published": "2026-12-27T08:23:29+01:00",
+      "severity": "low",
+      "source": "PIN notices to shipping",
+      "strike": null,
+      "summary": "The amended pilot service for small vessels has been de-activated. Pilot services for all vessels are back to normal because weather conditions have improved.",
+      "url": "https://pin.portofrotterdam.com/pin-16975",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  ],
+  "sample": false,
+  "ships": {
+    "expected": null,
+    "kind": "positions",
+    "snapshot_end": "2026-12-28T06:48:15+01:00",
+    "snapshot_start": "2026-12-28T06:28:13+01:00",
+    "source_id": "aisstream",
+    "source_name": "aisstream.io",
+    "vessels": []
+  },
+  "status": [
+    {
+      "hazards": [
+        "Wind"
+      ],
+      "icon": "wind",
+      "issued_at": "2026-12-28T05:46:45+01:00",
+      "key": "weather",
+      "knmi_level": "yellow",
+      "label": "Weather warnings",
+      "level": "amber",
+      "note": "Warnings at 06:26 · not live",
+      "observed_at": "2026-12-28T06:26:30+01:00",
+      "place": "Port of Rotterdam area",
+      "source_name": "KNMI via MeteoAlarm",
+      "source_url": "https://www.meteoalarm.org",
+      "value": "Code yellow · Wind",
+      "warnings": [
+        {
+          "expires": "2026-12-29T05:46:44+01:00",
+          "hazard": "Wind",
+          "issued_at": "2026-12-28T05:46:45+01:00",
+          "level": "yellow",
+          "onset": "2026-12-27T11:01:42+01:00"
+        }
+      ]
+    },
+    {
+      "gauge_max": 700,
+      "icon": "waves",
+      "key": "rhine",
+      "label": "Rhine water level",
+      "level": "green",
+      "note": null,
+      "observed_at": "2026-12-28T06:15:00+01:00",
+      "place": "Kaub gauge",
+      "source_name": "WSV via PEGELONLINE",
+      "source_url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+      "unit": "cm",
+      "value": 158
+    },
+    {
+      "icon": "megaphone",
+      "items": [],
+      "key": "strike",
+      "label": "Strike flag",
+      "level": "green",
+      "note": null,
+      "observed_at": "2026-12-28T06:25:38+01:00",
+      "place": "From the news of the last 14 days",
+      "source_name": "Haven Daily's news sources",
+      "source_url": null,
+      "value": "No active strike"
+    }
+  ],
+  "still_in_effect": []
+}
