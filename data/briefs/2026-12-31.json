@@ -1,0 +1,235 @@
+{
+  "build": {
+    "ai_unavailable": false,
+    "ai_usage": {
+      "grouping": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "relevance_check": {
+        "calls": 52,
+        "input_tokens": 80436,
+        "output_tokens": 2783
+      },
+      "summariser": {
+        "batch_input_tokens": 13706,
+        "batch_output_tokens": 637,
+        "calls": 3,
+        "input_tokens": 27760,
+        "output_tokens": 1270,
+        "standard_input_tokens": 14054,
+        "standard_output_tokens": 633
+      }
+    },
+    "carried_over": 0,
+    "duplicates": 36,
+    "failures": [
+      {
+        "error": "https://www.ect.nl/en/news-feed: HTTP 404",
+        "source": "ECT news"
+      },
+      {
+        "error": "https://pin.portofrotterdam.com/pin-16979: impact left out: impact states a consequence as certain (\"certain\") (after a retry)",
+        "source": "AI summariser"
+      }
+    ],
+    "feeds_read_at": "2026-12-31T06:25:38+01:00",
+    "items_collected": 60,
+    "items_kept": 3,
+    "repeats_dropped": 0,
+    "same_story_merged": 1,
+    "sources_checked": 8,
+    "still_in_effect_updates": 0,
+    "summaries": {
+      "batch": 0,
+      "fallback": 3
+    }
+  },
+  "built_at": "2026-12-31T06:28:53+01:00",
+  "corrections": [],
+  "date": "2026-12-31",
+  "items": [
+    {
+      "access": "full",
+      "affects": [
+        "Sea access",
+        "Europoort"
+      ],
+      "earlier_notices": [
+        {
+          "headline": "Capacity Arrangement Boluda Tugboats - Activate",
+          "published": "2026-12-30T11:35:02+01:00",
+          "severity": "low",
+          "url": "https://pin.portofrotterdam.com/pin-16978"
+        }
+      ],
+      "headline": "Capacity Arrangement Boluda Tugboats - Activate",
+      "impact": null,
+      "impact_left_out": true,
+      "language": "en",
+      "map": {
+        "label": "Europoort",
+        "lat": 51.9329,
+        "lon": 4.1736,
+        "side": "right"
+      },
+      "permission": null,
+      "published": "2026-12-30T19:52:21+01:00",
+      "severity": "high",
+      "source": "PIN notices to shipping",
+      "strike": null,
+      "summary": "A capacity arrangement for Boluda tugboats in the Europoort and City areas was activated on 30 December because of heavy traffic demand. Vessels using Boluda tugs may be placed on a waiting list, with tide-bound ships given priority.",
+      "url": "https://pin.portofrotterdam.com/pin-16979",
+      "written_by": {
+        "api": "standard",
+        "model": "claude-sonnet-5-5",
+        "why": "rephrase retry: impact states a consequence as certain (\"confirmed\")"
+      }
+    },
+    {
+      "access": "full",
+      "affects": [
+        "Truck pickups",
+        "Kethelplein"
+      ],
+      "headline": "Ongeluk met motor en vrachtwagen, snelweg A4 dicht geweest",
+      "headline_en": "Motorcycle and truck crash closed A4 southbound near Kethelplein and Beneluxtunnel",
+      "impact": "The closure is reported as past, so it may no longer disrupt truck pickups today. Queues on the A4 and A20 could have delayed trucks serving the port on Wednesday afternoon.",
+      "language": "nl",
+      "map": {
+        "label": "Kethelplein",
+        "lat": 51.9257,
+        "lon": 4.3655,
+        "side": "right"
+      },
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "place_named": "Kethelplein",
+      "published": "2026-12-30T14:40:46+01:00",
+      "severity": "low",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "A motorcyclist was hurt in a crash with a truck on the A4 between Kethelplein and the Beneluxtunnel on Wednesday afternoon. The southbound carriageway was closed and queues built up.",
+      "url": "https://www.rijnmond.nl/nieuws/2307772/ongeluk-met-motor-en-vrachtwagen-snelweg-a4-dicht-geweest",
+      "written_by": {
+        "api": "standard",
+        "model": "claude-sonnet-5-5",
+        "why": "rephrase retry: summary has more than 2 sentences"
+      }
+    }
+  ],
+  "port_calls": {
+    "days": [
+      {
+        "cargo": 20,
+        "date": "2026-12-25",
+        "tankers": 39,
+        "total": 59
+      },
+      {
+        "cargo": 21,
+        "date": "2026-12-24",
+        "tankers": 52,
+        "total": 73
+      },
+      {
+        "cargo": 36,
+        "date": "2026-12-23",
+        "tankers": 36,
+        "total": 72
+      },
+      {
+        "cargo": 35,
+        "date": "2026-12-22",
+        "tankers": 37,
+        "total": 72
+      },
+      {
+        "cargo": 41,
+        "date": "2026-12-21",
+        "tankers": 44,
+        "total": 85
+      },
+      {
+        "cargo": 28,
+        "date": "2026-12-20",
+        "tankers": 38,
+        "total": 66
+      },
+      {
+        "cargo": 35,
+        "date": "2026-12-19",
+        "tankers": 36,
+        "total": 71
+      }
+    ],
+    "port": "port1114",
+    "previous_week": {
+      "days_with_data": 7,
+      "total": 569
+    },
+    "read_at": "2026-12-31T06:28:10+01:00"
+  },
+  "sample": false,
+  "ships": null,
+  "status": [
+    {
+      "hazards": [
+        "Wind"
+      ],
+      "icon": "wind",
+      "issued_at": "2026-12-31T05:13:45+01:00",
+      "key": "weather",
+      "knmi_level": "yellow",
+      "label": "Weather warnings",
+      "level": "amber",
+      "note": "Warnings at 06:27 · not live",
+      "observed_at": "2026-12-31T06:27:01+01:00",
+      "place": "Port of Rotterdam area",
+      "source_name": "KNMI via MeteoAlarm",
+      "source_url": "https://www.meteoalarm.org",
+      "value": "Code yellow · Wind",
+      "warnings": [
+        {
+          "expires": "2027-01-01T05:13:44+01:00",
+          "hazard": "Wind",
+          "issued_at": "2026-12-31T05:13:45+01:00",
+          "level": "yellow",
+          "onset": "2026-12-30T17:18:43+01:00"
+        }
+      ]
+    },
+    {
+      "gauge_max": 700,
+      "icon": "waves",
+      "key": "rhine",
+      "label": "Rhine water level",
+      "level": "green",
+      "note": null,
+      "observed_at": "2026-12-31T06:15:00+01:00",
+      "place": "Kaub gauge",
+      "source_name": "WSV via PEGELONLINE",
+      "source_url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+      "unit": "cm",
+      "value": 159
+    },
+    {
+      "icon": "megaphone",
+      "items": [],
+      "key": "strike",
+      "label": "Strike flag",
+      "level": "green",
+      "note": null,
+      "observed_at": "2026-12-31T06:25:38+01:00",
+      "place": "From the news of the last 14 days",
+      "source_name": "Haven Daily's news sources",
+      "source_url": null,
+      "value": "No active strike"
+    }
+  ],
+  "still_in_effect": []
+}
