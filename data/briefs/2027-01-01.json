@@ -1,0 +1,193 @@
+{
+  "build": {
+    "ai_unavailable": false,
+    "ai_usage": {
+      "grouping": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "relevance_check": {
+        "calls": 31,
+        "input_tokens": 48256,
+        "output_tokens": 1700
+      },
+      "summariser": {
+        "batch_input_tokens": 4470,
+        "batch_output_tokens": 188,
+        "calls": 0,
+        "input_tokens": 4470,
+        "output_tokens": 188,
+        "standard_input_tokens": 0,
+        "standard_output_tokens": 0
+      }
+    },
+    "carried_over": 0,
+    "duplicates": 61,
+    "failures": [
+      {
+        "error": "https://www.ect.nl/en/news-feed: HTTP 404",
+        "source": "ECT news"
+      }
+    ],
+    "feeds_read_at": "2027-01-01T06:25:30+01:00",
+    "items_collected": 34,
+    "items_kept": 1,
+    "repeats_dropped": 0,
+    "same_story_merged": 0,
+    "sources_checked": 8,
+    "still_in_effect_updates": 0,
+    "summaries": {
+      "batch": 1,
+      "fallback": 0
+    }
+  },
+  "built_at": "2027-01-01T06:28:06+01:00",
+  "corrections": [],
+  "date": "2027-01-01",
+  "items": [
+    {
+      "access": "full",
+      "affects": [
+        "Sea access",
+        "Shortsea"
+      ],
+      "headline": "Amended Pilot Service for small vessels - Activate",
+      "impact": "Small vessels under 125 metres could face altered pilot arrangements and possible delays when entering or leaving the port. Planners may want to check with the Harbour Coordination Center about affected calls.",
+      "language": "en",
+      "map": null,
+      "permission": null,
+      "published": "2026-12-31T13:52:23+01:00",
+      "severity": "medium",
+      "source": "PIN notices to shipping",
+      "strike": null,
+      "summary": "The Port of Rotterdam has changed pilot services for vessels under 125 metres. Worsening weather has pushed wave heights to about 2.4 metres. The notice was published on 31 December at 13:52.",
+      "url": "https://pin.portofrotterdam.com/pin-16981",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  ],
+  "port_calls": {
+    "days": [
+      {
+        "cargo": 20,
+        "date": "2026-12-25",
+        "tankers": 39,
+        "total": 59
+      },
+      {
+        "cargo": 21,
+        "date": "2026-12-24",
+        "tankers": 52,
+        "total": 73
+      },
+      {
+        "cargo": 36,
+        "date": "2026-12-23",
+        "tankers": 36,
+        "total": 72
+      },
+      {
+        "cargo": 35,
+        "date": "2026-12-22",
+        "tankers": 37,
+        "total": 72
+      },
+      {
+        "cargo": 41,
+        "date": "2026-12-21",
+        "tankers": 44,
+        "total": 85
+      },
+      {
+        "cargo": 28,
+        "date": "2026-12-20",
+        "tankers": 38,
+        "total": 66
+      },
+      {
+        "cargo": 35,
+        "date": "2026-12-19",
+        "tankers": 36,
+        "total": 71
+      }
+    ],
+    "port": "port1114",
+    "previous_week": {
+      "days_with_data": 7,
+      "total": 569
+    },
+    "read_at": "2027-01-01T06:28:02+01:00"
+  },
+  "sample": false,
+  "ships": null,
+  "status": [
+    {
+      "hazards": [
+        "Wind"
+      ],
+      "icon": "wind",
+      "issued_at": "2027-01-01T05:26:25+01:00",
+      "key": "weather",
+      "knmi_level": "yellow",
+      "label": "Weather warnings",
+      "level": "amber",
+      "note": "Warnings at 06:26 · not live",
+      "observed_at": "2027-01-01T06:26:33+01:00",
+      "place": "Port of Rotterdam area",
+      "source_name": "KNMI via MeteoAlarm",
+      "source_url": "https://www.meteoalarm.org",
+      "value": "Code yellow · Wind",
+      "warnings": [
+        {
+          "expires": "2027-01-02T05:26:24+01:00",
+          "hazard": "Wind",
+          "issued_at": "2027-01-01T05:26:25+01:00",
+          "level": "yellow",
+          "onset": "2026-12-30T17:18:43+01:00"
+        }
+      ]
+    },
+    {
+      "gauge_max": 700,
+      "icon": "waves",
+      "key": "rhine",
+      "label": "Rhine water level",
+      "level": "green",
+      "note": null,
+      "observed_at": "2027-01-01T06:15:00+01:00",
+      "place": "Kaub gauge",
+      "source_name": "WSV via PEGELONLINE",
+      "source_url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+      "unit": "cm",
+      "value": 162
+    },
+    {
+      "icon": "megaphone",
+      "items": [],
+      "key": "strike",
+      "label": "Strike flag",
+      "level": "green",
+      "note": null,
+      "observed_at": "2027-01-01T06:25:30+01:00",
+      "place": "From the news of the last 14 days",
+      "source_name": "Haven Daily's news sources",
+      "source_url": null,
+      "value": "No active strike"
+    }
+  ],
+  "still_in_effect": [
+    {
+      "day": "2026-12-31",
+      "latest": null,
+      "place": "Europoort",
+      "since": "2026-12-30",
+      "source": "PIN notices to shipping",
+      "title": "Capacity Arrangement Boluda Tugboats - Activate",
+      "until": null,
+      "url": "https://pin.portofrotterdam.com/pin-16979"
+    }
+  ]
+}
