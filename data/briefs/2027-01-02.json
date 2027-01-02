@@ -1,0 +1,193 @@
+{
+  "build": {
+    "ai_unavailable": false,
+    "ai_usage": {
+      "grouping": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "relevance_check": {
+        "calls": 20,
+        "input_tokens": 31377,
+        "output_tokens": 1245
+      },
+      "summariser": {
+        "batch_input_tokens": 4654,
+        "batch_output_tokens": 154,
+        "calls": 0,
+        "input_tokens": 4654,
+        "output_tokens": 154,
+        "standard_input_tokens": 0,
+        "standard_output_tokens": 0
+      }
+    },
+    "carried_over": 0,
+    "duplicates": 74,
+    "failures": [
+      {
+        "error": "https://www.ect.nl/en/news-feed: HTTP 404",
+        "source": "ECT news"
+      }
+    ],
+    "feeds_read_at": "2027-01-02T06:25:29+01:00",
+    "items_collected": 21,
+    "items_kept": 1,
+    "repeats_dropped": 0,
+    "same_story_merged": 0,
+    "sources_checked": 8,
+    "still_in_effect_updates": 0,
+    "summaries": {
+      "batch": 1,
+      "fallback": 0
+    }
+  },
+  "built_at": "2027-01-02T06:27:57+01:00",
+  "corrections": [],
+  "date": "2027-01-02",
+  "items": [
+    {
+      "access": "full",
+      "affects": [
+        "Truck pickups",
+        "A20"
+      ],
+      "headline": "Auto vliegt uit bocht en kantelt op snelweg",
+      "headline_en": "Car overturns on A20 to A4 connecting road near Schiedam",
+      "impact": null,
+      "language": "nl",
+      "map": {
+        "label": "A20",
+        "lat": 51.9253,
+        "lon": 4.2672,
+        "side": "right"
+      },
+      "permission": {
+        "granted": "2026-11-19",
+        "impact": true,
+        "max_sentences": 2
+      },
+      "published": "2027-01-01T16:08:14+01:00",
+      "severity": "low",
+      "source": "RTV Rijnmond",
+      "strike": null,
+      "summary": "A car left the road on the connecting road from the A20 to the A4 near Schiedam on Friday afternoon and ended up on its side. The vehicle was badly damaged, but the driver did not need hospital treatment.",
+      "url": "https://www.rijnmond.nl/nieuws/2308715/auto-vliegt-uit-bocht-en-kantelt-op-snelweg",
+      "written_by": {
+        "api": "batch",
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  ],
+  "port_calls": {
+    "days": [
+      {
+        "cargo": 20,
+        "date": "2026-12-25",
+        "tankers": 39,
+        "total": 59
+      },
+      {
+        "cargo": 21,
+        "date": "2026-12-24",
+        "tankers": 52,
+        "total": 73
+      },
+      {
+        "cargo": 36,
+        "date": "2026-12-23",
+        "tankers": 36,
+        "total": 72
+      },
+      {
+        "cargo": 35,
+        "date": "2026-12-22",
+        "tankers": 37,
+        "total": 72
+      },
+      {
+        "cargo": 41,
+        "date": "2026-12-21",
+        "tankers": 44,
+        "total": 85
+      },
+      {
+        "cargo": 28,
+        "date": "2026-12-20",
+        "tankers": 38,
+        "total": 66
+      },
+      {
+        "cargo": 35,
+        "date": "2026-12-19",
+        "tankers": 36,
+        "total": 71
+      }
+    ],
+    "port": "port1114",
+    "previous_week": {
+      "days_with_data": 7,
+      "total": 569
+    },
+    "read_at": "2027-01-02T06:27:53+01:00"
+  },
+  "sample": false,
+  "ships": null,
+  "status": [
+    {
+      "hazards": [],
+      "icon": "wind",
+      "issued_at": null,
+      "key": "weather",
+      "knmi_level": "green",
+      "label": "Weather warnings",
+      "level": "green",
+      "note": "Warnings at 06:26 · not live",
+      "observed_at": "2027-01-02T06:26:24+01:00",
+      "place": "Port of Rotterdam area",
+      "source_name": "KNMI via MeteoAlarm",
+      "source_url": "https://www.meteoalarm.org",
+      "value": "No warnings",
+      "warnings": []
+    },
+    {
+      "gauge_max": 700,
+      "icon": "waves",
+      "key": "rhine",
+      "label": "Rhine water level",
+      "level": "green",
+      "note": null,
+      "observed_at": "2027-01-02T06:15:00+01:00",
+      "place": "Kaub gauge",
+      "source_name": "WSV via PEGELONLINE",
+      "source_url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100",
+      "unit": "cm",
+      "value": 172
+    },
+    {
+      "icon": "megaphone",
+      "items": [],
+      "key": "strike",
+      "label": "Strike flag",
+      "level": "green",
+      "note": null,
+      "observed_at": "2027-01-02T06:25:29+01:00",
+      "place": "From the news of the last 14 days",
+      "source_name": "Haven Daily's news sources",
+      "source_url": null,
+      "value": "No active strike"
+    }
+  ],
+  "still_in_effect": [
+    {
+      "day": "2026-12-31",
+      "latest": null,
+      "place": "Europoort",
+      "since": "2026-12-30",
+      "source": "PIN notices to shipping",
+      "title": "Capacity Arrangement Boluda Tugboats - Activate",
+      "until": null,
+      "url": "https://pin.portofrotterdam.com/pin-16979"
+    }
+  ]
+}
